@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="01-Batch-Manager" id="batch-manager-seq">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Batch Manager — Create Supplier &amp; Create Batch" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="10" width="700" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Participant boxes -->
+        <mxCell id="p1" value="User / React UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="Next.js BFF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="60" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="File Manager API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="60" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="Data Processor API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="60" width="130" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines -->
+        <mxCell id="l1" value="" style="endArrow=none;dashed=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="125" y="100" as="sourcePoint" />
+            <mxPoint x="125" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l2" value="" style="endArrow=none;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="315" y="100" as="sourcePoint" />
+            <mxPoint x="315" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l3" value="" style="endArrow=none;dashed=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="100" as="sourcePoint" />
+            <mxPoint x="505" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l4" value="" style="endArrow=none;dashed=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="695" y="100" as="sourcePoint" />
+            <mxPoint x="695" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- === CREATE SUPPLIER FLOW === -->
+        <mxCell id="sec1" value="--- CREATE SUPPLIER ---" style="text;html=1;strokeColor=none;fillColor=#e1d5e7;align=center;verticalAlign=middle;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="760" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- 1: User submits supplier form -->
+        <mxCell id="m1" value="1. Submit supplier name" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="125" y="160" as="sourcePoint" />
+            <mxPoint x="315" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 2: BFF → File Manager -->
+        <mxCell id="m2" value="2. POST /api/v1/suppliers {supplier_code: lowercase}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="315" y="190" as="sourcePoint" />
+            <mxPoint x="505" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 3: FM stores to DB -->
+        <mxCell id="m3" value="3. INSERT INTO esu_file_manager_db.suppliers" style="endArrow=block;endFill=1;html=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="215" as="sourcePoint" />
+            <mxPoint x="760" y="215" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="db_fm1" value="esu_file_manager_db" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="800" y="200" width="110" height="50" as="geometry" />
+        </mxCell>
+        <!-- 4: FM returns 201 -->
+        <mxCell id="m4" value="4. 201 {id, supplier_code}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="240" as="sourcePoint" />
+            <mxPoint x="315" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 5: BFF → Data Processor -->
+        <mxCell id="m5" value="5. POST /api/v1/suppliers {supplier_code: lowercase}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="315" y="265" as="sourcePoint" />
+            <mxPoint x="695" y="265" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 6: DP stores to DB -->
+        <mxCell id="m6" value="6. INSERT INTO esu_data_processor_db.suppliers" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="695" y="285" as="sourcePoint" />
+            <mxPoint x="920" y="285" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="db_dp1" value="esu_data_processor_db" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="940" y="270" width="110" height="50" as="geometry" />
+        </mxCell>
+        <!-- 7: DP returns 201 -->
+        <mxCell id="m7" value="7. 201 {id, supplier_code}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="695" y="308" as="sourcePoint" />
+            <mxPoint x="315" y="308" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 8: BFF returns success to UI -->
+        <mxCell id="m8" value="8. Supplier created successfully" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="315" y="330" as="sourcePoint" />
+            <mxPoint x="125" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- === CREATE BATCH FLOW === -->
+        <mxCell id="sec2" value="--- CREATE BATCH ---" style="text;html=1;strokeColor=none;fillColor=#e1d5e7;align=center;verticalAlign=middle;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="355" width="760" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- 9: User submits batch form -->
+        <mxCell id="m9" value="9. Submit batch form (supplier, batch_id, country)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="125" y="395" as="sourcePoint" />
+            <mxPoint x="315" y="395" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 10: BFF → File Manager -->
+        <mxCell id="m10" value="10. POST /api/v1/supplier-batches" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="315" y="420" as="sourcePoint" />
+            <mxPoint x="505" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="11. INSERT INTO esu_file_manager_db.supplier_batch" style="endArrow=block;endFill=1;html=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="440" as="sourcePoint" />
+            <mxPoint x="760" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" value="12. 201 {id, supplier_batch_id}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="460" as="sourcePoint" />
+            <mxPoint x="315" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 13: BFF → Data Processor -->
+        <mxCell id="m13" value="13. POST /api/v1/supplier-batches" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="315" y="485" as="sourcePoint" />
+            <mxPoint x="695" y="485" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" value="14. INSERT INTO esu_data_processor_db.supplier_batch" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="695" y="505" as="sourcePoint" />
+            <mxPoint x="920" y="505" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15" value="15. 201 {id, supplier_batch_id}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="695" y="525" as="sourcePoint" />
+            <mxPoint x="315" y="525" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16" value="16. Batch created successfully" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="315" y="548" as="sourcePoint" />
+            <mxPoint x="125" y="548" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- === VIEW BATCHES FLOW === -->
+        <mxCell id="sec3" value="--- VIEW SUPPLIER BATCHES ---" style="text;html=1;strokeColor=none;fillColor=#e1d5e7;align=center;verticalAlign=middle;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="570" width="760" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m17" value="17. Load View Supplier Batches page" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="125" y="610" as="sourcePoint" />
+            <mxPoint x="315" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m18" value="18. GET /api/v1/supplier-batches (with supplier join)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="315" y="630" as="sourcePoint" />
+            <mxPoint x="695" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m19" value="19. SELECT supplier_batch JOIN suppliers" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="695" y="650" as="sourcePoint" />
+            <mxPoint x="920" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m20" value="20. [{id, supplier_code, supplier_batch_id, country, created_at}, ...]" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="695" y="670" as="sourcePoint" />
+            <mxPoint x="315" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m21" value="21. Render searchable DataTable" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="315" y="690" as="sourcePoint" />
+            <mxPoint x="125" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

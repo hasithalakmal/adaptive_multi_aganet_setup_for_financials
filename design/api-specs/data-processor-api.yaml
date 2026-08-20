@@ -1,0 +1,682 @@
+openapi: 3.0.3
+info:
+  title: Data Processor API
+  description: |
+    Silver Zone orchestration service. Drives the complete data processing pipeline:
+    - Reads CSV files from File Manager (Bronze Zone)
+    - Dynamically creates supplier-specific tables
+    - Calls Validation and Transformation Services per configured rules
+    - Routes records to clean or quarantine tables
+    - Manages quarantine correction workflows
+    - Publishes clean data to the Gold Zone Financial API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8004/api/v1
+    description: Local development
+
+tags:
+  - name: health
+  - name: suppliers
+  - name: batches
+  - name: rules
+    description: Supplier rule association management
+  - name: processing
+    description: Data processing and correction workflows
+  - name: results
+    description: Processing result queries
+  - name: publish
+    description: Gold zone publishing
+
+paths:
+
+  /health:
+    get:
+      tags: [health]
+      summary: Health check
+      operationId: healthCheck
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /suppliers:
+    post:
+      tags: [suppliers]
+      summary: Create a supplier (mirrors File Manager)
+      operationId: createSupplier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSupplierRequest'
+      responses:
+        '201':
+          description: Supplier created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+        '409':
+          description: Supplier already exists
+    get:
+      tags: [suppliers]
+      summary: List all suppliers
+      operationId: listSuppliers
+      responses:
+        '200':
+          description: List of suppliers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Supplier'
+
+  /supplier-batches:
+    post:
+      tags: [batches]
+      summary: Create a supplier batch
+      operationId: createSupplierBatch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSupplierBatchRequest'
+      responses:
+        '201':
+          description: Batch created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierBatch'
+    get:
+      tags: [batches]
+      summary: List all supplier batches
+      operationId: listSupplierBatches
+      parameters:
+        - name: supplier_id
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of batches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SupplierBatch'
+
+  /supplier-rules:
+    post:
+      tags: [rules]
+      summary: Associate validation/transformation rules with a supplier + country
+      description: |
+        Creates entries in supplier_rule_association and supplier_rule_params.
+        Rules are ordered by index_number and applied in that order during processing.
+      operationId: createSupplierRules
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSupplierRulesRequest'
+      responses:
+        '201':
+          description: Rules associated successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SupplierRuleAssociation'
+
+  /supplier-rules/{supplier_id}/{country}:
+    get:
+      tags: [rules]
+      summary: Get all rules for a supplier and country (ordered by index_number)
+      operationId: getSupplierRules
+      parameters:
+        - name: supplier_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: country
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 3
+            maxLength: 3
+      responses:
+        '200':
+          description: Ordered list of supplier rule associations with params
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SupplierRuleAssociationDetail'
+        '404':
+          description: Supplier not found
+
+  /process:
+    post:
+      tags: [processing]
+      summary: Trigger data processing for a batch and version
+      description: |
+        Full processing workflow:
+        1. Fetches CSV path from File Manager
+        2. Creates supplier-specific tables if missing (raw, clean, quarantine, error)
+        3. Ingests CSV rows into <supplier>_raw_data (status=READY)
+        4. Loads supplier + country rules from supplier_rule_association
+        5. For each row: applies transformations then validations
+        6. Routes to <supplier>_clean_data (READY) or <supplier>_quarantine_data + error_data (PENDING)
+        7. Updates raw record statuses (CLEANED or QUARANTINE)
+        8. Calls File Manager to store output CSV files
+        9. Returns processing summary
+      operationId: processData
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessRequest'
+      responses:
+        '200':
+          description: Processing complete
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProcessResult'
+        '400':
+          description: Batch/version not found or already processed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /process-correction:
+    post:
+      tags: [processing]
+      summary: Process a corrected quarantine file (re-upload flow)
+      description: |
+        Handles re-uploaded quarantine file (new version).
+        Reads the CSV from File Manager output_file_path and processes each row:
+        - discard=true: mark raw → DISCARD, previous quarantine → DISCARD
+        - bypass=true: mark raw → CLEANED, insert to clean table directly,
+                       previous quarantine → ACCEPTED, set clean_data_reference
+        - both false: re-run validation pipeline
+            - all pass → clean table, previous quarantine → FIXED with clean_data_reference
+            - any fail → new quarantine + errors, previous quarantine → NOT_FIXED with new_quarantine_reference
+      operationId: processCorrectionData
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessCorrectionRequest'
+      responses:
+        '200':
+          description: Correction processing complete
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CorrectionResult'
+        '400':
+          description: Input not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /create-tables:
+    post:
+      tags: [processing]
+      summary: Create supplier-specific tables (used by Multi-Agent Module)
+      description: |
+        Creates the 4 supplier-specific tables if they do not already exist.
+        Infers column types from the CSV file at the given path.
+      operationId: createTables
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTablesRequest'
+      responses:
+        '200':
+          description: Tables created or already exist
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateTablesResult'
+
+  /results/{supplier_batch_id}/{version_id}:
+    get:
+      tags: [results]
+      summary: Get processing result summary for a batch/version
+      operationId: getResults
+      parameters:
+        - name: supplier_batch_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: version_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Processing summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProcessResult'
+        '404':
+          description: No data found for batch/version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /clean-data/{supplier_batch_id}/{version_id}:
+    get:
+      tags: [results]
+      summary: Get clean records for a batch/version (paginated)
+      operationId: getCleanData
+      parameters:
+        - name: supplier_batch_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: version_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            default: 100
+      responses:
+        '200':
+          description: Paginated clean records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDataResponse'
+
+  /quarantine-data/{supplier_batch_id}/{version_id}:
+    get:
+      tags: [results]
+      summary: Get quarantine records for a batch/version (paginated)
+      operationId: getQuarantineData
+      parameters:
+        - name: supplier_batch_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: version_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [PENDING, FIXED, DISCARD, NOT_FIXED, ACCEPTED]
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            default: 100
+      responses:
+        '200':
+          description: Paginated quarantine records with error details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDataResponse'
+
+  /publish/{supplier_batch_id}:
+    put:
+      tags: [publish]
+      summary: Publish READY clean records to Gold Zone Financial API
+      description: |
+        Reads all READY records from <supplier>_clean_data for the given batch,
+        sends them to the Financial API POST /api/v1/publish,
+        then marks all sent records as PUBLISHED.
+      operationId: publishData
+      parameters:
+        - name: supplier_batch_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Data published successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublishResult'
+        '404':
+          description: Batch not found or no READY records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        service:
+          type: string
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        detail:
+          type: string
+
+    CreateSupplierRequest:
+      type: object
+      required: [supplier_name]
+      properties:
+        supplier_name:
+          type: string
+          example: acme_corp
+
+    Supplier:
+      type: object
+      properties:
+        id:
+          type: integer
+        supplier_code:
+          type: string
+
+    CreateSupplierBatchRequest:
+      type: object
+      required: [supplier_batch_id, supplier_id, country]
+      properties:
+        supplier_batch_id:
+          type: string
+        supplier_id:
+          type: integer
+        country:
+          type: string
+          minLength: 3
+          maxLength: 3
+
+    SupplierBatch:
+      type: object
+      properties:
+        id:
+          type: integer
+        supplier_batch_id:
+          type: string
+        supplier_id:
+          type: integer
+        country:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    RuleParamRequest:
+      type: object
+      required: [type, field_name, index_number]
+      properties:
+        type:
+          type: string
+          enum: [INPUT, OUTPUT]
+        field_name:
+          type: string
+          description: Supplier-specific field name that maps to this param position
+          example: company_name
+        index_number:
+          type: integer
+
+    RuleAssociationItemRequest:
+      type: object
+      required: [type, key_name, index_number, params]
+      properties:
+        type:
+          type: string
+          enum: [TRANSFORM, VALIDATE]
+        key_name:
+          type: string
+          description: transformation_key or rule_key
+          example: not_null_check
+        index_number:
+          type: integer
+          description: Execution order
+        is_active:
+          type: boolean
+          default: true
+        params:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleParamRequest'
+
+    CreateSupplierRulesRequest:
+      type: object
+      required: [supplier_id, country, rules]
+      properties:
+        supplier_id:
+          type: integer
+        country:
+          type: string
+          minLength: 3
+          maxLength: 3
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleAssociationItemRequest'
+
+    SupplierRuleAssociation:
+      type: object
+      properties:
+        id:
+          type: integer
+        supplier_id:
+          type: integer
+        country:
+          type: string
+        type:
+          type: string
+          enum: [TRANSFORM, VALIDATE]
+        key_name:
+          type: string
+        index_number:
+          type: integer
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    SupplierRuleParam:
+      type: object
+      properties:
+        id:
+          type: integer
+        rule_association_id:
+          type: integer
+        type:
+          type: string
+          enum: [INPUT, OUTPUT]
+        field_name:
+          type: string
+        index_number:
+          type: integer
+
+    SupplierRuleAssociationDetail:
+      allOf:
+        - $ref: '#/components/schemas/SupplierRuleAssociation'
+        - type: object
+          properties:
+            params:
+              type: array
+              items:
+                $ref: '#/components/schemas/SupplierRuleParam'
+
+    ProcessRequest:
+      type: object
+      required: [supplier_batch_id, version_id]
+      properties:
+        supplier_batch_id:
+          type: integer
+        version_id:
+          type: integer
+
+    ErrorBreakdownItem:
+      type: object
+      properties:
+        field_name:
+          type: string
+        error_count:
+          type: integer
+        percentage:
+          type: number
+          format: float
+
+    ProcessResult:
+      type: object
+      properties:
+        supplier_batch_id:
+          type: integer
+        version_id:
+          type: integer
+        total_records:
+          type: integer
+        cleaned_count:
+          type: integer
+        quarantine_count:
+          type: integer
+        cleaned_percentage:
+          type: number
+          format: float
+        quarantine_percentage:
+          type: number
+          format: float
+        error_breakdown:
+          type: array
+          description: Per-field error counts (for quarantine pie chart)
+          items:
+            $ref: '#/components/schemas/ErrorBreakdownItem'
+
+    ProcessCorrectionRequest:
+      type: object
+      required: [supplier_batch_id, version_id]
+      properties:
+        supplier_batch_id:
+          type: integer
+        version_id:
+          type: integer
+          description: The new version (previous version + 1) of the re-uploaded corrected file
+
+    CorrectionResult:
+      type: object
+      properties:
+        supplier_batch_id:
+          type: integer
+        version_id:
+          type: integer
+        total_processed:
+          type: integer
+        discarded:
+          type: integer
+        bypassed:
+          type: integer
+        newly_cleaned:
+          type: integer
+        still_quarantine:
+          type: integer
+
+    CreateTablesRequest:
+      type: object
+      required: [supplier_name, csv_file_path]
+      properties:
+        supplier_name:
+          type: string
+        csv_file_path:
+          type: string
+
+    CreateTablesResult:
+      type: object
+      properties:
+        tables_created:
+          type: array
+          items:
+            type: string
+        tables_already_existed:
+          type: array
+          items:
+            type: string
+
+    PaginatedDataResponse:
+      type: object
+      properties:
+        total:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+        records:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+
+    PublishResult:
+      type: object
+      properties:
+        supplier_batch_id:
+          type: integer
+        records_published:
+          type: integer
+        status:
+          type: string
+          example: success

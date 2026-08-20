@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="04-Process-Data" id="process-data-seq">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Ingest Data Batch — Process Data (Silver Zone Orchestration)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="10" width="1000" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Participants -->
+        <mxCell id="p1" value="User / React UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="Next.js BFF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="180" y="60" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="Data Processor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="File Manager" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="60" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" value="Validation Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6" value="Transformation Svc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines -->
+        <mxCell id="l1" value="" style="endArrow=none;dashed=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="100" as="sourcePoint"/><mxPoint x="80" y="1070" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l2" value="" style="endArrow=none;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="230" y="100" as="sourcePoint"/><mxPoint x="230" y="1070" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l3" value="" style="endArrow=none;dashed=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="100" as="sourcePoint"/><mxPoint x="395" y="1070" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l4" value="" style="endArrow=none;dashed=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="560" y="100" as="sourcePoint"/><mxPoint x="560" y="1070" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l5" value="" style="endArrow=none;dashed=1;strokeColor=#d6b656;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="725" y="100" as="sourcePoint"/><mxPoint x="725" y="1070" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l6" value="" style="endArrow=none;dashed=1;strokeColor=#9673a6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="895" y="100" as="sourcePoint"/><mxPoint x="895" y="1070" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Step 1: Check if processed -->
+        <mxCell id="sec1" value="--- STEP 1: CHECK IF ALREADY PROCESSED ---" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="118" width="980" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="1. Select supplier_batch (dropdown) + version_id → Submit" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="150" as="sourcePoint"/><mxPoint x="230" y="150" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. GET /api/v1/results/{batch_id}/{version_id}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="230" y="170" as="sourcePoint"/><mxPoint x="395" y="170" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="3. SELECT COUNT(*) FROM &lt;supplier&gt;_raw_data WHERE batch_id + version_id" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="190" as="sourcePoint"/><mxPoint x="1050" y="190" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="db_dp" value="esu_data_processor_db" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="178" width="110" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="cond1" value="If count = 0 → show Process Data button&#xa;If count &gt; 0 → show results directly (skip to step 13)" style="text;html=1;strokeColor=#b85450;fillColor=#f8cecc;align=left;verticalAlign=middle;rounded=1;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="415" y="195" width="380" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2: Trigger Processing -->
+        <mxCell id="sec2" value="--- STEP 2: TRIGGER PROCESSING ---" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="240" width="980" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="4. Click 'Process Data' button" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="272" as="sourcePoint"/><mxPoint x="230" y="272" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="5. POST /api/v1/process {supplier_batch_id, version_id}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="230" y="292" as="sourcePoint"/><mxPoint x="395" y="292" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Step 3: Get CSV -->
+        <mxCell id="sec3" value="--- STEP 3: LOAD CSV FROM FILE MANAGER ---" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="318" width="980" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" value="6. GET /api/v1/supplier-batch-inputs/{batch_id}/{version_id}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="350" as="sourcePoint"/><mxPoint x="560" y="350" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="7. {output_file_path: 'file_store/inputs/.../converted.csv'}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="560" y="368" as="sourcePoint"/><mxPoint x="395" y="368" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="8. Read CSV into DataFrame (pandas)" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="388" as="sourcePoint"/><mxPoint x="1050" y="388" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Step 4: Create tables -->
+        <mxCell id="sec4" value="--- STEP 4: CREATE SUPPLIER TABLES (if missing) ---" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="408" width="980" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" value="9. table_factory.create_supplier_tables(supplier_name, csv_columns, engine)" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="440" as="sourcePoint"/><mxPoint x="1050" y="440" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="note_tables" value="Creates: &lt;supplier&gt;_raw_data, _clean_data, _quarantine_data, _error_data&#xa;Column type: varchar(1000) unless max_len &gt; 500 → TEXT" style="text;html=1;strokeColor=#b85450;fillColor=#f8cecc;align=left;verticalAlign=middle;rounded=1;fontSize=9;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="415" y="448" width="400" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Step 5: Insert raw data -->
+        <mxCell id="sec5" value="--- STEP 5: INGEST RAW DATA ---" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="490" width="980" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m10" value="10. INSERT all CSV rows → &lt;supplier&gt;_raw_data (status=READY)" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="522" as="sourcePoint"/><mxPoint x="1050" y="522" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Step 6: Load rules -->
+        <mxCell id="sec6" value="--- STEP 6: LOAD SUPPLIER RULES ---" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="542" width="980" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m11" value="11. SELECT supplier_rule_association + supplier_rule_params (ordered by index_number)" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="574" as="sourcePoint"/><mxPoint x="1050" y="574" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Step 7: Per-row processing loop -->
+        <mxCell id="sec7" value="--- STEP 7: PER-ROW PROCESSING LOOP ---" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="594" width="980" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="loop_box" value="LOOP: for each row in raw_data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="622" width="250" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Transformations -->
+        <mxCell id="m12" value="12. For each TRANSFORM rule → POST /api/v1/execute {transformation_key, inputs: {field: value}}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="655" as="sourcePoint"/><mxPoint x="895" y="655" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m12r" value="12r. {outputs: {field_name: transformed_value}}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="895" y="672" as="sourcePoint"/><mxPoint x="395" y="672" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Validations -->
+        <mxCell id="m13" value="13. For each VALIDATE rule → POST /api/v1/execute {rule_key, inputs: {field: (transformed) value}}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="695" as="sourcePoint"/><mxPoint x="725" y="695" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m13r" value="13r. {valid: bool, description: str}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="725" y="712" as="sourcePoint"/><mxPoint x="395" y="712" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Routing decision -->
+        <mxCell id="decision" value="Decision: All validations passed?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="300" y="728" width="200" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- YES path -->
+        <mxCell id="m14" value="YES: INSERT &lt;supplier&gt;_clean_data (status=READY, raw_data_reference=raw.id)" style="endArrow=block;endFill=1;html=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="800" as="sourcePoint"/><mxPoint x="1050" y="800" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m15" value="UPDATE &lt;supplier&gt;_raw_data SET status=CLEANED" style="endArrow=block;endFill=1;html=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="820" as="sourcePoint"/><mxPoint x="1050" y="820" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- NO path -->
+        <mxCell id="m16" value="NO: INSERT &lt;supplier&gt;_quarantine_data (status=PENDING, transformed values)" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="844" as="sourcePoint"/><mxPoint x="1050" y="844" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m17" value="INSERT &lt;supplier&gt;_error_data (quarantine_id, field_name, error_note per failed validation)" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="864" as="sourcePoint"/><mxPoint x="1050" y="864" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m18" value="UPDATE &lt;supplier&gt;_raw_data SET status=QUARANTINE" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="884" as="sourcePoint"/><mxPoint x="1050" y="884" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Step 8: Store output files -->
+        <mxCell id="sec8" value="--- STEP 8: STORE OUTPUT FILES ---" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="906" width="980" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m19" value="19. POST /api/v1/store-output {batch_id, version_id, clean_records, quarantine_records (with error cols + discard/bypass cols)}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="938" as="sourcePoint"/><mxPoint x="560" y="938" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m20" value="20. Write clean CSV + quarantine CSV (with discard=false, bypass=false columns) → INSERT supplier_batch_output" style="endArrow=block;endFill=1;html=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="560" y="958" as="sourcePoint"/><mxPoint x="1050" y="958" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m21" value="21. {clean_file_path, quarantine_file_path}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="560" y="976" as="sourcePoint"/><mxPoint x="395" y="976" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Return summary -->
+        <mxCell id="m22" value="22. {total, cleaned, quarantine, cleaned_%, quarantine_%, error_breakdown}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="395" y="1000" as="sourcePoint"/><mxPoint x="230" y="1000" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m23" value="23. Render: pie charts, clean/quarantine DataTables, download buttons" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="230" y="1020" as="sourcePoint"/><mxPoint x="80" y="1020" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

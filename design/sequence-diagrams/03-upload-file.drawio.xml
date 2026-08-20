@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="03-Upload-File" id="upload-file-seq">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Ingest Data Batch — Upload File (Bronze Zone Ingestion)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="10" width="850" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Participants -->
+        <mxCell id="p1" value="User / React UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="60" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="Next.js BFF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="60" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="File Manager API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="60" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="File Store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="60" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines -->
+        <mxCell id="l1" value="" style="endArrow=none;dashed=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="110" y="100" as="sourcePoint"/><mxPoint x="110" y="800" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l2" value="" style="endArrow=none;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="290" y="100" as="sourcePoint"/><mxPoint x="290" y="800" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l3" value="" style="endArrow=none;dashed=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="490" y="100" as="sourcePoint"/><mxPoint x="490" y="800" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l4" value="" style="endArrow=none;dashed=1;strokeColor=#666666;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="680" y="100" as="sourcePoint"/><mxPoint x="680" y="800" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Flow -->
+        <mxCell id="sec1" value="--- UPLOAD FILE FLOW ---" style="text;html=1;strokeColor=none;fillColor=#ffe6cc;align=center;verticalAlign=middle;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="50" y="118" width="750" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m1" value="1. Select supplier_batch (dropdown), version_id, notes, file_type, upload file" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="110" y="155" as="sourcePoint"/><mxPoint x="290" y="155" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. POST /api/v1/upload (multipart: file, supplier_batch_id, version_id, file_type, notes)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="290" y="175" as="sourcePoint"/><mxPoint x="490" y="175" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Reader selection -->
+        <mxCell id="note_reader" value="ReaderFactory.get_reader(file_type)" style="text;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=middle;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="510" y="193" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" value="3. Read file bytes using appropriate Reader strategy" style="endArrow=block;endFill=1;html=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="490" y="195" as="sourcePoint"/><mxPoint x="780" y="195" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="readers" value="CsvReader | XlsxReader | XlsReader | XmlReader | PdfReader | JpegReader" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="800" y="183" width="280" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Transformer -->
+        <mxCell id="note_trans" value="Transformer → pandas DataFrame" style="text;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=middle;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="510" y="228" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="4. Transform raw content → pandas DataFrame (Transformer strategy)" style="endArrow=block;endFill=1;html=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="490" y="230" as="sourcePoint"/><mxPoint x="780" y="230" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Header normalization -->
+        <mxCell id="m5" value="5. Normalize headers: col.strip().lower().replace(' ', '_')" style="endArrow=block;endFill=1;html=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="490" y="258" as="sourcePoint"/><mxPoint x="780" y="258" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Save original file -->
+        <mxCell id="m6" value="6. Save original file → file_store/inputs/&lt;batch&gt;/&lt;version&gt;/original.&lt;ext&gt;" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="490" y="282" as="sourcePoint"/><mxPoint x="680" y="282" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Loader writes CSV -->
+        <mxCell id="m7" value="7. Loader: write DataFrame to CSV → file_store/inputs/&lt;batch&gt;/&lt;version&gt;/converted.csv" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="490" y="305" as="sourcePoint"/><mxPoint x="680" y="305" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="8. File saved ✓" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="680" y="322" as="sourcePoint"/><mxPoint x="490" y="322" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- DB insert -->
+        <mxCell id="m9" value="9. INSERT supplier_batch_input (input_file_path, output_file_path, file_type, version_id, notes)" style="endArrow=block;endFill=1;html=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="490" y="345" as="sourcePoint"/><mxPoint x="900" y="345" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="db_fm" value="esu_file_manager_db" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="910" y="332" width="110" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Return -->
+        <mxCell id="m10" value="10. 201 {id, supplier_batch_id, version_id, input_file_path, output_file_path}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="490" y="380" as="sourcePoint"/><mxPoint x="290" y="380" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="11. Upload successful — show file details and converted CSV preview" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="290" y="400" as="sourcePoint"/><mxPoint x="110" y="400" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Notes box -->
+        <mxCell id="notes_box" value="Strategy Pattern Note:&#xa;• CsvReader → DataFrame directly via pd.read_csv()&#xa;• XlsxReader / XlsReader → pd.read_excel()&#xa;• XmlReader → xml.etree.ElementTree → records → DataFrame&#xa;• PdfReader → pdfplumber → extract tables → DataFrame&#xa;• JpegReader → pytesseract OCR → parse table text → DataFrame" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;rounded=1;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="50" y="440" width="450" height="110" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

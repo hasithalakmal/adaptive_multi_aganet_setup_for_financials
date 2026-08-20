@@ -1,0 +1,345 @@
+openapi: 3.0.3
+info:
+  title: Transformation Service API
+  description: |
+    Silver Zone service that manages data transformation rules and executes them against supplied data.
+    Transformations are stored as Python files with a `process(*args)` entry point.
+    Examples: trim whitespace, capitalize text, normalize phone numbers, format dates.
+    Transformation logic is supplier-agnostic; field mapping is handled by the Data Processor.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8003/api/v1
+    description: Local development
+
+tags:
+  - name: health
+    description: Service health check
+  - name: transformations
+    description: Transformation rule management
+  - name: execute
+    description: Transformation execution
+
+paths:
+
+  /health:
+    get:
+      tags: [health]
+      summary: Health check
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /transformations:
+    post:
+      tags: [transformations]
+      summary: Create a transformation rule
+      description: |
+        Creates a new transformation rule. Accepts a Python file implementing `process(*args)`.
+        The file is stored at `transform_scripts/<transformation_key>.py`.
+
+        Type constraints:
+        - SINGLE_FIELD: exactly 1 input param, 1 output param
+        - MULTI_FIELD: multiple input params, multiple output params
+      operationId: createTransformation
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [transformation_key, type, python_file]
+              properties:
+                transformation_key:
+                  type: string
+                  description: Unique transformation identifier (used as Python filename)
+                  example: trim_and_upper
+                description:
+                  type: string
+                  example: Trims whitespace and converts text to uppercase
+                type:
+                  type: string
+                  enum: [SINGLE_FIELD, MULTI_FIELD]
+                python_file:
+                  type: string
+                  format: binary
+                  description: |
+                    Python file implementing the transformation logic.
+                    Must expose: process(*args) -> dict with output field names as keys and transformed values.
+                input_params:
+                  type: string
+                  description: |
+                    JSON array of input parameter definitions.
+                    Example: [{"name": "value", "data_type": "TEXT", "is_required": true, "index_number": 0}]
+                output_params:
+                  type: string
+                  description: |
+                    JSON array of output parameter definitions.
+                    Example: [{"name": "transformed_value", "data_type": "TEXT", "index_number": 0}]
+      responses:
+        '201':
+          description: Transformation created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransformationDetail'
+        '400':
+          description: Validation error (e.g., wrong param count for type)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Transformation key already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    get:
+      tags: [transformations]
+      summary: List all transformation rules
+      operationId: listTransformations
+      parameters:
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [SINGLE_FIELD, MULTI_FIELD]
+      responses:
+        '200':
+          description: List of transformations with input/output params
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TransformationDetail'
+
+  /transformations/{transformation_key}:
+    get:
+      tags: [transformations]
+      summary: Get transformation detail by key
+      operationId: getTransformation
+      parameters:
+        - name: transformation_key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Transformation detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransformationDetail'
+        '404':
+          description: Transformation not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /transformations/by-id/{transformation_id}:
+    delete:
+      tags: [transformations]
+      summary: Delete a transformation rule by ID
+      operationId: deleteTransformation
+      parameters:
+        - name: transformation_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Transformation deleted
+        '404':
+          description: Transformation not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /execute:
+    post:
+      tags: [execute]
+      summary: Execute a transformation against supplied input values
+      description: |
+        Dynamically loads the Python file for the given transformation_key and calls `process()`
+        with the supplied input values in index_number order.
+
+        Returns a map of output field names to transformed values.
+      operationId: executeTransformation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExecuteTransformationRequest'
+      responses:
+        '200':
+          description: Transformation result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecuteTransformationResponse'
+        '404':
+          description: Transformation not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Invalid inputs for the transformation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Python execution error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+          example: transformation-service
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        detail:
+          type: string
+
+    MethodParam:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          example: value
+        data_type:
+          type: string
+          enum: [INT, DECIMAL, TEXT, BOOLEAN, DATA_FRAME]
+
+    TransformationInput:
+      type: object
+      properties:
+        transformation_id:
+          type: integer
+        param_id:
+          type: integer
+        index_number:
+          type: integer
+        is_required:
+          type: boolean
+        param:
+          $ref: '#/components/schemas/MethodParam'
+
+    TransformationOutput:
+      type: object
+      properties:
+        transformation_id:
+          type: integer
+        param_id:
+          type: integer
+        index_number:
+          type: integer
+        param:
+          $ref: '#/components/schemas/MethodParam'
+
+    TransformationDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+        transformation_key:
+          type: string
+          example: trim_and_upper
+        description:
+          type: string
+          nullable: true
+        transformation_file_path:
+          type: string
+          example: transform_scripts/trim_and_upper.py
+        type:
+          type: string
+          enum: [SINGLE_FIELD, MULTI_FIELD]
+        created_at:
+          type: string
+          format: date-time
+        inputs:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransformationInput'
+        outputs:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransformationOutput'
+
+    ExecuteTransformationRequest:
+      type: object
+      required: [transformation_key, inputs]
+      properties:
+        transformation_key:
+          type: string
+          description: The transformation to execute
+          example: trim_and_upper
+        inputs:
+          type: object
+          description: |
+            Key-value map of input param names to their values.
+          additionalProperties: true
+          example:
+            value: "  apple inc.  "
+
+    ExecuteTransformationResponse:
+      type: object
+      properties:
+        outputs:
+          type: object
+          description: |
+            Key-value map of output param names to their transformed values.
+          additionalProperties: true
+          example:
+            transformed_value: "APPLE INC."
+
+  examples:
+    TrimUpperFile:
+      summary: Example trim_and_upper.py
+      value: |
+        def process(value):
+            result = str(value).strip().upper() if value is not None else ''
+            return {"transformed_value": result}
+
+    FormatDateFile:
+      summary: Example format_date.py (MULTI_FIELD)
+      value: |
+        from datetime import datetime
+        def process(date_str, input_format, output_format):
+            try:
+                parsed = datetime.strptime(str(date_str), input_format)
+                return {"formatted_date": parsed.strftime(output_format)}
+            except Exception as e:
+                return {"formatted_date": date_str}

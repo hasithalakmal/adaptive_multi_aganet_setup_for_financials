@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="06-AI-Ingestion" id="ai-ingestion-seq">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="AI Powered Ingestion — Multi-Agent Module (Configurable: Claude / Ollama / Groq + Centralized / Pipeline / P2P)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="10" width="1100" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Participants -->
+        <mxCell id="p1" value="User / React UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="Next.js BFF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="185" y="60" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="Multi-Agent Module" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="345" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="File Manager" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="515" y="60" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" value="Data Processor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6" value="Validation Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="845" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p7" value="Transform Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p8" value="LLM Backend&#xa;(Claude/Ollama/Groq)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="55" width="110" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines -->
+        <mxCell id="l1" value="" style="endArrow=none;dashed=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="100" as="sourcePoint"/><mxPoint x="80" y="980" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l2" value="" style="endArrow=none;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="100" as="sourcePoint"/><mxPoint x="235" y="980" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l3" value="" style="endArrow=none;dashed=1;strokeColor=#9673a6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="100" as="sourcePoint"/><mxPoint x="400" y="980" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l4" value="" style="endArrow=none;dashed=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="565" y="100" as="sourcePoint"/><mxPoint x="565" y="980" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l5" value="" style="endArrow=none;dashed=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="730" y="100" as="sourcePoint"/><mxPoint x="730" y="980" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l6" value="" style="endArrow=none;dashed=1;strokeColor=#d6b656;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="900" y="100" as="sourcePoint"/><mxPoint x="900" y="980" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l7" value="" style="endArrow=none;dashed=1;strokeColor=#666666;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1070" y="100" as="sourcePoint"/><mxPoint x="1070" y="980" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l8" value="" style="endArrow=none;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1240" y="100" as="sourcePoint"/><mxPoint x="1240" y="980" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- CONFIG STEP -->
+        <mxCell id="sec0" value="--- STEP 0: USER CONFIGURES AGENT ---" style="text;html=1;strokeColor=none;fillColor=#e1d5e7;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="118" width="1280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m0a" value="0a. Select agent_type (claude/ollama/groq) + communication_method → PUT /api/v1/config" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="150" as="sourcePoint"/><mxPoint x="400" y="150" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m0b" value="0b. Config saved {agent_type, communication_method}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="168" as="sourcePoint"/><mxPoint x="80" y="168" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- UPLOAD + TRIGGER -->
+        <mxCell id="sec1" value="--- STEP 1: UPLOAD FILE + TRIGGER AI INGEST ---" style="text;html=1;strokeColor=none;fillColor=#e1d5e7;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="190" width="1280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="1. Upload file + select supplier_batch + version_id" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="222" as="sourcePoint"/><mxPoint x="235" y="222" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. POST /api/v1/upload → File Manager (store + convert CSV)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="242" as="sourcePoint"/><mxPoint x="565" y="242" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="3. {input_id, output_file_path}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="565" y="260" as="sourcePoint"/><mxPoint x="235" y="260" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="4. POST /api/v1/ingest {supplier_batch_id, version_id, supplier_id, country}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="282" as="sourcePoint"/><mxPoint x="400" y="282" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="note_orch" value="Orchestrator selected based on config:&#xa;centralized_planner | pipeline | peer_to_peer" style="text;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;align=left;verticalAlign=middle;rounded=1;fontSize=9;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="420" y="275" width="270" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- AGENT 1: SCHEMA AGENT -->
+        <mxCell id="sec2" value="--- AGENT 1: SCHEMA AGENT (create supplier tables) ---" style="text;html=1;strokeColor=none;fillColor=#ffe6cc;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="320" width="1280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" value="5. GET /api/v1/supplier-batch-inputs/{batch_id}/{version_id}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="352" as="sourcePoint"/><mxPoint x="565" y="352" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="6. {output_file_path} → read CSV headers" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="565" y="370" as="sourcePoint"/><mxPoint x="400" y="370" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="7. POST /api/v1/create-tables {supplier_name, csv_file_path}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="390" as="sourcePoint"/><mxPoint x="730" y="390" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="8. {tables_created: [...], tables_already_existed: [...]}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="730" y="408" as="sourcePoint"/><mxPoint x="400" y="408" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- AGENT 2: RULE MAPPER AGENT -->
+        <mxCell id="sec3" value="--- AGENT 2: RULE MAPPER AGENT (LLM decides rule-to-field mapping) ---" style="text;html=1;strokeColor=none;fillColor=#fff2cc;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="430" width="1280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" value="9. GET /api/v1/rules (all validation rules)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="462" as="sourcePoint"/><mxPoint x="900" y="462" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="10. GET /api/v1/transformations (all transformation rules)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="482" as="sourcePoint"/><mxPoint x="1070" y="482" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="11. Build LLM prompt: [csv_columns, validation_rules, transformation_rules] + instruction to map rules to fields" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="506" as="sourcePoint"/><mxPoint x="1240" y="506" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="note_llm" value="Prompt asks LLM: 'Given these CSV columns and available rules, which rules apply to which fields and in what order?'" style="text;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;align=left;verticalAlign=middle;rounded=1;fontSize=9;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="700" y="514" width="480" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m12" value="12. LLM response: [{rule_key, type, input_fields, output_fields, reasoning}]" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1240" y="540" as="sourcePoint"/><mxPoint x="400" y="540" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- AGENT 3: RULE WRITER AGENT -->
+        <mxCell id="sec4" value="--- AGENT 3: RULE WRITER AGENT (persist mappings to Data Processor) ---" style="text;html=1;strokeColor=none;fillColor=#f8cecc;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="562" width="1280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m13" value="13. POST /api/v1/supplier-rules {supplier_id, country, rules: mapped_rules_with_params}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="594" as="sourcePoint"/><mxPoint x="730" y="594" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m14" value="14. INSERT supplier_rule_association + supplier_rule_params" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="730" y="614" as="sourcePoint"/><mxPoint x="1290" y="614" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m15" value="15. {rules_persisted: N}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="730" y="634" as="sourcePoint"/><mxPoint x="400" y="634" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- COMMUNICATION PATTERN NOTE -->
+        <mxCell id="pattern_note" value="Communication Pattern Variants:&#xa;CENTRALIZED: Orchestrator LLM decides agent order + passes outputs&#xa;PIPELINE: Schema → RuleMapper → RuleWriter (fixed sequence, output of each feeds next)&#xa;PEER-TO-PEER: Agents emit events (schema_ready, mapping_ready); peers react" style="text;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;align=left;verticalAlign=top;rounded=1;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="30" y="656" width="560" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- RETURN RESULTS -->
+        <mxCell id="sec5" value="--- RETURN RESULTS TO UI ---" style="text;html=1;strokeColor=none;fillColor=#e1d5e7;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="738" width="1280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m16" value="16. Return IngestResult: {tables_created, rule_mappings, rules_persisted, agent_durations}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="770" as="sourcePoint"/><mxPoint x="235" y="770" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m17" value="17. Display results: tables created list, rule mapping decisions (with LLM reasoning), rules persisted count" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="790" as="sourcePoint"/><mxPoint x="80" y="790" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- POST-AI STEP -->
+        <mxCell id="sec6" value="--- OPTIONAL: TRIGGER STANDARD PROCESSING AFTER AI SETUP ---" style="text;html=1;strokeColor=none;fillColor=#e1d5e7;align=center;verticalAlign=middle;rounded=1;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="812" width="1280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="m18" value="18. [Optional] POST /api/v1/process → Data Processor runs full validation + transformation pipeline using AI-mapped rules" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="844" as="sourcePoint"/><mxPoint x="730" y="844" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m19" value="19. Return processing results (same as standard Process Data flow)" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="730" y="864" as="sourcePoint"/><mxPoint x="80" y="864" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

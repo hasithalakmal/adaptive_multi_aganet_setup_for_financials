@@ -1,0 +1,336 @@
+openapi: 3.0.3
+info:
+  title: Validation Service API
+  description: |
+    Silver Zone service that manages generic validation rules and executes them against supplied data.
+    Rules are stored as Python files with a `process(*args)` entry point.
+    Rule logic is supplier-agnostic; field mapping is handled by the Data Processor via supplier_rule_params.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8002/api/v1
+    description: Local development
+
+tags:
+  - name: health
+    description: Service health check
+  - name: rules
+    description: Validation rule management
+  - name: execute
+    description: Rule execution
+
+paths:
+
+  /health:
+    get:
+      tags: [health]
+      summary: Health check
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /rules:
+    post:
+      tags: [rules]
+      summary: Create a validation rule
+      description: |
+        Creates a new validation rule. Accepts a Python file implementing `process(*args)`.
+        The file is stored at `rule_scripts/<rule_key>.py`.
+
+        Type constraints:
+        - SINGLE_FIELD: exactly 1 input param
+        - MULTI_FIELD: 1 or more input params
+        - MULTI_RAW: exactly 1 input param with data_type = DATA_FRAME
+      operationId: createRule
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [rule_key, type, python_file]
+              properties:
+                rule_key:
+                  type: string
+                  description: Unique rule identifier (used as Python filename)
+                  example: not_null_check
+                rule_description:
+                  type: string
+                  description: Human-readable description of what the rule validates
+                  example: Validates that the given field value is not null or empty
+                type:
+                  type: string
+                  enum: [SINGLE_FIELD, MULTI_FIELD, MULTI_RAW]
+                python_file:
+                  type: string
+                  format: binary
+                  description: |
+                    Python file implementing the validation logic.
+                    Must expose: process(*args) -> dict with keys 'valid' (bool) and 'description' (str)
+                params:
+                  type: string
+                  description: |
+                    JSON array of input parameter definitions.
+                    Example: [{"name": "value", "data_type": "TEXT", "is_required": true, "index_number": 0}]
+      responses:
+        '201':
+          description: Rule created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuleDetail'
+        '400':
+          description: Validation error (e.g., wrong param count for type)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Rule key already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    get:
+      tags: [rules]
+      summary: List all validation rules
+      description: Returns all rules with their input parameters.
+      operationId: listRules
+      parameters:
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [SINGLE_FIELD, MULTI_FIELD, MULTI_RAW]
+      responses:
+        '200':
+          description: List of rules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RuleDetail'
+
+  /rules/{rule_key}:
+    get:
+      tags: [rules]
+      summary: Get rule detail by rule_key
+      operationId: getRule
+      parameters:
+        - name: rule_key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Rule detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuleDetail'
+        '404':
+          description: Rule not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /rules/by-id/{rule_id}:
+    delete:
+      tags: [rules]
+      summary: Delete a validation rule by ID
+      operationId: deleteRule
+      parameters:
+        - name: rule_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Rule deleted
+        '404':
+          description: Rule not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /execute:
+    post:
+      tags: [execute]
+      summary: Execute a validation rule against supplied input values
+      description: |
+        Dynamically loads the Python file for the given rule_key and calls `process()`
+        with the supplied input values in index_number order.
+
+        Returns validation result: valid=true means data passes, valid=false means data fails
+        with description explaining the failure reason.
+      operationId: executeRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExecuteRuleRequest'
+      responses:
+        '200':
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecuteRuleResponse'
+        '404':
+          description: Rule not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Invalid inputs for the rule
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Python execution error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecuteRuleResponse'
+              example:
+                valid: false
+                description: "execution error: name 'value' is not defined"
+
+components:
+  schemas:
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+          example: validation-service
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        detail:
+          type: string
+
+    MethodParam:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          description: Parameter name as used in the Python process() signature
+          example: value
+        data_type:
+          type: string
+          enum: [INT, DECIMAL, TEXT, BOOLEAN, DATA_FRAME]
+
+    RuleInput:
+      type: object
+      properties:
+        rule_id:
+          type: integer
+        input_param_id:
+          type: integer
+        is_required:
+          type: boolean
+        index_number:
+          type: integer
+          description: Order in which param is passed to process()
+        param:
+          $ref: '#/components/schemas/MethodParam'
+
+    RuleDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+        rule_key:
+          type: string
+          example: not_null_check
+        rule_description:
+          type: string
+          nullable: true
+        rule_file_path:
+          type: string
+          example: rule_scripts/not_null_check.py
+        type:
+          type: string
+          enum: [SINGLE_FIELD, MULTI_FIELD, MULTI_RAW]
+        created_at:
+          type: string
+          format: date-time
+        inputs:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleInput'
+
+    ExecuteRuleRequest:
+      type: object
+      required: [rule_key, inputs]
+      properties:
+        rule_key:
+          type: string
+          description: The rule to execute
+          example: not_null_check
+        inputs:
+          type: object
+          description: |
+            Key-value map of input param names to their values.
+            Keys must match the param names defined in method_params for this rule.
+          additionalProperties: true
+          example:
+            value: "Apple Inc."
+
+    ExecuteRuleResponse:
+      type: object
+      properties:
+        valid:
+          type: boolean
+          description: True if data passes the validation, false if it fails
+        description:
+          type: string
+          description: Human-readable result message from the Python process() method
+      example:
+        valid: true
+        description: "Field value is not null"
+
+  examples:
+    NotNullRuleFile:
+      summary: Example not_null_check.py
+      value: |
+        def process(value):
+            if value is None or str(value).strip() == '':
+                return {"valid": False, "description": f"Value is null or empty"}
+            return {"valid": True, "description": "Value is not null"}
+
+    SumCheckRuleFile:
+      summary: Example sum_check.py (MULTI_FIELD)
+      value: |
+        def process(field1, field2, expected_sum):
+            try:
+                if float(field1) + float(field2) == float(expected_sum):
+                    return {"valid": True, "description": "Sum check passed"}
+                return {"valid": False, "description": f"{field1} + {field2} != {expected_sum}"}
+            except Exception as e:
+                return {"valid": False, "description": str(e)}

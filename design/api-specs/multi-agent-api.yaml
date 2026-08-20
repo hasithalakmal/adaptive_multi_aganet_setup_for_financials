@@ -1,0 +1,316 @@
+openapi: 3.0.3
+info:
+  title: Multi-Agent Module API
+  description: |
+    Silver Zone AI automation service. Uses configurable LLM agents to automate:
+    1. Supplier-specific table creation in the Data Processor DB
+    2. Intelligent rule-to-field mapping using LLM reasoning
+    3. Persisting rule associations to the Data Processor
+
+    Supports pluggable LLM backends (Claude, Ollama, Groq) and
+    configurable agent communication patterns (Centralized Planner, Pipeline, Peer-to-Peer).
+
+    The rest of the pipeline works without this module — it only automates manual setup steps.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8005/api/v1
+    description: Local development
+
+tags:
+  - name: health
+  - name: config
+    description: Agent and communication pattern configuration
+  - name: ingest
+    description: AI-powered ingestion workflow
+
+paths:
+
+  /health:
+    get:
+      tags: [health]
+      summary: Health check
+      operationId: healthCheck
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /config:
+    get:
+      tags: [config]
+      summary: Get current agent configuration
+      operationId: getConfig
+      responses:
+        '200':
+          description: Current configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentConfig'
+    put:
+      tags: [config]
+      summary: Update agent configuration
+      description: |
+        Sets the LLM backend and communication pattern to use for all subsequent ingest operations.
+        Changes take effect immediately for new requests.
+      operationId: updateConfig
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateConfigRequest'
+      responses:
+        '200':
+          description: Configuration updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentConfig'
+        '400':
+          description: Invalid agent_type or communication_method value
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /ingest:
+    post:
+      tags: [ingest]
+      summary: Trigger AI-powered ingestion for a batch
+      description: |
+        Runs the 3-agent pipeline using the configured orchestration pattern:
+
+        **Schema Agent**
+        - Reads CSV headers from File Manager for the given batch/version
+        - Calls Data Processor to create supplier-specific tables if missing
+
+        **Rule Mapper Agent**
+        - Fetches all validation rules from Validation Service
+        - Fetches all transformation rules from Transformation Service
+        - Passes rules + CSV column names to LLM
+        - LLM reasons about which rules apply to which fields and in what order
+
+        **Rule Writer Agent**
+        - Persists rule mapping decisions to Data Processor supplier_rule_association + supplier_rule_params
+
+        After all agents complete, the batch is ready for standard processing via Data Processor POST /api/v1/process.
+      operationId: triggerIngest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngestRequest'
+      responses:
+        '200':
+          description: AI ingestion complete
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestResult'
+        '400':
+          description: Batch/version not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Agent execution error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /ingest/status/{job_id}:
+    get:
+      tags: [ingest]
+      summary: Get status of an async ingest job
+      description: |
+        For long-running ingest jobs, poll this endpoint for status.
+        Returns the current agent step and partial results.
+      operationId: getIngestStatus
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Job status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestStatus'
+        '404':
+          description: Job not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        service:
+          type: string
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        detail:
+          type: string
+
+    AgentConfig:
+      type: object
+      properties:
+        agent_type:
+          type: string
+          enum: [claude, ollama, groq]
+          description: LLM backend to use for agent reasoning
+        communication_method:
+          type: string
+          enum: [centralized_planner, pipeline, peer_to_peer]
+          description: |
+            How agents coordinate:
+            - centralized_planner: orchestrator LLM routes tasks to sub-agents
+            - pipeline: agents run sequentially, each output feeds next
+            - peer_to_peer: agents communicate directly via event queue
+        model_override:
+          type: string
+          nullable: true
+          description: |
+            Optional model name override (e.g., "llama3.2" for Ollama, "llama-3.3-70b-versatile" for Groq)
+            If null, uses the default model for the selected agent_type.
+
+    UpdateConfigRequest:
+      type: object
+      required: [agent_type, communication_method]
+      properties:
+        agent_type:
+          type: string
+          enum: [claude, ollama, groq]
+        communication_method:
+          type: string
+          enum: [centralized_planner, pipeline, peer_to_peer]
+        model_override:
+          type: string
+          nullable: true
+
+    IngestRequest:
+      type: object
+      required: [supplier_batch_id, version_id, supplier_id, country]
+      properties:
+        supplier_batch_id:
+          type: integer
+        version_id:
+          type: integer
+        supplier_id:
+          type: integer
+        country:
+          type: string
+          minLength: 3
+          maxLength: 3
+        async_mode:
+          type: boolean
+          default: false
+          description: If true, returns a job_id immediately and processes in background
+
+    AgentStepResult:
+      type: object
+      properties:
+        agent_name:
+          type: string
+          example: SchemaAgent
+        status:
+          type: string
+          enum: [pending, running, completed, failed]
+        message:
+          type: string
+        duration_seconds:
+          type: number
+          format: float
+        details:
+          type: object
+          additionalProperties: true
+
+    RuleMappingDecision:
+      type: object
+      properties:
+        rule_key:
+          type: string
+        type:
+          type: string
+          enum: [VALIDATE, TRANSFORM]
+        input_fields:
+          type: array
+          items:
+            type: string
+        output_fields:
+          type: array
+          items:
+            type: string
+        reasoning:
+          type: string
+          description: LLM explanation for why this rule was applied to these fields
+
+    IngestResult:
+      type: object
+      properties:
+        supplier_batch_id:
+          type: integer
+        version_id:
+          type: integer
+        agent_type_used:
+          type: string
+        communication_method_used:
+          type: string
+        schema_agent:
+          $ref: '#/components/schemas/AgentStepResult'
+        rule_mapper_agent:
+          $ref: '#/components/schemas/AgentStepResult'
+        rule_writer_agent:
+          $ref: '#/components/schemas/AgentStepResult'
+        tables_created:
+          type: array
+          items:
+            type: string
+        rule_mappings:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleMappingDecision'
+        rules_persisted:
+          type: integer
+        total_duration_seconds:
+          type: number
+          format: float
+
+    IngestStatus:
+      type: object
+      properties:
+        job_id:
+          type: string
+        status:
+          type: string
+          enum: [pending, running, completed, failed]
+        current_step:
+          type: string
+          example: RuleMapperAgent
+        result:
+          nullable: true
+          $ref: '#/components/schemas/IngestResult'
+        error:
+          type: string
+          nullable: true

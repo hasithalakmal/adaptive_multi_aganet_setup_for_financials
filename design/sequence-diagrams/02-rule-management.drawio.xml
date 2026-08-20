@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="02-Rule-Management" id="rule-mgmt-seq">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Rule Management — Add Validation, Add Transformation, Associate Supplier Rules" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="10" width="950" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Participants -->
+        <mxCell id="p1" value="User / React UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="Next.js BFF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="Validation Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="60" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="Transformation Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="60" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" value="Data Processor API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="60" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines -->
+        <mxCell id="l1" value="" style="endArrow=none;dashed=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="95" y="100" as="sourcePoint"/><mxPoint x="95" y="970" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l2" value="" style="endArrow=none;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="255" y="100" as="sourcePoint"/><mxPoint x="255" y="970" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l3" value="" style="endArrow=none;dashed=1;strokeColor=#d6b656;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="430" y="100" as="sourcePoint"/><mxPoint x="430" y="970" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l4" value="" style="endArrow=none;dashed=1;strokeColor=#9673a6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="610" y="100" as="sourcePoint"/><mxPoint x="610" y="970" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l5" value="" style="endArrow=none;dashed=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="790" y="100" as="sourcePoint"/><mxPoint x="790" y="970" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- === ADD VALIDATION RULE === -->
+        <mxCell id="sec1" value="--- ADD VALIDATION RULE ---" style="text;html=1;strokeColor=none;fillColor=#fff2cc;align=center;verticalAlign=middle;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="870" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m1" value="1. Fill form (rule_key, type, params) + upload .py file" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="95" y="158" as="sourcePoint"/><mxPoint x="255" y="158" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. POST /api/v1/rules (multipart: rule_key, type, params JSON, .py file)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="255" y="178" as="sourcePoint"/><mxPoint x="430" y="178" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="3. Validate type constraints (SINGLE=1 param, MULTI_RAW=DATA_FRAME)" style="endArrow=block;endFill=1;html=1;strokeColor=#d6b656;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="430" y="198" as="sourcePoint"/><mxPoint x="900" y="198" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="note1" value="Internal: save file to rule_scripts/&lt;rule_key&gt;.py" style="text;html=1;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=middle;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="205" width="280" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="4. INSERT rules, method_params, rule_inputs → esu_validation_db" style="endArrow=block;endFill=1;html=1;strokeColor=#d6b656;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="430" y="232" as="sourcePoint"/><mxPoint x="900" y="232" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="db_val" value="esu_validation_db" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="910" y="218" width="100" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" value="5. 201 {id, rule_key, type, inputs}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="430" y="270" as="sourcePoint"/><mxPoint x="255" y="270" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="6. Rule created — show success toast" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="255" y="288" as="sourcePoint"/><mxPoint x="95" y="288" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- === ADD TRANSFORMATION === -->
+        <mxCell id="sec2" value="--- ADD TRANSFORMATION RULE ---" style="text;html=1;strokeColor=none;fillColor=#e1d5e7;align=center;verticalAlign=middle;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="308" width="870" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m7" value="7. Fill form (transformation_key, type, input params, output params) + upload .py file" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="95" y="346" as="sourcePoint"/><mxPoint x="255" y="346" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="8. POST /api/v1/transformations (multipart)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="255" y="366" as="sourcePoint"/><mxPoint x="610" y="366" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="note2" value="Internal: save file to transform_scripts/&lt;transformation_key&gt;.py" style="text;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;align=left;verticalAlign=middle;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="625" y="373" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" value="9. INSERT transformations, method_params, transformation_inputs, transformation_outputs" style="endArrow=block;endFill=1;html=1;strokeColor=#9673a6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="610" y="400" as="sourcePoint"/><mxPoint x="900" y="400" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="db_trans" value="esu_transformation_db" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="910" y="388" width="110" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m10" value="10. 201 {id, transformation_key, type}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="610" y="435" as="sourcePoint"/><mxPoint x="255" y="435" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="11. Transformation created — show success toast" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="255" y="453" as="sourcePoint"/><mxPoint x="95" y="453" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- === ASSOCIATE SUPPLIER RULES === -->
+        <mxCell id="sec3" value="--- ASSOCIATE SUPPLIER RULES ---" style="text;html=1;strokeColor=none;fillColor=#f8cecc;align=center;verticalAlign=middle;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="473" width="870" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m12" value="12. Load page → fetch suppliers (GET /suppliers)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="95" y="510" as="sourcePoint"/><mxPoint x="255" y="510" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m13" value="13. GET /api/v1/suppliers (Data Processor)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="255" y="530" as="sourcePoint"/><mxPoint x="790" y="530" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m14" value="14. GET /api/v1/rules (Validation Service)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="255" y="550" as="sourcePoint"/><mxPoint x="430" y="550" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m15" value="15. GET /api/v1/transformations (Transformation Service)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="255" y="570" as="sourcePoint"/><mxPoint x="610" y="570" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m16" value="16. Render form with supplier dropdown, validation/transformation rule dropdowns" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="255" y="592" as="sourcePoint"/><mxPoint x="95" y="592" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m17" value="17. User builds ordered rule list (type + key + input/output field names)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="95" y="618" as="sourcePoint"/><mxPoint x="255" y="618" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m18" value="18. POST /api/v1/supplier-rules {supplier_id, country, rules: [{type, key_name, index, params}]}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="255" y="642" as="sourcePoint"/><mxPoint x="790" y="642" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m19" value="19. INSERT supplier_rule_association + supplier_rule_params" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="790" y="662" as="sourcePoint"/><mxPoint x="960" y="662" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="db_dp" value="esu_data_processor_db" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="970" y="648" width="110" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="m20" value="20. 201 [{id, supplier_id, key_name, index_number}, ...]" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="790" y="695" as="sourcePoint"/><mxPoint x="255" y="695" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m21" value="21. Rules associated successfully" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="255" y="715" as="sourcePoint"/><mxPoint x="95" y="715" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

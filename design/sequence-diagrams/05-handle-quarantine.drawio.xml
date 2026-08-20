@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="05-Handle-Quarantine" id="handle-quarantine-seq">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Ingest Data Batch — Handle Quarantines (Download → Correct → Re-upload → Re-process)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="10" width="1100" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Participants -->
+        <mxCell id="p1" value="User / React UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="Next.js BFF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="185" y="60" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="Data Processor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="345" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="File Manager" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="60" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" value="Validation Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6" value="Transformation Svc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="850" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines -->
+        <mxCell id="l1" value="" style="endArrow=none;dashed=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="100" as="sourcePoint"/><mxPoint x="80" y="1120" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l2" value="" style="endArrow=none;dashed=1;strokeColor=#6c8ebf;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="100" as="sourcePoint"/><mxPoint x="235" y="1120" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l3" value="" style="endArrow=none;dashed=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="100" as="sourcePoint"/><mxPoint x="400" y="1120" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l4" value="" style="endArrow=none;dashed=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="570" y="100" as="sourcePoint"/><mxPoint x="570" y="1120" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l5" value="" style="endArrow=none;dashed=1;strokeColor=#d6b656;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="735" y="100" as="sourcePoint"/><mxPoint x="735" y="1120" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="l6" value="" style="endArrow=none;dashed=1;strokeColor=#9673a6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="905" y="100" as="sourcePoint"/><mxPoint x="905" y="1120" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- PART A: DOWNLOAD QUARANTINE FILE -->
+        <mxCell id="secA" value="--- PART A: DOWNLOAD QUARANTINE FILE ---" style="text;html=1;strokeColor=none;fillColor=#ffe6cc;align=center;verticalAlign=middle;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="118" width="990" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="1. Select batch + version_id → Submit" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="152" as="sourcePoint"/><mxPoint x="235" y="152" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. GET /api/v1/supplier-batch-outputs/{batch_id}/{version_id}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="172" as="sourcePoint"/><mxPoint x="570" y="172" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="cond_a" value="If quarantine_file_path exists → download directly (step 3a)&#xa;If not → generate on-the-fly (step 3b)" style="text;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;align=left;verticalAlign=middle;rounded=1;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="590" y="165" width="380" height="32" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m3a" value="3a. [File exists] GET /api/v1/download/quarantine/{batch_id}/{version_id} → stream CSV" style="endArrow=block;endFill=1;html=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="205" as="sourcePoint"/><mxPoint x="570" y="205" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m3b" value="3b. [No file] GET /api/v1/quarantine-data/{batch_id}/{version_id} (Data Processor)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="225" as="sourcePoint"/><mxPoint x="400" y="225" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="4. SELECT &lt;s&gt;_quarantine_data JOIN &lt;s&gt;_error_data (classify errors by field)" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="245" as="sourcePoint"/><mxPoint x="1050" y="245" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="note4" value="Build DataFrame: quarantine fields + error_&lt;field&gt; columns + discard=false + bypass=false" style="text;html=1;strokeColor=#b85450;fillColor=#f8cecc;align=left;verticalAlign=middle;rounded=1;fontSize=9;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="420" y="255" width="440" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" value="5. POST /api/v1/store-output {batch_id, version_id, quarantine_records, clean_records}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="282" as="sourcePoint"/><mxPoint x="570" y="282" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="6. Write quarantine CSV (with discard, bypass cols) + clean CSV → INSERT supplier_batch_output" style="endArrow=block;endFill=1;html=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="570" y="302" as="sourcePoint"/><mxPoint x="1050" y="302" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="7. Download quarantine CSV to user's browser" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="325" as="sourcePoint"/><mxPoint x="80" y="325" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- PART B: USER CORRECTS AND RE-UPLOADS -->
+        <mxCell id="secB" value="--- PART B: USER CORRECTS FILE AND RE-UPLOADS ---" style="text;html=1;strokeColor=none;fillColor=#ffe6cc;align=center;verticalAlign=middle;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="348" width="990" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="note_user" value="User edits quarantine CSV: sets discard=true, bypass=true, or corrects field values, then uploads corrected file" style="text;html=1;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=middle;rounded=1;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="30" y="374" width="640" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" value="8. Upload corrected quarantine file (same batch, new version = prev_version + 1)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="408" as="sourcePoint"/><mxPoint x="235" y="408" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="9. POST /api/v1/upload (file_type=csv, supplier_batch_id, version_id=new_version)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="428" as="sourcePoint"/><mxPoint x="570" y="428" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="10. Save original + converted CSV → INSERT supplier_batch_input (new version)" style="endArrow=block;endFill=1;html=1;strokeColor=#d79b00;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="570" y="448" as="sourcePoint"/><mxPoint x="1050" y="448" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="11. {id, output_file_path}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="570" y="468" as="sourcePoint"/><mxPoint x="235" y="468" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- PART C: TRIGGER CORRECTION PROCESSING -->
+        <mxCell id="secC" value="--- PART C: TRIGGER CORRECTION PROCESSING ---" style="text;html=1;strokeColor=none;fillColor=#f8cecc;align=center;verticalAlign=middle;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="490" width="990" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m12" value="12. POST /api/v1/process-correction {supplier_batch_id, version_id: new_version}" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="525" as="sourcePoint"/><mxPoint x="400" y="525" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m13" value="13. Read corrected CSV from output_file_path → DataFrame" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="545" as="sourcePoint"/><mxPoint x="1050" y="545" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Decision loop for each row -->
+        <mxCell id="loop_c" value="LOOP: for each row in corrected CSV" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="568" width="270" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- DISCARD path -->
+        <mxCell id="discard_label" value="IF discard=true:" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=3;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="600" width="120" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="m14" value="14. [DISCARD] UPDATE &lt;s&gt;_raw_data SET status=DISCARD (using quarantine.raw_data_reference)" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="602" as="sourcePoint"/><mxPoint x="1050" y="602" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m15" value="15. [DISCARD] UPDATE &lt;s&gt;_quarantine_data SET status=DISCARD (previous version quarantine record)" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="620" as="sourcePoint"/><mxPoint x="1050" y="620" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- BYPASS path -->
+        <mxCell id="bypass_label" value="ELSE IF bypass=true:" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=3;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="642" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="m16" value="16. [BYPASS] INSERT &lt;s&gt;_clean_data (raw_data_ref, status=READY) → get new clean_id" style="endArrow=block;endFill=1;html=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="644" as="sourcePoint"/><mxPoint x="1050" y="644" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m17" value="17. [BYPASS] UPDATE &lt;s&gt;_raw_data SET status=CLEANED" style="endArrow=block;endFill=1;html=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="662" as="sourcePoint"/><mxPoint x="1050" y="662" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m18" value="18. [BYPASS] UPDATE previous quarantine SET status=ACCEPTED, clean_data_reference=new_clean_id" style="endArrow=block;endFill=1;html=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="680" as="sourcePoint"/><mxPoint x="1050" y="680" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- RE-VALIDATE path -->
+        <mxCell id="reval_label" value="ELSE (re-validate):" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=3;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="702" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="m19" value="19. Apply TRANSFORM rules → POST /api/v1/execute (Transformation Service)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="704" as="sourcePoint"/><mxPoint x="905" y="704" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m20" value="20. Apply VALIDATE rules → POST /api/v1/execute (Validation Service)" style="endArrow=block;endFill=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="724" as="sourcePoint"/><mxPoint x="735" y="724" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Sub-decision -->
+        <mxCell id="cond2" value="If ALL pass:" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=3;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="746" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="m21" value="21. [ALL PASS] INSERT &lt;s&gt;_clean_data → UPDATE raw status=CLEANED" style="endArrow=block;endFill=1;html=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="748" as="sourcePoint"/><mxPoint x="1050" y="748" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m22" value="22. [ALL PASS] UPDATE previous quarantine SET status=FIXED, clean_data_reference=new_clean_id" style="endArrow=block;endFill=1;html=1;strokeColor=#82b366;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="768" as="sourcePoint"/><mxPoint x="1050" y="768" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="cond3" value="If STILL FAILS:" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=3;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="790" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="m23" value="23. [STILL FAILS] INSERT new &lt;s&gt;_quarantine_data + &lt;s&gt;_error_data (new quarantine record)" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="792" as="sourcePoint"/><mxPoint x="1050" y="792" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m24" value="24. [STILL FAILS] UPDATE previous quarantine SET status=NOT_FIXED, new_quarantine_reference=new_quarantine_id" style="endArrow=block;endFill=1;html=1;strokeColor=#b85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="812" as="sourcePoint"/><mxPoint x="1050" y="812" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- Return results -->
+        <mxCell id="secD" value="--- PART D: RETURN CORRECTION RESULTS ---" style="text;html=1;strokeColor=none;fillColor=#f8cecc;align=center;verticalAlign=middle;rounded=1;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="836" width="990" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="m25" value="25. {total_processed, discarded, bypassed, newly_cleaned, still_quarantine}" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="400" y="870" as="sourcePoint"/><mxPoint x="235" y="870" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m26" value="26. Show correction summary: counts + remaining quarantine available in Process Data tab" style="endArrow=open;endFill=0;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="890" as="sourcePoint"/><mxPoint x="80" y="890" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

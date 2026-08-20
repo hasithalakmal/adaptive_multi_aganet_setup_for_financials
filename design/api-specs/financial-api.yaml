@@ -1,0 +1,137 @@
+openapi: 3.0.3
+info:
+  title: Financial API
+  description: |
+    Gold Zone service. Receives normalized clean financial data from the Data Processor
+    and persists it to the financial database.
+
+    NOTE: This is a stub specification. The full schema for esu_financial_db is TBD.
+    The publish endpoint accepts generic key-value records for now and will be
+    updated once the financial DB schema is provided.
+  version: 0.1.0
+
+servers:
+  - url: http://localhost:8006/api/v1
+    description: Local development
+
+tags:
+  - name: health
+  - name: publish
+    description: Receive and store financial data from Data Processor
+
+paths:
+
+  /health:
+    get:
+      tags: [health]
+      summary: Health check
+      operationId: healthCheck
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /publish:
+    post:
+      tags: [publish]
+      summary: Receive clean financial records from Data Processor
+      description: |
+        Called by Data Processor PUT /api/v1/publish/{supplier_batch_id}.
+        Normalizes and persists clean records to the financial database.
+        On success, Data Processor marks all sent records as PUBLISHED.
+
+        Schema of individual records is determined by the supplier's CSV structure.
+        The financial_db schema normalization logic will be implemented when the schema is provided.
+      operationId: publishFinancialData
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublishRequest'
+      responses:
+        '200':
+          description: Data received and persisted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublishResponse'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Persistence error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+          example: financial-api
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        detail:
+          type: string
+
+    PublishRequest:
+      type: object
+      required: [supplier_batch_id, supplier_code, records]
+      properties:
+        supplier_batch_id:
+          type: integer
+          description: Source batch ID from Data Processor
+        supplier_code:
+          type: string
+          description: Supplier identifier (lowercase)
+          example: acme_corp
+        country:
+          type: string
+          minLength: 3
+          maxLength: 3
+        records:
+          type: array
+          description: |
+            Array of clean data records. Each record is a key-value map
+            where keys are CSV column names and values are the cleaned/transformed field values.
+          items:
+            type: object
+            additionalProperties: true
+          example:
+            - company_name: "APPLE INC."
+              ticker: "AAPL"
+              total_revenue: "394328000000"
+              total_expense: "267981000000"
+              net_profit: "99803000000"
+              raw_data_reference: 42
+              clean_data_id: 17
+
+    PublishResponse:
+      type: object
+      properties:
+        records_received:
+          type: integer
+        records_persisted:
+          type: integer
+        status:
+          type: string
+          example: success
