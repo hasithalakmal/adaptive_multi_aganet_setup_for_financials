@@ -1,0 +1,4 @@
+https://www.kaggle.com/datasets/rish59/financial-statements-of-major-companies2009-2023
+https://www.kaggle.com/datasets/pacificrm/financial-sheets
+https://www.kaggle.com/datasets/luckyrao/financial-sample-data
+https://www.kaggle.com/datasets/hanseopark/sp-500-stocks-value-with-financial-statement/data

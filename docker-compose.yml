@@ -1,0 +1,173 @@
+services:
+
+  # ─── MySQL ────────────────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: esu_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-esu_root_pass}
+      MYSQL_USER: ${MYSQL_USER:-esu_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-esu_pass}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./dbs:/docker-entrypoint-initdb.d   # SQL init scripts — runs 00_grants.sql first, then each db file
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-esu_root_pass}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ─── File Manager (Bronze Zone) ───────────────────────────────────────────
+  file-manager:
+    build:
+      context: ./services/file-manager
+      dockerfile: Dockerfile
+    container_name: esu_file_manager
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-esu_user}:${MYSQL_PASSWORD:-esu_pass}@mysql:3306/esu_file_manager_db
+      FILE_STORE_PATH: /app/file_store
+      PORT: 8001
+    volumes:
+      - file_store:/app/file_store
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # ─── Validation Service (Silver Zone) ─────────────────────────────────────
+  validation-service:
+    build:
+      context: ./services/validation-service
+      dockerfile: Dockerfile
+    container_name: esu_validation_service
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+    environment:
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-esu_user}:${MYSQL_PASSWORD:-esu_pass}@mysql:3306/esu_validation_db
+      RULE_SCRIPTS_PATH: /app/rule_scripts
+      PORT: 8002
+    volumes:
+      - rule_scripts:/app/rule_scripts
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # ─── Transformation Service (Silver Zone) ─────────────────────────────────
+  transformation-service:
+    build:
+      context: ./services/transformation-service
+      dockerfile: Dockerfile
+    container_name: esu_transformation_service
+    restart: unless-stopped
+    ports:
+      - "8003:8003"
+    environment:
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-esu_user}:${MYSQL_PASSWORD:-esu_pass}@mysql:3306/esu_transformation_db
+      TRANSFORM_SCRIPTS_PATH: /app/transform_scripts
+      PORT: 8003
+    volumes:
+      - transform_scripts:/app/transform_scripts
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # ─── Data Processor (Silver Zone) ─────────────────────────────────────────
+  data-processor:
+    build:
+      context: ./services/data-processor
+      dockerfile: Dockerfile
+    container_name: esu_data_processor
+    restart: unless-stopped
+    ports:
+      - "8004:8004"
+    environment:
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-esu_user}:${MYSQL_PASSWORD:-esu_pass}@mysql:3306/esu_data_processor_db
+      FILE_MANAGER_URL: http://file-manager:8001
+      VALIDATION_SERVICE_URL: http://validation-service:8002
+      TRANSFORMATION_SERVICE_URL: http://transformation-service:8003
+      FINANCIAL_API_URL: http://financial-api:8006
+      PORT: 8004
+    depends_on:
+      mysql:
+        condition: service_healthy
+      file-manager:
+        condition: service_started
+      validation-service:
+        condition: service_started
+      transformation-service:
+        condition: service_started
+
+  # ─── Multi-Agent Module (Silver Zone) ─────────────────────────────────────
+  multi-agent-module:
+    build:
+      context: ./services/multi-agent-module
+      dockerfile: Dockerfile
+    container_name: esu_multi_agent
+    restart: unless-stopped
+    ports:
+      - "8005:8005"
+    environment:
+      AGENT_TYPE: ${AGENT_TYPE:-claude}
+      COMMUNICATION_METHOD: ${COMMUNICATION_METHOD:-pipeline}
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      FILE_MANAGER_URL: http://file-manager:8001
+      DATA_PROCESSOR_URL: http://data-processor:8004
+      VALIDATION_SERVICE_URL: http://validation-service:8002
+      TRANSFORMATION_SERVICE_URL: http://transformation-service:8003
+      PORT: 8005
+    depends_on:
+      - file-manager
+      - validation-service
+      - transformation-service
+
+  # ─── Financial API (Gold Zone) ─────────────────────────────────────────────
+  financial-api:
+    build:
+      context: ./services/financial-api
+      dockerfile: Dockerfile
+    container_name: esu_financial_api
+    restart: unless-stopped
+    ports:
+      - "8006:8006"
+    environment:
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-esu_user}:${MYSQL_PASSWORD:-esu_pass}@mysql:3306/esu_financial_db
+      PORT: 8006
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # ─── Frontend (Next.js) ───────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./services/frontend
+      dockerfile: Dockerfile
+    container_name: esu_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      FILE_MANAGER_URL: http://file-manager:8001
+      VALIDATION_SERVICE_URL: http://validation-service:8002
+      TRANSFORMATION_SERVICE_URL: http://transformation-service:8003
+      DATA_PROCESSOR_URL: http://data-processor:8004
+      MULTI_AGENT_URL: http://multi-agent-module:8005
+      FINANCIAL_API_URL: http://financial-api:8006
+    depends_on:
+      - file-manager
+      - data-processor
+      - multi-agent-module
+
+volumes:
+  mysql_data:
+  file_store:
+  rule_scripts:
+  transform_scripts:
