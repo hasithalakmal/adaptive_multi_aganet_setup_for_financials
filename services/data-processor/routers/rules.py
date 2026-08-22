@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends, HTTPException
+from typing import Optional
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from database import get_db
 from models import SupplierRuleAssociation, SupplierRuleParam, Supplier
@@ -49,6 +50,15 @@ def create_supplier_rules(body: CreateSupplierRulesRequest, db: Session = Depend
     for a in created:
         db.refresh(a)
     return [_build_assoc_out(a, db) for a in created]
+
+
+@router.get("/supplier-rules", response_model=list[SupplierRuleAssociationOut], tags=["rules"])
+def list_supplier_rules(supplier_id: Optional[int] = Query(default=None), db: Session = Depends(get_db)):
+    q = db.query(SupplierRuleAssociation)
+    if supplier_id is not None:
+        q = q.filter(SupplierRuleAssociation.supplier_id == supplier_id)
+    assocs = q.order_by(SupplierRuleAssociation.supplier_id, SupplierRuleAssociation.index_number).all()
+    return [_build_assoc_out(a, db) for a in assocs]
 
 
 @router.get("/supplier-rules/{supplier_id}/{country}", response_model=list[SupplierRuleAssociationOut], tags=["rules"])

@@ -9,11 +9,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const body = await req.json();
-  const r = await fetch(`${TS}/api/v1/transformations`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+  const formData = await req.formData();
+  const r = await fetch(`${TS}/api/v1/transformations`, { method: "POST", body: formData });
   return NextResponse.json(await r.json(), { status: r.status });
 }

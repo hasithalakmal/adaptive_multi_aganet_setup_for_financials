@@ -1,0 +1,16 @@
+invoice_id,supplier_name,contact_email,phone,amount,tax_amount,total_amount,invoice_date,status
+INV001,Acme Corp,billing@acme.com,+61 2 9876 5432,1000.00,100.00,1100.00,2024-01-15,PENDING
+INV002,Global Supplies Pty Ltd,accounts@globalsupplies.com.au,03-9876-1234,2500.50,250.05,2750.55,2024-01-20,PENDING
+INV003,Tech Solutions,info@techsolutions.io,+1 (555) 234-5678,500.00,50.00,550.00,2024-02-01,PENDING
+INV004,FastFreight,dispatch@fastfreight.net,0412 345 678,750.00,75.00,825.00,2024-02-05,PENDING
+INV005,QUALITY FOODS,orders@qualityfoods.com,1800 123 456,3200.00,320.00,3520.00,2024-02-10,PENDING
+INV006,,,invalid-phone-!!!,150.00,15.00,165.00,2024-02-12,PENDING
+INV007,Missing Email Co,,02-5555-9999,800.00,80.00,880.00,2024-02-14,PENDING
+INV008,Wrong Total Ltd,finance@wrongtotal.com,+44 20 7946 1234,400.00,40.00,500.00,2024-02-15,PENDING
+INV009,Negative Amount,cfo@negativeamt.com,0298765432,-250.00,-25.00,-275.00,2024-02-16,PENDING
+INV010,Decimal ID Check,admin@decimal.com,+61 3 8765 4321,999.99,100.00,1099.99,2024-02-17,PENDING
+INV011,Acme Corp,billing@acme.com,+61 2 9876 5432,1000.00,100.00,1100.00,2024-01-15,PENDING
+INV012,Long Name International Trading Corporation,contact@longnameintl.com,+61 7 3456 7890,5000.00,500.00,5500.00,2024-02-18,PENDING
+INV013,Zero Tax,accounts@zerotax.com,02-1111-2222,300.00,0.00,300.00,2024-02-19,PENDING
+INV014,Bad Date Ltd,billing@baddate.com,0400-111-222,100.00,10.00,110.00,not-a-date,PENDING
+INV015,High Amount,ceo@highamount.com,+61 2 9999 0000,99999.99,9999.99,109999.98,2024-02-20,PENDING

@@ -18,7 +18,7 @@ export default function AIIngestionPage() {
   const [ingestSupplierId, setIngestSupplierId] = useState<number | "">("");
   const [ingestBatchId, setIngestBatchId] = useState<number | "">("");
   const [versionId, setVersionId] = useState(1);
-  const [country, setCountry] = useState("AU");
+  const [country, setCountry] = useState("AUS");
   const fileRef = useRef<HTMLInputElement>(null);
 
   const [jobId, setJobId] = useState<string | null>(null);
@@ -199,7 +199,7 @@ export default function AIIngestionPage() {
             <input type="number" value={versionId} onChange={(e) => setVersionId(Number(e.target.value))} min={1} required className={INPUT} />
           </Field>
           <Field label="Country">
-            <input value={country} onChange={(e) => setCountry(e.target.value.toUpperCase())} maxLength={2} required className={INPUT} />
+            <input value={country} onChange={(e) => setCountry(e.target.value.toUpperCase())} maxLength={3} required className={INPUT} />
           </Field>
           <div className="col-span-2">
             <Field label="File (CSV / XLSX / XLS / XML / PDF / JPEG)">

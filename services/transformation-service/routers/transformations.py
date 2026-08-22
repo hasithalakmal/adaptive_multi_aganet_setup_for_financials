@@ -133,6 +133,17 @@ def list_transformations(type: Optional[str] = None, db: Session = Depends(get_d
     return [_build_out(t, db) for t in q.all()]
 
 
+@router.get("/transformations/{transformation_key}/script", tags=["transformations"])
+def get_transformation_script(transformation_key: str, db: Session = Depends(get_db)):
+    t = db.query(Transformation).filter(Transformation.transformation_key == transformation_key).first()
+    if not t:
+        raise HTTPException(status_code=404, detail="Transformation not found")
+    path = Path(t.transfomation_file_path)
+    if not path.exists():
+        raise HTTPException(status_code=404, detail=f"Script file not found at {t.transfomation_file_path}")
+    return {"transformation_key": transformation_key, "content": path.read_text()}
+
+
 @router.get("/transformations/{transformation_key}", response_model=TransformationOut, tags=["transformations"])
 def get_transformation(transformation_key: str, db: Session = Depends(get_db)):
     t = db.query(Transformation).filter(Transformation.transformation_key == transformation_key).first()

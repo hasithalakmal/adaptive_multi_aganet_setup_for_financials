@@ -61,6 +61,16 @@ def store_output(body: StoreOutputRequest, db: Session = Depends(get_db)):
     return record
 
 
+@router.get("/supplier-batch-outputs", response_model=list[SupplierBatchOutputOut], tags=["outputs"])
+def list_batch_outputs(supplier_batch_id: int, db: Session = Depends(get_db)):
+    return (
+        db.query(SupplierBatchOutput)
+        .filter(SupplierBatchOutput.supplier_batch_id == supplier_batch_id)
+        .order_by(SupplierBatchOutput.version_id)
+        .all()
+    )
+
+
 @router.get("/supplier-batch-outputs/{supplier_batch_id}/{version_id}", response_model=SupplierBatchOutputOut, tags=["outputs"])
 def get_batch_output(supplier_batch_id: int, version_id: int, db: Session = Depends(get_db)):
     record = (

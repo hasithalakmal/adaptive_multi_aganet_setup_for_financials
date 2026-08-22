@@ -111,6 +111,17 @@ def list_rules(type: Optional[str] = None, db: Session = Depends(get_db)):
     return [_build_rule_out(r, db) for r in q.all()]
 
 
+@router.get("/rules/{rule_key}/script", tags=["rules"])
+def get_rule_script(rule_key: str, db: Session = Depends(get_db)):
+    rule = db.query(Rule).filter(Rule.rule_key == rule_key).first()
+    if not rule:
+        raise HTTPException(status_code=404, detail="Rule not found")
+    path = Path(rule.rule_file_path)
+    if not path.exists():
+        raise HTTPException(status_code=404, detail=f"Script file not found at {rule.rule_file_path}")
+    return {"rule_key": rule_key, "content": path.read_text()}
+
+
 @router.get("/rules/{rule_key}", response_model=RuleOut, tags=["rules"])
 def get_rule(rule_key: str, db: Session = Depends(get_db)):
     rule = db.query(Rule).filter(Rule.rule_key == rule_key).first()

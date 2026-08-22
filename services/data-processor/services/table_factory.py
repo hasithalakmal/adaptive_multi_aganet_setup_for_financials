@@ -10,7 +10,8 @@ import pandas as pd
 
 def _column_type(df: pd.DataFrame, col: str) -> str:
     max_len = df[col].astype(str).str.len().max()
-    return "TEXT" if max_len > 500 else "VARCHAR(1000)"
+    # VARCHAR(255) is safe within MySQL's 65535-byte row limit for utf8mb4 (max 4 bytes/char)
+    return "TEXT" if max_len > 200 else "VARCHAR(255)"
 
 
 def _table_exists(engine: Engine, table_name: str) -> bool:
@@ -105,7 +106,7 @@ def create_supplier_tables(supplier_name: str, df: pd.DataFrame, engine: Engine)
           `id` INT NOT NULL AUTO_INCREMENT,
           `quarantine_record_id` INT NOT NULL,
           `error_note` TEXT NOT NULL,
-          `field_name` VARCHAR(1000) NOT NULL,
+          `field_name` VARCHAR(255) NOT NULL,
           PRIMARY KEY (`id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
         """

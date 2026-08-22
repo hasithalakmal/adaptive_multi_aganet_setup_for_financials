@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
   const url = supplierId
     ? `${FM}/api/v1/supplier-batches?supplier_id=${supplierId}`
     : `${FM}/api/v1/supplier-batches`;
-  const r = await fetch(url);
+  const r = await fetch(url, { cache: "no-store" });
   return NextResponse.json(await r.json(), { status: r.status });
 }
 

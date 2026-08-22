@@ -95,8 +95,60 @@ CREATE TABLE `rules` (
 
 LOCK TABLES `rules` WRITE;
 /*!40000 ALTER TABLE `rules` DISABLE KEYS */;
+INSERT INTO `rules` (`id`, `rule_key`, `rule_descrtiption`, `rule_file_path`, `type`) VALUES
+(1,  'not_null_check',       'Fails if the value is null, empty, NaN, or a blank string.',                                '/app/rule_scripts/not_null_check.py',       'SINGLE_FIELD'),
+(2,  'non_negative_check',   'Fails if the numeric value is less than zero.',                                             '/app/rule_scripts/non_negative_check.py',   'SINGLE_FIELD'),
+(3,  'positive_number_check','Fails if the numeric value is zero or negative (strictly positive required).',              '/app/rule_scripts/positive_number_check.py','SINGLE_FIELD'),
+(4,  'numeric_format_check', 'Fails if the value cannot be parsed as a number (supports comma-formatted numbers).',       '/app/rule_scripts/numeric_format_check.py', 'SINGLE_FIELD'),
+(5,  'date_format_check',    'Fails if the value does not match a recognised date format (YYYY-MM-DD, DD/MM/YYYY etc.).', '/app/rule_scripts/date_format_check.py',    'SINGLE_FIELD'),
+(6,  'email_format_check',   'Fails if the value is not a valid email address format.',                                   '/app/rule_scripts/email_format_check.py',   'SINGLE_FIELD'),
+(7,  'min_length_check',     'Fails if the string length is less than the specified minimum (args: value, min_length).',  '/app/rule_scripts/min_length_check.py',     'MULTI_FIELD'),
+(8,  'range_check',          'Fails if the numeric value is outside [min, max] (args: value, min, max).',                '/app/rule_scripts/range_check.py',          'MULTI_FIELD'),
+(9,  'sum_equals_check',     'Fails if field_a + field_b ≠ field_c within ±0.01 tolerance (args: a, b, c).',            '/app/rule_scripts/sum_equals_check.py',     'MULTI_FIELD'),
+(10, 'ratio_check',          'Fails if field_a / field_b ≠ expected_ratio within 1% tolerance (args: a, b, ratio).',    '/app/rule_scripts/ratio_check.py',          'MULTI_FIELD');
 /*!40000 ALTER TABLE `rules` ENABLE KEYS */;
 UNLOCK TABLES;
+
+LOCK TABLES `method_params` WRITE;
+/*!40000 ALTER TABLE `method_params` DISABLE KEYS */;
+INSERT INTO `method_params` (`id`, `name`, `data_type`) VALUES
+(1,  'text_value',    'TEXT'),
+(2,  'decimal_value', 'DECIMAL'),
+(3,  'decimal_a',     'DECIMAL'),
+(4,  'decimal_b',     'DECIMAL'),
+(5,  'decimal_c',     'DECIMAL'),
+(6,  'int_min_length','INT'),
+(7,  'decimal_min',   'DECIMAL'),
+(8,  'decimal_max',   'DECIMAL'),
+(9,  'decimal_ratio', 'DECIMAL');
+/*!40000 ALTER TABLE `method_params` ENABLE KEYS */;
+UNLOCK TABLES;
+
+LOCK TABLES `rule_inputs` WRITE;
+/*!40000 ALTER TABLE `rule_inputs` DISABLE KEYS */;
+-- SINGLE_FIELD rules: one text or decimal input each
+INSERT INTO `rule_inputs` (`rule_id`, `input_param_id`, `is_required`, `index_number`) VALUES
+(1,  1, 1, 0),   -- not_null_check:        text_value
+(2,  2, 1, 0),   -- non_negative_check:    decimal_value
+(3,  2, 1, 0),   -- positive_number_check: decimal_value
+(4,  1, 1, 0),   -- numeric_format_check:  text_value
+(5,  1, 1, 0),   -- date_format_check:     text_value
+(6,  1, 1, 0),   -- email_format_check:    text_value
+-- MULTI_FIELD rules
+(7,  1, 1, 0),   -- min_length_check: value
+(7,  6, 1, 1),   -- min_length_check: int_min_length
+(8,  2, 1, 0),   -- range_check: decimal_value
+(8,  7, 1, 1),   -- range_check: decimal_min
+(8,  8, 1, 2),   -- range_check: decimal_max
+(9,  3, 1, 0),   -- sum_equals_check: decimal_a
+(9,  4, 1, 1),   -- sum_equals_check: decimal_b
+(9,  5, 1, 2),   -- sum_equals_check: decimal_c (expected sum)
+(10, 3, 1, 0),   -- ratio_check: decimal_a (numerator)
+(10, 4, 1, 1),   -- ratio_check: decimal_b (denominator)
+(10, 9, 1, 2);   -- ratio_check: decimal_ratio (expected ratio)
+/*!40000 ALTER TABLE `rule_inputs` ENABLE KEYS */;
+UNLOCK TABLES;
+
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;

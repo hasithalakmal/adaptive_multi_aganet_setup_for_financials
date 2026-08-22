@@ -41,10 +41,7 @@ CREATE TABLE `supplier_batch` (
 -- Dumping data for table `supplier_batch`
 --
 
-LOCK TABLES `supplier_batch` WRITE;
-/*!40000 ALTER TABLE `supplier_batch` DISABLE KEYS */;
-/*!40000 ALTER TABLE `supplier_batch` ENABLE KEYS */;
-UNLOCK TABLES;
+-- (supplier_batch seed data inserted after suppliers table below)
 
 --
 -- Table structure for table `supplier_batch_input`
@@ -127,7 +124,21 @@ CREATE TABLE `suppliers` (
 
 LOCK TABLES `suppliers` WRITE;
 /*!40000 ALTER TABLE `suppliers` DISABLE KEYS */;
+INSERT INTO `suppliers` (`id`, `supplier_code`) VALUES (1, 'keggle');
 /*!40000 ALTER TABLE `suppliers` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Seed data for table `supplier_batch`
+--
+
+LOCK TABLES `supplier_batch` WRITE;
+/*!40000 ALTER TABLE `supplier_batch` DISABLE KEYS */;
+INSERT INTO `supplier_batch` (`supplier_batch_id`, `supplier_id`, `country`) VALUES
+  ('2024_fin_data', 1, 'AUS'),
+  ('2025_fin_data', 1, 'AUS'),
+  ('2026_fin_data', 1, 'AUS');
+/*!40000 ALTER TABLE `supplier_batch` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 

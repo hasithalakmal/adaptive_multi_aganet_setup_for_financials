@@ -1,12 +1,16 @@
 export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
+import { resolveDPBatchId } from "@/lib/bff-sync";
 
 const DP = process.env.DATA_PROCESSOR_URL ?? "http://localhost:8004";
 
 export async function PUT(req: NextRequest) {
-  const body = await req.json();
-  const r = await fetch(`${DP}/api/v1/publish/${body.supplier_batch_id}`, {
-    method: "PUT",
-  });
-  return NextResponse.json(await r.json(), { status: r.status });
+  const { supplier_batch_id: fmBatchId } = await req.json();
+  try {
+    const dpBatchId = await resolveDPBatchId(Number(fmBatchId));
+    const r = await fetch(`${DP}/api/v1/publish/${dpBatchId}`, { method: "PUT" });
+    return NextResponse.json(await r.json(), { status: r.status });
+  } catch (err: unknown) {
+    return NextResponse.json({ detail: (err as Error).message }, { status: 404 });
+  }
 }

@@ -12,6 +12,7 @@ export default function BatchManagerPage() {
   const [batches, setBatches] = useState<SupplierBatch[]>([]);
   const [supplierName, setSupplierName] = useState("");
   const [batchId, setBatchId] = useState("");
+  const [batchCountry, setBatchCountry] = useState("AUS");
   const [selectedSupplierId, setSelectedSupplierId] = useState<number | "">("");
   const [msg, setMsg] = useState("");
 
@@ -35,7 +36,7 @@ export default function BatchManagerPage() {
     e.preventDefault();
     if (!selectedSupplierId) return;
     try {
-      await fileManagerApi.createBatch({ supplier_batch_id: batchId, supplier_id: Number(selectedSupplierId) });
+      await fileManagerApi.createBatch({ supplier_batch_id: batchId, supplier_id: Number(selectedSupplierId), country: batchCountry });
       setMsg(`Batch "${batchId}" created.`);
       setBatchId("");
     } catch (err: unknown) {
@@ -131,6 +132,17 @@ export default function BatchManagerPage() {
               required
               className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="e.g. BATCH-2024-001"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Country Code</label>
+            <input
+              value={batchCountry}
+              onChange={(e) => setBatchCountry(e.target.value.toUpperCase())}
+              required
+              maxLength={3}
+              className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="e.g. AUS"
             />
           </div>
           <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700">

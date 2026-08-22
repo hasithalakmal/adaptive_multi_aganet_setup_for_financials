@@ -121,8 +121,59 @@ CREATE TABLE `transformations` (
 
 LOCK TABLES `transformations` WRITE;
 /*!40000 ALTER TABLE `transformations` DISABLE KEYS */;
+INSERT INTO `transformations` (`id`, `transformation_key`, `descrtiption`, `transfomation_file_path`, `type`) VALUES
+(1, 'trim',          'Strips leading and trailing whitespace from a string value.',                                          '/app/transform_scripts/trim.py',          'SINGLE_FIELD'),
+(2, 'uppercase',     'Converts a string value to UPPERCASE.',                                                               '/app/transform_scripts/uppercase.py',     'SINGLE_FIELD'),
+(3, 'lowercase',     'Converts a string value to lowercase.',                                                               '/app/transform_scripts/lowercase.py',     'SINGLE_FIELD'),
+(4, 'make_null',     'Replaces blank strings, NaN, null, NULL, NA, N/A sentinels with a true NULL.',                       '/app/transform_scripts/make_null.py',     'SINGLE_FIELD'),
+(5, 'make_number',   'Converts formatted number strings (e.g. "2,024" → 2024) to a numeric value.',                       '/app/transform_scripts/make_number.py',   'SINGLE_FIELD'),
+(6, 'date_normalise','Normalises various date formats (DD/MM/YYYY, MM-DD-YYYY, etc.) to ISO 8601 (YYYY-MM-DD).',           '/app/transform_scripts/date_normalise.py','SINGLE_FIELD'),
+(7, 'concat_fields', 'Concatenates two field values with a space separator (args: field_a, field_b).',                     '/app/transform_scripts/concat_fields.py', 'MULTI_FIELD'),
+(8, 'round_decimal', 'Rounds a numeric value to 2 decimal places.',                                                        '/app/transform_scripts/round_decimal.py', 'SINGLE_FIELD');
 /*!40000 ALTER TABLE `transformations` ENABLE KEYS */;
 UNLOCK TABLES;
+
+LOCK TABLES `method_params` WRITE;
+/*!40000 ALTER TABLE `method_params` DISABLE KEYS */;
+INSERT INTO `method_params` (`id`, `name`, `data_type`) VALUES
+(1, 'text_input',    'TEXT'),
+(2, 'text_output',   'TEXT'),
+(3, 'decimal_output','DECIMAL'),
+(4, 'text_field_a',  'TEXT'),
+(5, 'text_field_b',  'TEXT'),
+(6, 'decimal_input', 'DECIMAL');
+/*!40000 ALTER TABLE `method_params` ENABLE KEYS */;
+UNLOCK TABLES;
+
+LOCK TABLES `transformation_inputs` WRITE;
+/*!40000 ALTER TABLE `transformation_inputs` DISABLE KEYS */;
+INSERT INTO `transformation_inputs` (`transformation_id`, `param_id`, `index_number`, `is_required`) VALUES
+(1, 1, 0, 1),   -- trim:          text_input
+(2, 1, 0, 1),   -- uppercase:     text_input
+(3, 1, 0, 1),   -- lowercase:     text_input
+(4, 1, 0, 1),   -- make_null:     text_input
+(5, 1, 0, 1),   -- make_number:   text_input
+(6, 1, 0, 1),   -- date_normalise:text_input
+(7, 4, 0, 1),   -- concat_fields: text_field_a
+(7, 5, 1, 1),   -- concat_fields: text_field_b
+(8, 6, 0, 1);   -- round_decimal: decimal_input
+/*!40000 ALTER TABLE `transformation_inputs` ENABLE KEYS */;
+UNLOCK TABLES;
+
+LOCK TABLES `transformation_outputs` WRITE;
+/*!40000 ALTER TABLE `transformation_outputs` DISABLE KEYS */;
+INSERT INTO `transformation_outputs` (`transformation_id`, `param_id`, `index_number`) VALUES
+(1, 2, 0),   -- trim:          text_output
+(2, 2, 0),   -- uppercase:     text_output
+(3, 2, 0),   -- lowercase:     text_output
+(4, 2, 0),   -- make_null:     text_output
+(5, 3, 0),   -- make_number:   decimal_output
+(6, 2, 0),   -- date_normalise:text_output
+(7, 2, 0),   -- concat_fields: text_output
+(8, 3, 0);   -- round_decimal: decimal_output
+/*!40000 ALTER TABLE `transformation_outputs` ENABLE KEYS */;
+UNLOCK TABLES;
+
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;

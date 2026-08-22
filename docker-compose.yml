@@ -51,7 +51,7 @@ services:
       RULE_SCRIPTS_PATH: /app/rule_scripts
       PORT: 8002
     volumes:
-      - rule_scripts:/app/rule_scripts
+      - ./services/validation-service/rule_scripts:/app/rule_scripts
     depends_on:
       mysql:
         condition: service_healthy
@@ -70,7 +70,7 @@ services:
       TRANSFORM_SCRIPTS_PATH: /app/transform_scripts
       PORT: 8003
     volumes:
-      - transform_scripts:/app/transform_scripts
+      - ./services/transformation-service/transform_scripts:/app/transform_scripts
     depends_on:
       mysql:
         condition: service_healthy
@@ -169,5 +169,3 @@ services:
 volumes:
   mysql_data:
   file_store:
-  rule_scripts:
-  transform_scripts:

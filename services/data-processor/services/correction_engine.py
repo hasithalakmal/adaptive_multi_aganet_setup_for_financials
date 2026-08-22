@@ -5,6 +5,7 @@ For each row in the corrected CSV:
   - bypass=true   → insert clean directly, quarantine ACCEPTED
   - both false    → re-validate; if pass → FIXED+clean; if fail → NOT_FIXED+new quarantine
 """
+import io
 import pandas as pd
 import httpx
 from sqlalchemy.orm import Session
@@ -46,13 +47,12 @@ def process_correction(supplier_batch_id: int, version_id: int, db: Session) -> 
     supplier_name = supplier.supplier_code
     country = batch.country
 
-    # Get CSV from File Manager (new version)
-    with httpx.Client(timeout=30) as client:
-        resp = client.get(f"{settings.FILE_MANAGER_URL}/api/v1/supplier-batch-inputs/{supplier_batch_id}/{version_id}")
+    # Download corrected CSV from File Manager via HTTP (not local path — different container)
+    with httpx.Client(timeout=60) as client:
+        resp = client.get(f"{settings.FILE_MANAGER_URL}/api/v1/download/converted/{supplier_batch_id}/{version_id}")
         resp.raise_for_status()
-        input_record = resp.json()
 
-    df = pd.read_csv(input_record["output_file_path"], dtype=str).fillna("")
+    df = pd.read_csv(io.BytesIO(resp.content), dtype=str).fillna("")
 
     raw_table = f"{supplier_name}_raw_data"
     clean_table = f"{supplier_name}_clean_data"

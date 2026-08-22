@@ -7,6 +7,7 @@ Core data processing orchestration:
 5. Per row: apply transformations → apply validations → route to clean/quarantine
 6. Call File Manager to store output files
 """
+import io
 import pandas as pd
 import httpx
 from sqlalchemy.orm import Session
@@ -55,14 +56,12 @@ def process_batch(supplier_batch_id: int, version_id: int, db: Session) -> Proce
     supplier_name = supplier.supplier_code
     country = batch.country
 
-    # 1. Get CSV path from File Manager
-    with httpx.Client(timeout=30) as client:
-        resp = client.get(f"{settings.FILE_MANAGER_URL}/api/v1/supplier-batch-inputs/{supplier_batch_id}/{version_id}")
+    # 1. Download converted CSV from File Manager via HTTP (not local path — different container)
+    with httpx.Client(timeout=60) as client:
+        resp = client.get(f"{settings.FILE_MANAGER_URL}/api/v1/download/converted/{supplier_batch_id}/{version_id}")
         resp.raise_for_status()
-        input_record = resp.json()
 
-    csv_path = input_record["output_file_path"]
-    df = pd.read_csv(csv_path, dtype=str).fillna("")
+    df = pd.read_csv(io.BytesIO(resp.content), dtype=str).fillna("")
 
     # 2. Create tables if missing
     create_supplier_tables(supplier_name, df, db.get_bind())

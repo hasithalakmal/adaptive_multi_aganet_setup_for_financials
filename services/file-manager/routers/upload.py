@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 from pathlib import Path
 from typing import Optional
@@ -76,6 +77,44 @@ async def upload_file(
     db.commit()
     db.refresh(record)
     return record
+
+
+@router.get("/download/original/{supplier_batch_id}/{version_id}", tags=["upload"])
+def download_original(supplier_batch_id: int, version_id: int, db: Session = Depends(get_db)):
+    record = (
+        db.query(SupplierBatchInput)
+        .filter(
+            SupplierBatchInput.supplier_batch_id == supplier_batch_id,
+            SupplierBatchInput.version_id == version_id,
+        )
+        .first()
+    )
+    if not record or not Path(record.input_file_path).exists():
+        raise HTTPException(status_code=404, detail="Original file not found")
+    return FileResponse(
+        record.input_file_path,
+        media_type="application/octet-stream",
+        filename=f"original_batch{supplier_batch_id}_v{version_id}.{record.input_file_type}",
+    )
+
+
+@router.get("/download/converted/{supplier_batch_id}/{version_id}", tags=["upload"])
+def download_converted(supplier_batch_id: int, version_id: int, db: Session = Depends(get_db)):
+    record = (
+        db.query(SupplierBatchInput)
+        .filter(
+            SupplierBatchInput.supplier_batch_id == supplier_batch_id,
+            SupplierBatchInput.version_id == version_id,
+        )
+        .first()
+    )
+    if not record or not Path(record.output_file_path).exists():
+        raise HTTPException(status_code=404, detail="Converted CSV not found")
+    return FileResponse(
+        record.output_file_path,
+        media_type="text/csv",
+        filename=f"converted_batch{supplier_batch_id}_v{version_id}.csv",
+    )
 
 
 @router.get("/supplier-batch-inputs", response_model=list[SupplierBatchInputOut], tags=["upload"])
