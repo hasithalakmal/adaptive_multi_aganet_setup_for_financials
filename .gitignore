@@ -1,0 +1,24 @@
+# Large raw data files — stored externally (see raw_data/raw_data_links.txt)
+raw_data/data_origin/
+raw_data/archive*.zip
+raw_data/*.zip
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Node / Next.js
+node_modules/
+.next/
+.env.local
+
+# Docker volumes / local state
+services/file-manager/file_store/inputs/
+services/file-manager/file_store/outputs/
+services/validation-service/rule_scripts/__pycache__/
+services/transformation-service/transform_scripts/__pycache__/
+
+# OS
+.DS_Store
