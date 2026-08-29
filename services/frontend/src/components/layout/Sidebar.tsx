@@ -24,6 +24,11 @@ const NAV = [
     href: "/ai-ingestion",
     icon: "🤖",
   },
+  {
+    label: "Ingestion Dashboard",
+    href: "/ingestion-dashboard",
+    icon: "📊",
+  },
 ];
 
 export default function Sidebar() {

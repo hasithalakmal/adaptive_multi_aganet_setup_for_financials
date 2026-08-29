@@ -14,7 +14,7 @@ router = APIRouter()
 @router.post("/process", response_model=ProcessResult, tags=["process"])
 def run_process(body: ProcessRequest, db: Session = Depends(get_db)):
     try:
-        return process_batch(body.supplier_batch_id, body.version_id, db)
+        return process_batch(body.supplier_batch_id, body.version_id, db, profile_name=body.profile_name, fm_batch_id=body.fm_batch_id)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:

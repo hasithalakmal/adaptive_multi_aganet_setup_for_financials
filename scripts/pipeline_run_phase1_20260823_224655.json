@@ -1,0 +1,68 @@
+[
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2018",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2018.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2018_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2019",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2019.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2019_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2020.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2020_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2021.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2021_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2022.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2022_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2023.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2023_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2024.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2024_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2017",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2017.xlsx",
+    "fm_batch_id": 8,
+    "upload_ms": 17,
+    "version_id": 1,
+    "dp_batch_id": 8,
+    "process_ms": 126117,
+    "total_records": 10000,
+    "cleaned": 0,
+    "quarantine": 10000,
+    "publish_ms": 7,
+    "published": 0,
+    "total_ms": 126361,
+    "status": "DONE"
+  }
+]

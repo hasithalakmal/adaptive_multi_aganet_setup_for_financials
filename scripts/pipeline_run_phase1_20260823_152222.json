@@ -1,0 +1,260 @@
+[
+  {
+    "supplier": "quantfeed",
+    "batch": "2018",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/quantfeed/quantfeed_2018.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2019",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/quantfeed/quantfeed_2019.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/quantfeed/quantfeed_2020.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/quantfeed/quantfeed_2021.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/quantfeed/quantfeed_2022.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/quantfeed/quantfeed_2023.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/quantfeed/quantfeed_2024.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2018",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/northstar/northstar_2018.csv",
+    "status": "FILE_NOT_FOUND"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2019",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/northstar/northstar_2019.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/northstar/northstar_2020.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/northstar/northstar_2022.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/northstar/northstar_2021.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/northstar/northstar_2023.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "eurometrics",
+    "batch": "2018",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/eurometrics/eurometrics_2018.csv",
+    "status": "FILE_NOT_FOUND"
+  },
+  {
+    "supplier": "eurometrics",
+    "batch": "2019",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/eurometrics/eurometrics_2019.csv",
+    "status": "FILE_NOT_FOUND"
+  },
+  {
+    "supplier": "eurometrics",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/eurometrics/eurometrics_2020.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "eurometrics",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/eurometrics/eurometrics_2021.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "eurometrics",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/eurometrics/eurometrics_2022.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "eurometrics",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/eurometrics/eurometrics_2023.csv",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2018",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/asialink/asialink_2018.xml",
+    "status": "FILE_NOT_FOUND"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2019",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/asialink/asialink_2019.xml",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/asialink/asialink_2020.xml",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/asialink/asialink_2021.xml",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/asialink/asialink_2022.xml",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/asialink/asialink_2023.xml",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2018",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/premium_fundamentals/premium_2018.xlsx",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2019",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/premium_fundamentals/premium_2019.xlsx",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/premium_fundamentals/premium_2020.xlsx",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/premium_fundamentals/premium_2021.xlsx",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/premium_fundamentals/premium_2022.xlsx",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/premium_fundamentals/premium_2023.xlsx",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/premium_fundamentals/premium_2024.xlsx",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/emerging_edge/emerging_2020.xlsx",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/emerging_edge/emerging_2021.xlsx",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/emerging_edge/emerging_2022.xlsx",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/alpha_reports/alpha_2020.pdf",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/alpha_reports/alpha_2021.pdf",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/alpha_reports/alpha_2022.pdf",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/snapshotdb/snapshot_2020.jpg",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/snapshotdb/snapshot_2021.jpg",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/snapshotdb/snapshot_2022.jpg",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/snapshotdb/snapshot_2023.jpg",
+    "status": "DRY_RUN"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/generated/snapshotdb/snapshot_2024.jpg",
+    "status": "DRY_RUN"
+  }
+]

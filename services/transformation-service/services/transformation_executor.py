@@ -20,7 +20,8 @@ def execute_transformation(transformation_key: str, inputs: dict, db: Session) -
         .all()
     )
 
-    args = [inputs.get(param.name) for _, param in input_rows]
+    # Use insertion order from inputs dict (keyed by supplier field names, not generic param names)
+    args = list(inputs.values())
 
     file_path = Path(transformation.transfomation_file_path)
     if not file_path.exists():
@@ -33,6 +34,8 @@ def execute_transformation(transformation_key: str, inputs: dict, db: Session) -
         sys.modules[module_name] = module
         spec.loader.exec_module(module)
         result = module.process(*args)
-        return ExecuteTransformationResponse(outputs=result if isinstance(result, dict) else {})
+        # Transform scripts return {"outputs": {...}}; extract the inner dict
+        outputs = result.get("outputs", {}) if isinstance(result, dict) else {}
+        return ExecuteTransformationResponse(outputs=outputs)
     except Exception as e:
         raise RuntimeError(f"execution error: {e}")

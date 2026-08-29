@@ -10,7 +10,10 @@ router = APIRouter()
 
 @router.post("/supplier-batches", response_model=SupplierBatchOut, status_code=201, tags=["batches"])
 def create_supplier_batch(body: SupplierBatchCreate, db: Session = Depends(get_db)):
-    if db.query(SupplierBatch).filter(SupplierBatch.supplier_batch_id == body.supplier_batch_id).first():
+    if db.query(SupplierBatch).filter(
+        SupplierBatch.supplier_batch_id == body.supplier_batch_id,
+        SupplierBatch.supplier_id == body.supplier_id,
+    ).first():
         raise HTTPException(status_code=409, detail=f"Batch '{body.supplier_batch_id}' already exists")
     batch = SupplierBatch(
         supplier_batch_id=body.supplier_batch_id,

@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
 from config import settings
-from routers import health, publish
+from routers import health, publish, dashboard
 
 app = FastAPI(
     title="Financial API",
@@ -23,6 +23,7 @@ app.add_middleware(
 
 app.include_router(health.router, prefix="/api/v1")
 app.include_router(publish.router, prefix="/api/v1")
+app.include_router(dashboard.router, prefix="/api/v1")
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=settings.PORT, reload=True)

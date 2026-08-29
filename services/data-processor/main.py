@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
 from config import settings
-from routers import health, suppliers, batches, rules, process, results, publish
+from routers import health, suppliers, batches, rules, process, results, publish, audit
 
 app = FastAPI(
     title="Data Processor API",
@@ -28,6 +28,7 @@ app.include_router(rules.router, prefix="/api/v1")
 app.include_router(process.router, prefix="/api/v1")
 app.include_router(results.router, prefix="/api/v1")
 app.include_router(publish.router, prefix="/api/v1")
+app.include_router(audit.router, prefix="/api/v1")
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=settings.PORT, reload=True)

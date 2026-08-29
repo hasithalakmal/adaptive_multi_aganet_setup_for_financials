@@ -1,0 +1,44 @@
+[
+  {
+    "supplier": "northstar",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2021.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2021_data' already exists\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2020.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2020_data' already exists\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2019",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2019.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2019_data' already exists\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2022.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2022_data' already exists\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2024.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2024_data' already exists\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2023.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2023_data' already exists\"}"
+  }
+]

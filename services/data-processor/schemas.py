@@ -81,6 +81,8 @@ class SupplierRuleAssociationOut(BaseModel):
 class ProcessRequest(BaseModel):
     supplier_batch_id: int
     version_id: int
+    profile_name: Optional[str] = None
+    fm_batch_id: Optional[int] = None  # FM batch ID if it differs from DP batch ID
 
 
 class ProcessCorrectionRequest(BaseModel):
@@ -125,6 +127,11 @@ class PaginatedResponse(BaseModel):
     page: int
     page_size: int
     records: List[Dict[str, Any]]
+
+
+class PublishRequest(BaseModel):
+    supplier_batch_id: int
+    profile_name: str = "default"
 
 
 class PublishResult(BaseModel):

@@ -1,0 +1,37 @@
+[
+  {
+    "supplier": "snapshotdb",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2024.jpg",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2024_data' already exists\"}"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2021.jpg",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2021_data' already exists\"}"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2022.jpg",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2022_data' already exists\"}"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2023.jpg",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2023_data' already exists\"}"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2020.jpg",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2020_data' already exists\"}"
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "supplier": "northstar",
+    "batch": "2018",
+    "file": "raw_data/generated/northstar/northstar_2018.csv",
+    "status": "FILE_NOT_FOUND"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2019",
+    "file": "raw_data/generated/northstar/northstar_2019.csv",
+    "status": "ERROR",
+    "error": "HTTP 500: Internal Server Error"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2020",
+    "file": "raw_data/generated/northstar/northstar_2020.csv",
+    "fm_batch_id": 4,
+    "upload_ms": 5971,
+    "version_id": 1,
+    "dp_batch_id": 2,
+    "status": "ERROR",
+    "error": "HTTP 500: {\"detail\":\"Client error '404 Not Found' for url 'http://file-manager:8001/api/v1/download/converted/2/1'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2021",
+    "file": "raw_data/generated/northstar/northstar_2021.csv",
+    "fm_batch_id": 5,
+    "upload_ms": 5962,
+    "version_id": 1,
+    "dp_batch_id": 1,
+    "status": "ERROR",
+    "error": "HTTP 500: {\"detail\":\"Client error '404 Not Found' for url 'http://file-manager:8001/api/v1/download/converted/1/1'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2023",
+    "file": "raw_data/generated/northstar/northstar_2023.csv",
+    "fm_batch_id": 7,
+    "upload_ms": 5303,
+    "version_id": 1,
+    "dp_batch_id": 3,
+    "status": "ERROR",
+    "error": "HTTP 500: {\"detail\":\"Client error '404 Not Found' for url 'http://file-manager:8001/api/v1/download/converted/3/1'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2022",
+    "file": "raw_data/generated/northstar/northstar_2022.csv",
+    "fm_batch_id": 6,
+    "upload_ms": 5302,
+    "version_id": 1,
+    "dp_batch_id": 4,
+    "status": "ERROR",
+    "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+  }
+]

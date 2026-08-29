@@ -20,11 +20,11 @@ def execute_rule(rule_key: str, inputs: dict, db: Session) -> ExecuteRuleRespons
         .all()
     )
 
-    # Build positional args list from inputs dict, ordered by index_number
-    args = []
-    for rule_input, param in rule_inputs:
-        value = inputs.get(param.name)
-        args.append(value)
+    # Build positional args list from inputs dict in insertion order.
+    # The data processor sends inputs keyed by supplier field names (not generic
+    # param names), ordered by index_number. Use dict insertion order to build
+    # the positional args list, ignoring param.name.
+    args = list(inputs.values())
 
     # Dynamically import and execute the rule file
     file_path = Path(rule.rule_file_path)

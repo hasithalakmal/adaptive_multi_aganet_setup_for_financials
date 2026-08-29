@@ -1,0 +1,51 @@
+[
+  {
+    "supplier": "emerging_edge",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/emerging_edge/emerging_2021.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 500: Internal Server Error"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/emerging_edge/emerging_2020.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 500: Internal Server Error"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/emerging_edge/emerging_2023.xlsx",
+    "fm_batch_id": 3,
+    "upload_ms": 5890,
+    "version_id": 1,
+    "status": "ERROR",
+    "error": "HTTP 500: Internal Server Error"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/emerging_edge/emerging_2022.xlsx",
+    "fm_batch_id": 1,
+    "upload_ms": 5897,
+    "version_id": 1,
+    "status": "ERROR",
+    "error": "HTTP 500: Internal Server Error"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/emerging_edge/emerging_2024.xlsx",
+    "fm_batch_id": 2,
+    "upload_ms": 5891,
+    "version_id": 1,
+    "dp_batch_id": 1,
+    "process_ms": 16151,
+    "total_records": 10000,
+    "cleaned": 10000,
+    "quarantine": 0,
+    "status": "ERROR",
+    "error": "HTTP 502: {\"detail\":\"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422\"}"
+  }
+]

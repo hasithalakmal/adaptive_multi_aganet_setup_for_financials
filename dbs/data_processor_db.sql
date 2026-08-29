@@ -265,3 +265,38 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2026-08-20 12:37:06
+
+-- ── Supplier field → Gold Zone field mapping (populated during phase1 seeding) ─
+CREATE TABLE IF NOT EXISTS `supplier_field_mapping` (
+  `id`              INT NOT NULL AUTO_INCREMENT,
+  `supplier_code`   VARCHAR(100) NOT NULL,
+  `supplier_field`  VARCHAR(255) NOT NULL,
+  `gold_zone_table` ENUM('companies','income_statement','balance_sheet','cash_flow_statement','company_metrics') NOT NULL,
+  `gold_zone_field` VARCHAR(100) NOT NULL,
+  `data_type`       ENUM('DECIMAL','VARCHAR','INTEGER','DATE') DEFAULT 'DECIMAL',
+  `unit_multiplier` DECIMAL(20,4) DEFAULT 1.0000,
+  `created_at`      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_supplier_field` (`supplier_code`, `supplier_field`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ── Per-step execution audit for batch processing ─────────────────────────────
+CREATE TABLE IF NOT EXISTS `batch_execution_audit` (
+  `id`                INT NOT NULL AUTO_INCREMENT,
+  `supplier_batch_id` INT NOT NULL,
+  `version_id`        INT NOT NULL DEFAULT 1,
+  `profile_name`      VARCHAR(100) DEFAULT NULL,
+  `step_name`         VARCHAR(100) NOT NULL,
+  `step_status`       ENUM('STARTED','COMPLETED','FAILED') NOT NULL DEFAULT 'STARTED',
+  `records_in`        INT DEFAULT NULL,
+  `records_out`       INT DEFAULT NULL,
+  `records_failed`    INT DEFAULT NULL,
+  `started_at`        TIMESTAMP(6) NULL DEFAULT NULL,
+  `completed_at`      TIMESTAMP(6) NULL DEFAULT NULL,
+  `duration_ms`       INT DEFAULT NULL,
+  `error_message`     TEXT DEFAULT NULL,
+  `created_at`        TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_batch_version` (`supplier_batch_id`, `version_id`),
+  KEY `idx_profile`       (`profile_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
