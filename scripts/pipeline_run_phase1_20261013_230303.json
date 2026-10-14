@@ -1,0 +1,411 @@
+[
+  {
+    "supplier": "quantfeed",
+    "batch": "2018",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/quantfeed/quantfeed_2018.csv",
+    "fm_batch_id": 4,
+    "upload_ms": 64,
+    "version_id": 1,
+    "dp_batch_id": 1,
+    "process_ms": 34762,
+    "total_records": 2000,
+    "cleaned": 1994,
+    "quarantine": 6,
+    "publish_ms": 5090,
+    "published": 1994,
+    "total_ms": 39988,
+    "status": "DONE"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2019",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/quantfeed/quantfeed_2019.csv",
+    "fm_batch_id": 5,
+    "upload_ms": 40,
+    "version_id": 1,
+    "dp_batch_id": 2,
+    "process_ms": 33680,
+    "total_records": 2000,
+    "cleaned": 1993,
+    "quarantine": 7,
+    "publish_ms": 3899,
+    "published": 1993,
+    "total_ms": 37653,
+    "status": "DONE"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/quantfeed/quantfeed_2020.csv",
+    "fm_batch_id": 6,
+    "upload_ms": 41,
+    "version_id": 1,
+    "dp_batch_id": 3,
+    "process_ms": 33774,
+    "total_records": 2000,
+    "cleaned": 1995,
+    "quarantine": 5,
+    "publish_ms": 3872,
+    "published": 1995,
+    "total_ms": 37724,
+    "status": "DONE"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/quantfeed/quantfeed_2021.csv",
+    "fm_batch_id": 7,
+    "upload_ms": 39,
+    "version_id": 1,
+    "dp_batch_id": 4,
+    "process_ms": 33689,
+    "total_records": 2000,
+    "cleaned": 1994,
+    "quarantine": 6,
+    "publish_ms": 3919,
+    "published": 1994,
+    "total_ms": 37680,
+    "status": "DONE"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/quantfeed/quantfeed_2022.csv",
+    "fm_batch_id": 8,
+    "upload_ms": 40,
+    "version_id": 1,
+    "dp_batch_id": 5,
+    "process_ms": 33718,
+    "total_records": 2000,
+    "cleaned": 1995,
+    "quarantine": 5,
+    "publish_ms": 3660,
+    "published": 1995,
+    "total_ms": 37451,
+    "status": "DONE"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/quantfeed/quantfeed_2023.csv",
+    "fm_batch_id": 9,
+    "upload_ms": 41,
+    "version_id": 1,
+    "dp_batch_id": 6,
+    "process_ms": 33429,
+    "total_records": 2000,
+    "cleaned": 1993,
+    "quarantine": 7,
+    "publish_ms": 3864,
+    "published": 1993,
+    "total_ms": 37367,
+    "status": "DONE"
+  },
+  {
+    "supplier": "quantfeed",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/quantfeed/quantfeed_2024.csv",
+    "fm_batch_id": 10,
+    "upload_ms": 41,
+    "version_id": 1,
+    "dp_batch_id": 7,
+    "process_ms": 33312,
+    "total_records": 2000,
+    "cleaned": 1996,
+    "quarantine": 4,
+    "publish_ms": 3937,
+    "published": 1996,
+    "total_ms": 37326,
+    "status": "DONE"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2019",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2019.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2019_data' already exists\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2022.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2022_data' already exists\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2021.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2021_data' already exists\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2020.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2020_data' already exists\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2023.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2023_data' already exists\"}"
+  },
+  {
+    "supplier": "northstar",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/northstar/northstar_2024.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2024_data' already exists\"}"
+  },
+  {
+    "supplier": "eurometrics",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2020.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2020_data' already exists\"}"
+  },
+  {
+    "supplier": "eurometrics",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2021.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2021_data' already exists\"}"
+  },
+  {
+    "supplier": "eurometrics",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2022.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2022_data' already exists\"}"
+  },
+  {
+    "supplier": "eurometrics",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2023.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2023_data' already exists\"}"
+  },
+  {
+    "supplier": "eurometrics",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2024.csv",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2024_data' already exists\"}"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/asialink/asialink_2022.xml",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2022_data' already exists\"}"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/asialink/asialink_2020.xml",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2020_data' already exists\"}"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/asialink/asialink_2021.xml",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2021_data' already exists\"}"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2019",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/asialink/asialink_2019.xml",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2019_data' already exists\"}"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/asialink/asialink_2023.xml",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2023_data' already exists\"}"
+  },
+  {
+    "supplier": "asialink",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/asialink/asialink_2024.xml",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2024_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2018",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2018.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2018_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2020.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2020_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2019",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2019.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2019_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2021.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2021_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2023.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2023_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2022.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2022_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2024.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2024_data' already exists\"}"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/emerging_edge/emerging_2020.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2020_data' already exists\"}"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/emerging_edge/emerging_2021.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2021_data' already exists\"}"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/emerging_edge/emerging_2022.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2022_data' already exists\"}"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/emerging_edge/emerging_2023.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2023_data' already exists\"}"
+  },
+  {
+    "supplier": "emerging_edge",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/emerging_edge/emerging_2024.xlsx",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2024_data' already exists\"}"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/alpha_reports/alpha_2020.pdf",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2020_data' already exists\"}"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/alpha_reports/alpha_2022.pdf",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2022_data' already exists\"}"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/alpha_reports/alpha_2021.pdf",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2021_data' already exists\"}"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/alpha_reports/alpha_2024.pdf",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2024_data' already exists\"}"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/alpha_reports/alpha_2023.pdf",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2023_data' already exists\"}"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2020.jpg",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2020_data' already exists\"}"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2022.jpg",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2022_data' already exists\"}"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2021.jpg",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2021_data' already exists\"}"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2023.jpg",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2023_data' already exists\"}"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2024.jpg",
+    "status": "ERROR",
+    "error": "HTTP 409: {\"detail\":\"Batch '2024_data' already exists\"}"
+  },
+  {
+    "supplier": "premium_fundamentals",
+    "batch": "2017",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/premium_fundamentals/premium_2017.xlsx",
+    "fm_batch_id": 11,
+    "upload_ms": 2981,
+    "version_id": 1,
+    "dp_batch_id": 8,
+    "process_ms": 222628,
+    "total_records": 10000,
+    "cleaned": 9937,
+    "quarantine": 63,
+    "publish_ms": 23607,
+    "published": 9937,
+    "total_ms": 249282,
+    "status": "DONE"
+  }
+]

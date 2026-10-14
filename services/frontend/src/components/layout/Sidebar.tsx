@@ -29,6 +29,11 @@ const NAV = [
     href: "/ingestion-dashboard",
     icon: "📊",
   },
+  {
+    label: "Data Set Details",
+    href: "/data-set-details",
+    icon: "🗂️",
+  },
 ];
 
 export default function Sidebar() {

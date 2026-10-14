@@ -1,0 +1,41 @@
+[
+  {
+    "supplier": "snapshotdb",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2020.jpg",
+    "fm_batch_id": 43,
+    "status": "ERROR",
+    "error": "HTTP 500: Internal Server Error"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2024.jpg",
+    "status": "ERROR",
+    "error": "HTTPConnectionPool(host='localhost', port=8001): Read timed out. (read timeout=15)"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2022.jpg",
+    "fm_batch_id": 45,
+    "status": "ERROR",
+    "error": "HTTP 500: Internal Server Error"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2021.jpg",
+    "fm_batch_id": 44,
+    "status": "ERROR",
+    "error": "HTTP 500: Internal Server Error"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2023.jpg",
+    "fm_batch_id": 46,
+    "status": "ERROR",
+    "error": "HTTP 500: Internal Server Error"
+  }
+]

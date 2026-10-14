@@ -1,0 +1,63 @@
+[
+  {
+    "supplier": "snapshotdb",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2020.jpg",
+    "fm_batch_id": 43,
+    "upload_ms": 4784,
+    "version_id": 1,
+    "dp_batch_id": 43,
+    "process_ms": 141,
+    "total_records": 453,
+    "cleaned": 453,
+    "quarantine": 0,
+    "publish_ms": 28,
+    "published": 453,
+    "total_ms": 4987,
+    "status": "DONE"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2021.jpg",
+    "fm_batch_id": 44,
+    "upload_ms": 7852,
+    "version_id": 1,
+    "dp_batch_id": 44,
+    "status": "ERROR",
+    "error": "HTTP 500: {\"detail\":\"(pymysql.err.OperationalError) (1054, \\\"Unknown column 'snapshotdb_gcc_financial_data_2021' in 'field list'\\\")\\n[SQL: INSERT INTO `snapshotdb_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2021`, status) VALUES (%(supplier_batch_id)s, %(version_id)s, %(snapshotdb_gcc_financial_data_2021)s, 'READY')]\\n[parameters: {'supplier_batch_id': 44, 'version_id': 1, 'snapshotdb_gcc_financial_data_2021': '[eompany Name'}]\\n(Background on this error at: https://sqlalche.m"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2022.jpg",
+    "fm_batch_id": 45,
+    "upload_ms": 15912,
+    "version_id": 1,
+    "dp_batch_id": 45,
+    "status": "ERROR",
+    "error": "HTTP 500: {\"detail\":\"(pymysql.err.OperationalError) (1054, \\\"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'field list'\\\")\\n[SQL: INSERT INTO `snapshotdb_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2022`, status) VALUES (%(supplier_batch_id)s, %(version_id)s, %(snapshotdb_gcc_financial_data_2022)s, 'READY')]\\n[parameters: {'supplier_batch_id': 45, 'version_id': 1, 'snapshotdb_gcc_financial_data_2022': '[company Name'}]\\n(Background on this error at: https://sqlalche.m"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2023.jpg",
+    "fm_batch_id": 46,
+    "upload_ms": 20313,
+    "version_id": 1,
+    "dp_batch_id": 46,
+    "status": "ERROR",
+    "error": "HTTP 500: {\"detail\":\"(pymysql.err.OperationalError) (1054, \\\"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'field list'\\\")\\n[SQL: INSERT INTO `snapshotdb_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2023`, status) VALUES (%(supplier_batch_id)s, %(version_id)s, %(snapshotdb_gcc_financial_data_2023)s, 'READY')]\\n[parameters: {'supplier_batch_id': 46, 'version_id': 1, 'snapshotdb_gcc_financial_data_2023': '[eompany Name'}]\\n(Background on this error at: https://sqlalche.m"
+  },
+  {
+    "supplier": "snapshotdb",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/snapshotdb/snapshot_2024.jpg",
+    "fm_batch_id": 47,
+    "upload_ms": 31601,
+    "version_id": 1,
+    "dp_batch_id": 47,
+    "status": "ERROR",
+    "error": "HTTP 500: {\"detail\":\"(pymysql.err.OperationalError) (1054, \\\"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'field list'\\\")\\n[SQL: INSERT INTO `snapshotdb_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2024`, status) VALUES (%(supplier_batch_id)s, %(version_id)s, %(snapshotdb_gcc_financial_data_2024)s, 'READY')]\\n[parameters: {'supplier_batch_id': 47, 'version_id': 1, 'snapshotdb_gcc_financial_data_2024': '[eompany Name'}]\\n(Background on this error at: https://sqlalche.m"
+  }
+]

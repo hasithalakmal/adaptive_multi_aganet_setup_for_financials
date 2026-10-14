@@ -269,14 +269,15 @@ def process_one(supplier_code: str, batch_year: str, country: str, profile_name:
         # --- Step 1: FM supplier ---
         fm_supplier_id = get_or_create_fm_supplier(supplier_code)
 
-        # --- Step 2: FM batch (string identifier = "{year}_data") ---
-        batch_name = f"{batch_year}_data"
+        # --- Step 2: FM batch (string identifier = "{supplier}_{year}_data") ---
+        batch_name = f"{supplier_code}_{batch_year}_data"
         fm_batch_pk = get_or_create_fm_batch(fm_supplier_id, batch_name, country)
         result["fm_batch_id"] = fm_batch_pk
 
         # --- Step 3: Upload file ---
         t_upload = time.time()
-        _, version_id = upload_file(fm_batch_pk, file_path, ext)
+        file_type = "jpeg" if ext == "jpg" else ext
+        _, version_id = upload_file(fm_batch_pk, file_path, file_type)
         result["upload_ms"] = int((time.time() - t_upload) * 1000)
         result["version_id"] = version_id
 

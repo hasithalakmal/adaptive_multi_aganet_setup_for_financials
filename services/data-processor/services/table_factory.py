@@ -31,12 +31,9 @@ def create_supplier_tables(supplier_name: str, df: pd.DataFrame, engine: Engine)
 
     # --- <supplier>_raw_data ---
     raw_table = f"{supplier_name}_raw_data"
-    if _table_exists(engine, raw_table):
-        existed.append(raw_table)
-    else:
-        col_defs = ",\n  ".join(f"`{c}` {_column_type(df, c)} DEFAULT NULL" for c in data_columns)
-        ddl = f"""
-        CREATE TABLE `{raw_table}` (
+    col_defs = ",\n  ".join(f"`{c}` {_column_type(df, c)} DEFAULT NULL" for c in data_columns)
+    ddl = f"""
+        CREATE TABLE IF NOT EXISTS `{raw_table}` (
           `id` INT NOT NULL AUTO_INCREMENT,
           `supplier_batch_id` INT NOT NULL,
           `version_id` INT NOT NULL DEFAULT 1,
@@ -45,19 +42,19 @@ def create_supplier_tables(supplier_name: str, df: pd.DataFrame, engine: Engine)
           PRIMARY KEY (`id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
         """
-        with engine.connect() as conn:
-            conn.execute(text(ddl))
-            conn.commit()
+    with engine.connect() as conn:
+        conn.execute(text(ddl))
+        conn.commit()
+    if _table_exists(engine, raw_table):
+        existed.append(raw_table)
+    else:
         created.append(raw_table)
 
     # --- <supplier>_clean_data ---
     clean_table = f"{supplier_name}_clean_data"
-    if _table_exists(engine, clean_table):
-        existed.append(clean_table)
-    else:
-        col_defs = ",\n  ".join(f"`{c}` {_column_type(df, c)} DEFAULT NULL" for c in data_columns)
-        ddl = f"""
-        CREATE TABLE `{clean_table}` (
+    col_defs = ",\n  ".join(f"`{c}` {_column_type(df, c)} DEFAULT NULL" for c in data_columns)
+    ddl = f"""
+        CREATE TABLE IF NOT EXISTS `{clean_table}` (
           `id` INT NOT NULL AUTO_INCREMENT,
           `supplier_batch_id` INT NOT NULL,
           `version_id` INT NOT NULL,
@@ -67,19 +64,19 @@ def create_supplier_tables(supplier_name: str, df: pd.DataFrame, engine: Engine)
           PRIMARY KEY (`id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
         """
-        with engine.connect() as conn:
-            conn.execute(text(ddl))
-            conn.commit()
+    with engine.connect() as conn:
+        conn.execute(text(ddl))
+        conn.commit()
+    if _table_exists(engine, clean_table):
+        existed.append(clean_table)
+    else:
         created.append(clean_table)
 
     # --- <supplier>_quarantine_data ---
     quarantine_table = f"{supplier_name}_quarantine_data"
-    if _table_exists(engine, quarantine_table):
-        existed.append(quarantine_table)
-    else:
-        col_defs = ",\n  ".join(f"`{c}` {_column_type(df, c)} DEFAULT NULL" for c in data_columns)
-        ddl = f"""
-        CREATE TABLE `{quarantine_table}` (
+    col_defs = ",\n  ".join(f"`{c}` {_column_type(df, c)} DEFAULT NULL" for c in data_columns)
+    ddl = f"""
+        CREATE TABLE IF NOT EXISTS `{quarantine_table}` (
           `id` INT NOT NULL AUTO_INCREMENT,
           `supplier_batch_id` INT NOT NULL,
           `version_id` INT NOT NULL,
@@ -91,18 +88,18 @@ def create_supplier_tables(supplier_name: str, df: pd.DataFrame, engine: Engine)
           PRIMARY KEY (`id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
         """
-        with engine.connect() as conn:
-            conn.execute(text(ddl))
-            conn.commit()
+    with engine.connect() as conn:
+        conn.execute(text(ddl))
+        conn.commit()
+    if _table_exists(engine, quarantine_table):
+        existed.append(quarantine_table)
+    else:
         created.append(quarantine_table)
 
     # --- <supplier>_error_data (fixed structure) ---
     error_table = f"{supplier_name}_error_data"
-    if _table_exists(engine, error_table):
-        existed.append(error_table)
-    else:
-        ddl = f"""
-        CREATE TABLE `{error_table}` (
+    ddl = f"""
+        CREATE TABLE IF NOT EXISTS `{error_table}` (
           `id` INT NOT NULL AUTO_INCREMENT,
           `quarantine_record_id` INT NOT NULL,
           `error_note` TEXT NOT NULL,
@@ -110,9 +107,12 @@ def create_supplier_tables(supplier_name: str, df: pd.DataFrame, engine: Engine)
           PRIMARY KEY (`id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
         """
-        with engine.connect() as conn:
-            conn.execute(text(ddl))
-            conn.commit()
+    with engine.connect() as conn:
+        conn.execute(text(ddl))
+        conn.commit()
+    if _table_exists(engine, error_table):
+        existed.append(error_table)
+    else:
         created.append(error_table)
 
     return {"tables_created": created, "tables_already_existed": existed}

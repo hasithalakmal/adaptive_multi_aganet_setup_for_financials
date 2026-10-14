@@ -16,7 +16,7 @@ _BATCH_SIZE = 500
 def _safe_float(value, multiplier):
     """Try to convert value to float and apply multiplier; return None for non-numeric values."""
     try:
-        return float(value) * multiplier
+        return float(value) * float(multiplier)
     except (TypeError, ValueError):
         return None
 

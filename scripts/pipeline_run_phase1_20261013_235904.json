@@ -1,0 +1,68 @@
+[
+  {
+    "supplier": "alpha_reports",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/alpha_reports/alpha_2022.pdf",
+    "fm_batch_id": 40,
+    "status": "ERROR",
+    "error": "HTTPConnectionPool(host='localhost', port=8001): Read timed out. (read timeout=15)"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/alpha_reports/alpha_2024.pdf",
+    "status": "ERROR",
+    "error": "HTTPConnectionPool(host='localhost', port=8001): Read timed out. (read timeout=15)"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/alpha_reports/alpha_2023.pdf",
+    "fm_batch_id": 41,
+    "upload_ms": 16,
+    "version_id": 1,
+    "dp_batch_id": 41,
+    "process_ms": 128301,
+    "total_records": 563,
+    "cleaned": 0,
+    "quarantine": 563,
+    "publish_ms": 7,
+    "published": 0,
+    "total_ms": 128453,
+    "status": "DONE"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/alpha_reports/alpha_2020.pdf",
+    "fm_batch_id": 38,
+    "upload_ms": 31,
+    "version_id": 1,
+    "dp_batch_id": 38,
+    "process_ms": 128472,
+    "total_records": 563,
+    "cleaned": 0,
+    "quarantine": 563,
+    "publish_ms": 5,
+    "published": 0,
+    "total_ms": 128617,
+    "status": "DONE"
+  },
+  {
+    "supplier": "alpha_reports",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/alpha_reports/alpha_2021.pdf",
+    "fm_batch_id": 39,
+    "upload_ms": 16,
+    "version_id": 1,
+    "dp_batch_id": 39,
+    "process_ms": 129358,
+    "total_records": 563,
+    "cleaned": 0,
+    "quarantine": 563,
+    "publish_ms": 5,
+    "published": 0,
+    "total_ms": 129513,
+    "status": "DONE"
+  }
+]
