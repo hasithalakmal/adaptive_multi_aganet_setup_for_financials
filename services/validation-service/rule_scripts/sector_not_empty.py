@@ -1,0 +1,1 @@
+def process(sector):\n    valid = isinstance(sector, str) and sector.strip() != ''\n    if valid:\n        desc = f\"Sector is provided: '{sector.strip()}'\"\n    else:\n        desc = \"Sector is empty or not a string\"\n    return {\"valid\": valid, \"description\": desc}

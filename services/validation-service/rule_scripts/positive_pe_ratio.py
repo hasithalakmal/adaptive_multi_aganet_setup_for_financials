@@ -1,0 +1,9 @@
+def process(*args):
+    pe_ratio=args[0]
+    try:
+        val=float(pe_ratio)
+    except Exception:
+        return {"valid":False,"description":"pe_ratio not a number"}
+    if val>0:
+        return {"valid":True,"description":""}
+    return {"valid":False,"description":"pe_ratio must be positive"}

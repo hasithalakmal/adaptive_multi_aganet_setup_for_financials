@@ -1,0 +1,72 @@
+[
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_groq_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "groq_pipeline",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2020.csv",
+    "version_id": 1,
+    "dp_batch_id": 1,
+    "ai_status": "FAILED",
+    "total_ms": 10184,
+    "status": "FAILED",
+    "error": "No module named 'pandas'"
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_groq_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "groq_pipeline",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2021.csv",
+    "version_id": 1,
+    "dp_batch_id": 2,
+    "ai_status": "FAILED",
+    "total_ms": 10115,
+    "status": "FAILED",
+    "error": "No module named 'pandas'"
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_groq_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "groq_pipeline",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2022.csv",
+    "version_id": 1,
+    "dp_batch_id": 3,
+    "ai_status": "FAILED",
+    "total_ms": 10117,
+    "status": "FAILED",
+    "error": "No module named 'pandas'"
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_groq_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "groq_pipeline",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2023.csv",
+    "version_id": 1,
+    "dp_batch_id": 4,
+    "ai_status": "FAILED",
+    "total_ms": 10112,
+    "status": "FAILED",
+    "error": "No module named 'pandas'"
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_groq_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "groq_pipeline",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2024.csv",
+    "version_id": 1,
+    "dp_batch_id": 5,
+    "ai_status": "FAILED",
+    "total_ms": 10127,
+    "status": "FAILED",
+    "error": "No module named 'pandas'"
+  }
+]

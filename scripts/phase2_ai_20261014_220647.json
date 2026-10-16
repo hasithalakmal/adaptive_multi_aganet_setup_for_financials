@@ -1,0 +1,72 @@
+[
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_ollama_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "ollama_pipeline",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2020.csv",
+    "version_id": 1,
+    "dp_batch_id": 1,
+    "ai_status": "FAILED",
+    "total_ms": 10106,
+    "status": "FAILED",
+    "error": "[Errno -2] Name or service not known"
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_ollama_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "ollama_pipeline",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2021.csv",
+    "version_id": 1,
+    "dp_batch_id": 2,
+    "ai_status": "FAILED",
+    "total_ms": 10132,
+    "status": "FAILED",
+    "error": "[Errno -2] Name or service not known"
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_ollama_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "ollama_pipeline",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2022.csv",
+    "version_id": 1,
+    "dp_batch_id": 3,
+    "ai_status": "FAILED",
+    "total_ms": 10093,
+    "status": "FAILED",
+    "error": "[Errno -2] Name or service not known"
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_ollama_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "ollama_pipeline",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2023.csv",
+    "version_id": 1,
+    "dp_batch_id": 4,
+    "ai_status": "FAILED",
+    "total_ms": 10124,
+    "status": "FAILED",
+    "error": "[Errno -2] Name or service not known"
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_ollama_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "ollama_pipeline",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2024.csv",
+    "version_id": 1,
+    "dp_batch_id": 5,
+    "ai_status": "FAILED",
+    "total_ms": 10116,
+    "status": "FAILED",
+    "error": "[Errno -2] Name or service not known"
+  }
+]

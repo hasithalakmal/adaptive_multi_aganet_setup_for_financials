@@ -1,0 +1,1493 @@
+=== RESET Thu Oct 15 06:29:34 +0530 2026 ===
+Connected to MySQL (root).
+
+[FM] Clearing file manager data...
+  → Truncated supplier_batch_output
+  → Truncated supplier_batch_input
+  → Truncated supplier_batch
+  → Truncated suppliers
+
+[FA] Clearing financial API data...
+  → Truncated balance_sheet
+  → Truncated cash_flow_statement
+  → Truncated companies
+  → Truncated company_metrics
+  → Truncated financial_periods
+  → Truncated income_statement
+  → Truncated ingestion_batches
+
+[DP] Clearing data processor data...
+  Found 184 dynamic supplier tables to drop
+  → Dropped asialink_gptoss120_p2p_clean_data
+  → Dropped asialink_gptoss120_p2p_error_data
+  → Dropped asialink_gptoss120_p2p_quarantine_data
+  → Dropped asialink_gptoss120_p2p_raw_data
+  → Dropped asialink_gptoss120_pipeline_clean_data
+  → Dropped asialink_gptoss120_pipeline_error_data
+  → Dropped asialink_gptoss120_pipeline_quarantine_data
+  → Dropped asialink_gptoss120_pipeline_raw_data
+  → Dropped asialink_gptoss120_planner_clean_data
+  → Dropped asialink_gptoss120_planner_error_data
+  → Dropped asialink_gptoss120_planner_quarantine_data
+  → Dropped asialink_gptoss120_planner_raw_data
+  → Dropped asialink_gptoss_p2p_clean_data
+  → Dropped asialink_gptoss_p2p_error_data
+  → Dropped asialink_gptoss_p2p_quarantine_data
+  → Dropped asialink_gptoss_p2p_raw_data
+  → Dropped asialink_gptoss_pipeline_clean_data
+  → Dropped asialink_gptoss_pipeline_error_data
+  → Dropped asialink_gptoss_pipeline_quarantine_data
+  → Dropped asialink_gptoss_pipeline_raw_data
+  → Dropped asialink_gptoss_planner_clean_data
+  → Dropped asialink_gptoss_planner_error_data
+  → Dropped asialink_gptoss_planner_quarantine_data
+  → Dropped asialink_gptoss_planner_raw_data
+  → Dropped asialink_qwen_p2p_clean_data
+  → Dropped asialink_qwen_p2p_error_data
+  → Dropped asialink_qwen_p2p_quarantine_data
+  → Dropped asialink_qwen_p2p_raw_data
+  → Dropped asialink_qwen_pipeline_clean_data
+  → Dropped asialink_qwen_pipeline_error_data
+  → Dropped asialink_qwen_pipeline_quarantine_data
+  → Dropped asialink_qwen_pipeline_raw_data
+  → Dropped asialink_qwen_planner_clean_data
+  → Dropped asialink_qwen_planner_error_data
+  → Dropped asialink_qwen_planner_quarantine_data
+  → Dropped asialink_qwen_planner_raw_data
+  → Dropped emerging_edge_gptoss_planner_clean_data
+  → Dropped emerging_edge_gptoss_planner_error_data
+  → Dropped emerging_edge_gptoss_planner_quarantine_data
+  → Dropped emerging_edge_gptoss_planner_raw_data
+  → Dropped eurometrics_gptoss120_p2p_clean_data
+  → Dropped eurometrics_gptoss120_p2p_error_data
+  → Dropped eurometrics_gptoss120_p2p_quarantine_data
+  → Dropped eurometrics_gptoss120_p2p_raw_data
+  → Dropped eurometrics_gptoss120_pipeline_clean_data
+  → Dropped eurometrics_gptoss120_pipeline_error_data
+  → Dropped eurometrics_gptoss120_pipeline_quarantine_data
+  → Dropped eurometrics_gptoss120_pipeline_raw_data
+  → Dropped eurometrics_gptoss120_planner_clean_data
+  → Dropped eurometrics_gptoss120_planner_error_data
+  → Dropped eurometrics_gptoss120_planner_quarantine_data
+  → Dropped eurometrics_gptoss120_planner_raw_data
+  → Dropped eurometrics_gptoss_p2p_clean_data
+  → Dropped eurometrics_gptoss_p2p_error_data
+  → Dropped eurometrics_gptoss_p2p_quarantine_data
+  → Dropped eurometrics_gptoss_p2p_raw_data
+  → Dropped eurometrics_gptoss_pipeline_clean_data
+  → Dropped eurometrics_gptoss_pipeline_error_data
+  → Dropped eurometrics_gptoss_pipeline_quarantine_data
+  → Dropped eurometrics_gptoss_pipeline_raw_data
+  → Dropped eurometrics_gptoss_planner_clean_data
+  → Dropped eurometrics_gptoss_planner_error_data
+  → Dropped eurometrics_gptoss_planner_quarantine_data
+  → Dropped eurometrics_gptoss_planner_raw_data
+  → Dropped eurometrics_qwen_p2p_clean_data
+  → Dropped eurometrics_qwen_p2p_error_data
+  → Dropped eurometrics_qwen_p2p_quarantine_data
+  → Dropped eurometrics_qwen_p2p_raw_data
+  → Dropped eurometrics_qwen_pipeline_clean_data
+  → Dropped eurometrics_qwen_pipeline_error_data
+  → Dropped eurometrics_qwen_pipeline_quarantine_data
+  → Dropped eurometrics_qwen_pipeline_raw_data
+  → Dropped eurometrics_qwen_planner_clean_data
+  → Dropped eurometrics_qwen_planner_error_data
+  → Dropped eurometrics_qwen_planner_quarantine_data
+  → Dropped eurometrics_qwen_planner_raw_data
+  → Dropped northstar_gptoss120_p2p_clean_data
+  → Dropped northstar_gptoss120_p2p_error_data
+  → Dropped northstar_gptoss120_p2p_quarantine_data
+  → Dropped northstar_gptoss120_p2p_raw_data
+  → Dropped northstar_gptoss120_pipeline_clean_data
+  → Dropped northstar_gptoss120_pipeline_error_data
+  → Dropped northstar_gptoss120_pipeline_quarantine_data
+  → Dropped northstar_gptoss120_pipeline_raw_data
+  → Dropped northstar_gptoss120_planner_clean_data
+  → Dropped northstar_gptoss120_planner_error_data
+  → Dropped northstar_gptoss120_planner_quarantine_data
+  → Dropped northstar_gptoss120_planner_raw_data
+  → Dropped northstar_gptoss_p2p_clean_data
+  → Dropped northstar_gptoss_p2p_error_data
+  → Dropped northstar_gptoss_p2p_quarantine_data
+  → Dropped northstar_gptoss_p2p_raw_data
+  → Dropped northstar_gptoss_pipeline_clean_data
+  → Dropped northstar_gptoss_pipeline_error_data
+  → Dropped northstar_gptoss_pipeline_quarantine_data
+  → Dropped northstar_gptoss_pipeline_raw_data
+  → Dropped northstar_gptoss_planner_clean_data
+  → Dropped northstar_gptoss_planner_error_data
+  → Dropped northstar_gptoss_planner_quarantine_data
+  → Dropped northstar_gptoss_planner_raw_data
+  → Dropped northstar_qwen_p2p_clean_data
+  → Dropped northstar_qwen_p2p_error_data
+  → Dropped northstar_qwen_p2p_quarantine_data
+  → Dropped northstar_qwen_p2p_raw_data
+  → Dropped northstar_qwen_pipeline_clean_data
+  → Dropped northstar_qwen_pipeline_error_data
+  → Dropped northstar_qwen_pipeline_quarantine_data
+  → Dropped northstar_qwen_pipeline_raw_data
+  → Dropped northstar_qwen_planner_clean_data
+  → Dropped northstar_qwen_planner_error_data
+  → Dropped northstar_qwen_planner_quarantine_data
+  → Dropped northstar_qwen_planner_raw_data
+  → Dropped premium_fundamentals_gptoss120_p2p_clean_data
+  → Dropped premium_fundamentals_gptoss120_p2p_error_data
+  → Dropped premium_fundamentals_gptoss120_p2p_quarantine_data
+  → Dropped premium_fundamentals_gptoss120_p2p_raw_data
+  → Dropped premium_fundamentals_gptoss120_pipeline_clean_data
+  → Dropped premium_fundamentals_gptoss120_pipeline_error_data
+  → Dropped premium_fundamentals_gptoss120_pipeline_quarantine_data
+  → Dropped premium_fundamentals_gptoss120_pipeline_raw_data
+  → Dropped premium_fundamentals_gptoss120_planner_clean_data
+  → Dropped premium_fundamentals_gptoss120_planner_error_data
+  → Dropped premium_fundamentals_gptoss120_planner_quarantine_data
+  → Dropped premium_fundamentals_gptoss120_planner_raw_data
+  → Dropped premium_fundamentals_gptoss_p2p_clean_data
+  → Dropped premium_fundamentals_gptoss_p2p_error_data
+  → Dropped premium_fundamentals_gptoss_p2p_quarantine_data
+  → Dropped premium_fundamentals_gptoss_p2p_raw_data
+  → Dropped premium_fundamentals_gptoss_pipeline_clean_data
+  → Dropped premium_fundamentals_gptoss_pipeline_error_data
+  → Dropped premium_fundamentals_gptoss_pipeline_quarantine_data
+  → Dropped premium_fundamentals_gptoss_pipeline_raw_data
+  → Dropped premium_fundamentals_gptoss_planner_clean_data
+  → Dropped premium_fundamentals_gptoss_planner_error_data
+  → Dropped premium_fundamentals_gptoss_planner_quarantine_data
+  → Dropped premium_fundamentals_gptoss_planner_raw_data
+  → Dropped premium_fundamentals_qwen_p2p_clean_data
+  → Dropped premium_fundamentals_qwen_p2p_error_data
+  → Dropped premium_fundamentals_qwen_p2p_quarantine_data
+  → Dropped premium_fundamentals_qwen_p2p_raw_data
+  → Dropped premium_fundamentals_qwen_pipeline_clean_data
+  → Dropped premium_fundamentals_qwen_pipeline_error_data
+  → Dropped premium_fundamentals_qwen_pipeline_quarantine_data
+  → Dropped premium_fundamentals_qwen_pipeline_raw_data
+  → Dropped premium_fundamentals_qwen_planner_clean_data
+  → Dropped premium_fundamentals_qwen_planner_error_data
+  → Dropped premium_fundamentals_qwen_planner_quarantine_data
+  → Dropped premium_fundamentals_qwen_planner_raw_data
+  → Dropped quantfeed_gptoss120_p2p_clean_data
+  → Dropped quantfeed_gptoss120_p2p_error_data
+  → Dropped quantfeed_gptoss120_p2p_quarantine_data
+  → Dropped quantfeed_gptoss120_p2p_raw_data
+  → Dropped quantfeed_gptoss120_pipeline_clean_data
+  → Dropped quantfeed_gptoss120_pipeline_error_data
+  → Dropped quantfeed_gptoss120_pipeline_quarantine_data
+  → Dropped quantfeed_gptoss120_pipeline_raw_data
+  → Dropped quantfeed_gptoss120_planner_clean_data
+  → Dropped quantfeed_gptoss120_planner_error_data
+  → Dropped quantfeed_gptoss120_planner_quarantine_data
+  → Dropped quantfeed_gptoss120_planner_raw_data
+  → Dropped quantfeed_gptoss_p2p_clean_data
+  → Dropped quantfeed_gptoss_p2p_error_data
+  → Dropped quantfeed_gptoss_p2p_quarantine_data
+  → Dropped quantfeed_gptoss_p2p_raw_data
+  → Dropped quantfeed_gptoss_pipeline_clean_data
+  → Dropped quantfeed_gptoss_pipeline_error_data
+  → Dropped quantfeed_gptoss_pipeline_quarantine_data
+  → Dropped quantfeed_gptoss_pipeline_raw_data
+  → Dropped quantfeed_gptoss_planner_clean_data
+  → Dropped quantfeed_gptoss_planner_error_data
+  → Dropped quantfeed_gptoss_planner_quarantine_data
+  → Dropped quantfeed_gptoss_planner_raw_data
+  → Dropped quantfeed_qwen_p2p_clean_data
+  → Dropped quantfeed_qwen_p2p_error_data
+  → Dropped quantfeed_qwen_p2p_quarantine_data
+  → Dropped quantfeed_qwen_p2p_raw_data
+  → Dropped quantfeed_qwen_pipeline_clean_data
+  → Dropped quantfeed_qwen_pipeline_error_data
+  → Dropped quantfeed_qwen_pipeline_quarantine_data
+  → Dropped quantfeed_qwen_pipeline_raw_data
+  → Dropped quantfeed_qwen_planner_clean_data
+  → Dropped quantfeed_qwen_planner_error_data
+  → Dropped quantfeed_qwen_planner_quarantine_data
+  → Dropped quantfeed_qwen_planner_raw_data
+  → Truncated ai_execution_log
+  → Truncated batch_execution_audit
+  → Truncated supplier_batch
+  → Truncated suppliers
+  → Truncated supplier_rule_params
+  → Truncated supplier_rule_association
+  → Truncated supplier_field_mapping
+
+Reset complete.
+  Preserved: validation rules, transformation rules, supplier_ground_truth
+
+Next steps:
+  python scripts/phase2_run.py --phase ai --test      # AI ingestion with sampled data
+  python scripts/phase2_run.py --phase data --test    # Data processing
+  python scripts/phase2_run.py --phase all            # Full run with generated data
+
+=== FULL RUN START Thu Oct 15 06:47:43 +0530 2026 ===
+06:47:44 INFO Data directory: /Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled
+06:47:44 INFO Model filter: ['gptoss', 'gptoss120', 'qwen']
+06:47:44 INFO Total work items: 423 | phase=all | dry_run=False
+06:47:44 INFO 
+=== Phase A: AI Ingestion ===
+06:47:44 INFO Strategy: providers run in parallel; models of the SAME provider run serially (Groq models share one org rate limit, so parallelising them causes 429s/failures — esp. gpt-oss-120b).
+06:47:44 INFO [AI] provider=groq starting model group 'gptoss'
+06:47:54 INFO [AI] quantfeed_gptoss_pipeline/2018 | DONE | tokens_in=6943 tokens_out=3510 cost=$0.0016 rules=9 total_ms=10131
+06:48:04 INFO [AI] quantfeed_gptoss_pipeline/2019 | DONE | tokens_in=5601 tokens_out=3380 cost=$0.0014 rules=9 total_ms=10129
+06:48:14 INFO [AI] quantfeed_gptoss_pipeline/2020 | DONE | tokens_in=8658 tokens_out=4915 cost=$0.0021 rules=7 total_ms=10114
+06:48:24 INFO [AI] quantfeed_gptoss_pipeline/2021 | DONE | tokens_in=5593 tokens_out=2861 cost=$0.0013 rules=6 total_ms=10136
+06:48:34 INFO [AI] quantfeed_gptoss_pipeline/2022 | DONE | tokens_in=8010 tokens_out=4250 cost=$0.0019 rules=9 total_ms=10101
+06:48:44 INFO [AI] quantfeed_gptoss_pipeline/2023 | DONE | tokens_in=6982 tokens_out=3285 cost=$0.0015 rules=10 total_ms=10114
+06:49:05 INFO [AI] quantfeed_gptoss_pipeline/2024 | DONE | tokens_in=7911 tokens_out=4291 cost=$0.0019 rules=9 total_ms=20147
+06:49:15 INFO [AI] northstar_gptoss_pipeline/2019 | DONE | tokens_in=4726 tokens_out=2520 cost=$0.0011 rules=11 total_ms=10121
+06:49:25 INFO [AI] northstar_gptoss_pipeline/2020 | DONE | tokens_in=5364 tokens_out=2885 cost=$0.0013 rules=25 total_ms=10099
+06:49:35 INFO [AI] northstar_gptoss_pipeline/2021 | DONE | tokens_in=5426 tokens_out=3061 cost=$0.0013 rules=38 total_ms=10105
+06:49:45 INFO [AI] northstar_gptoss_pipeline/2022 | DONE | tokens_in=7359 tokens_out=4127 cost=$0.0018 rules=8 total_ms=10104
+06:49:55 INFO [AI] northstar_gptoss_pipeline/2023 | DONE | tokens_in=6388 tokens_out=3682 cost=$0.0016 rules=9 total_ms=10108
+06:50:05 INFO [AI] northstar_gptoss_pipeline/2024 | DONE | tokens_in=5718 tokens_out=2857 cost=$0.0013 rules=8 total_ms=10113
+06:50:15 INFO [AI] eurometrics_gptoss_pipeline/2020 | DONE | tokens_in=6149 tokens_out=2699 cost=$0.0013 rules=7 total_ms=10130
+06:50:25 INFO [AI] eurometrics_gptoss_pipeline/2021 | DONE | tokens_in=5806 tokens_out=2470 cost=$0.0012 rules=5 total_ms=10109
+06:50:36 INFO [AI] eurometrics_gptoss_pipeline/2022 | DONE | tokens_in=6849 tokens_out=3740 cost=$0.0016 rules=29 total_ms=10125
+06:50:46 INFO [AI] eurometrics_gptoss_pipeline/2023 | DONE | tokens_in=5104 tokens_out=3762 cost=$0.0015 rules=59 total_ms=10115
+06:50:56 INFO [AI] eurometrics_gptoss_pipeline/2024 | DONE | tokens_in=5180 tokens_out=2634 cost=$0.0012 rules=7 total_ms=10113
+06:51:06 INFO [AI] asialink_gptoss_pipeline/2019 | DONE | tokens_in=4598 tokens_out=2694 cost=$0.0012 rules=33 total_ms=10230
+06:51:16 INFO [AI] asialink_gptoss_pipeline/2020 | DONE | tokens_in=5641 tokens_out=3430 cost=$0.0015 rules=4 total_ms=10161
+06:51:26 INFO [AI] asialink_gptoss_pipeline/2021 | DONE | tokens_in=4957 tokens_out=2618 cost=$0.0012 rules=31 total_ms=10176
+06:51:36 INFO [AI] asialink_gptoss_pipeline/2022 | DONE | tokens_in=4282 tokens_out=2225 cost=$0.0010 rules=32 total_ms=10159
+06:51:47 INFO [AI] asialink_gptoss_pipeline/2023 | DONE | tokens_in=5272 tokens_out=2383 cost=$0.0011 rules=6 total_ms=10174
+06:51:57 INFO [AI] asialink_gptoss_pipeline/2024 | DONE | tokens_in=4940 tokens_out=2556 cost=$0.0011 rules=6 total_ms=10169
+06:52:10 INFO [AI] premium_fundamentals_gptoss_pipeline/2017 | DONE | tokens_in=7251 tokens_out=3948 cost=$0.0017 rules=7 total_ms=13009
+06:52:23 INFO [AI] premium_fundamentals_gptoss_pipeline/2018 | DONE | tokens_in=7598 tokens_out=3831 cost=$0.0017 rules=7 total_ms=12913
+06:52:36 INFO [AI] premium_fundamentals_gptoss_pipeline/2019 | DONE | tokens_in=9292 tokens_out=4872 cost=$0.0022 rules=8 total_ms=12910
+06:52:49 INFO [AI] premium_fundamentals_gptoss_pipeline/2020 | DONE | tokens_in=8718 tokens_out=4307 cost=$0.0019 rules=6 total_ms=12935
+06:53:02 INFO [AI] premium_fundamentals_gptoss_pipeline/2021 | DONE | tokens_in=7610 tokens_out=4863 cost=$0.0020 rules=11 total_ms=12947
+06:53:15 INFO [AI] premium_fundamentals_gptoss_pipeline/2022 | DONE | tokens_in=9026 tokens_out=4510 cost=$0.0020 rules=8 total_ms=12943
+06:53:27 INFO [AI] premium_fundamentals_gptoss_pipeline/2023 | DONE | tokens_in=9610 tokens_out=5137 cost=$0.0023 rules=8 total_ms=12931
+06:53:40 INFO [AI] premium_fundamentals_gptoss_pipeline/2024 | DONE | tokens_in=7848 tokens_out=4584 cost=$0.0020 rules=10 total_ms=13008
+06:53:52 INFO [AI] emerging_edge_gptoss_pipeline/2020 | DONE | tokens_in=7108 tokens_out=4930 cost=$0.0020 rules=28 total_ms=12018
+06:54:04 INFO [AI] emerging_edge_gptoss_pipeline/2021 | DONE | tokens_in=5605 tokens_out=2568 cost=$0.0012 rules=8 total_ms=11971
+06:54:16 INFO [AI] emerging_edge_gptoss_pipeline/2022 | DONE | tokens_in=5585 tokens_out=3933 cost=$0.0016 rules=58 total_ms=11934
+06:54:28 INFO [AI] emerging_edge_gptoss_pipeline/2023 | DONE | tokens_in=7059 tokens_out=4058 cost=$0.0017 rules=13 total_ms=11963
+06:54:40 INFO [AI] emerging_edge_gptoss_pipeline/2024 | DONE | tokens_in=7379 tokens_out=4620 cost=$0.0019 rules=12 total_ms=12049
+06:54:54 INFO [AI] alpha_reports_gptoss_pipeline/2020 | DONE | tokens_in=5584 tokens_out=2951 cost=$0.0013 rules=8 total_ms=13494
+06:55:07 INFO [AI] alpha_reports_gptoss_pipeline/2021 | DONE | tokens_in=7147 tokens_out=3912 cost=$0.0017 rules=38 total_ms=13435
+06:55:21 INFO [AI] alpha_reports_gptoss_pipeline/2022 | DONE | tokens_in=4499 tokens_out=2112 cost=$0.0010 rules=8 total_ms=13534
+06:55:34 INFO [AI] alpha_reports_gptoss_pipeline/2023 | DONE | tokens_in=4823 tokens_out=1864 cost=$0.0009 rules=7 total_ms=13464
+06:55:48 INFO [AI] alpha_reports_gptoss_pipeline/2024 | DONE | tokens_in=6795 tokens_out=4736 cost=$0.0019 rules=57 total_ms=13496
+06:56:02 INFO [AI] snapshotdb_gptoss_pipeline/2020 | DONE | tokens_in=2796 tokens_out=431 cost=$0.0003 rules=2 total_ms=14659
+06:56:20 INFO [AI] snapshotdb_gptoss_pipeline/2021 | DONE | tokens_in=2440 tokens_out=313 cost=$0.0003 rules=2 total_ms=17816
+06:56:46 INFO [AI] snapshotdb_gptoss_pipeline/2022 | DONE | tokens_in=2794 tokens_out=445 cost=$0.0003 rules=2 total_ms=25786
+06:57:16 INFO [AI] snapshotdb_gptoss_pipeline/2023 | DONE | tokens_in=2440 tokens_out=208 cost=$0.0002 rules=2 total_ms=29449
+06:57:57 INFO [AI] snapshotdb_gptoss_pipeline/2024 | DONE | tokens_in=2794 tokens_out=344 cost=$0.0003 rules=1 total_ms=40992
+06:58:07 INFO [AI] quantfeed_gptoss_planner/2018 | DONE | tokens_in=7565 tokens_out=3880 cost=$0.0017 rules=5 total_ms=10134
+06:58:17 INFO [AI] quantfeed_gptoss_planner/2019 | DONE | tokens_in=8183 tokens_out=4722 cost=$0.0020 rules=8 total_ms=10118
+06:58:27 INFO [AI] quantfeed_gptoss_planner/2020 | DONE | tokens_in=8993 tokens_out=6128 cost=$0.0025 rules=6 total_ms=10110
+06:58:37 INFO [AI] quantfeed_gptoss_planner/2021 | DONE | tokens_in=6732 tokens_out=3761 cost=$0.0016 rules=5 total_ms=10128
+06:58:47 INFO [AI] quantfeed_gptoss_planner/2022 | DONE | tokens_in=6753 tokens_out=3604 cost=$0.0016 rules=7 total_ms=10118
+06:58:57 INFO [AI] quantfeed_gptoss_planner/2023 | DONE | tokens_in=6429 tokens_out=3051 cost=$0.0014 rules=6 total_ms=10123
+06:59:07 INFO [AI] quantfeed_gptoss_planner/2024 | DONE | tokens_in=5790 tokens_out=2854 cost=$0.0013 rules=5 total_ms=10110
+06:59:17 INFO [AI] northstar_gptoss_planner/2019 | DONE | tokens_in=5225 tokens_out=2391 cost=$0.0011 rules=9 total_ms=10082
+06:59:28 INFO [AI] northstar_gptoss_planner/2020 | DONE | tokens_in=5884 tokens_out=2977 cost=$0.0013 rules=9 total_ms=10097
+06:59:38 INFO [AI] northstar_gptoss_planner/2021 | DONE | tokens_in=3869 tokens_out=1667 cost=$0.0008 rules=10 total_ms=10105
+06:59:48 INFO [AI] northstar_gptoss_planner/2022 | DONE | tokens_in=6543 tokens_out=3822 cost=$0.0016 rules=8 total_ms=10103
+06:59:58 INFO [AI] northstar_gptoss_planner/2023 | DONE | tokens_in=6618 tokens_out=2924 cost=$0.0014 rules=1 total_ms=10112
+07:00:08 INFO [AI] northstar_gptoss_planner/2024 | DONE | tokens_in=5544 tokens_out=2768 cost=$0.0012 rules=8 total_ms=10109
+07:00:18 INFO [AI] eurometrics_gptoss_planner/2020 | DONE | tokens_in=5630 tokens_out=2506 cost=$0.0012 rules=7 total_ms=10131
+07:00:28 INFO [AI] eurometrics_gptoss_planner/2021 | DONE | tokens_in=7679 tokens_out=3868 cost=$0.0017 rules=7 total_ms=10112
+07:00:38 INFO [AI] eurometrics_gptoss_planner/2022 | DONE | tokens_in=6321 tokens_out=3733 cost=$0.0016 rules=32 total_ms=10107
+07:00:48 INFO [AI] eurometrics_gptoss_planner/2023 | DONE | tokens_in=6992 tokens_out=3667 cost=$0.0016 rules=6 total_ms=10099
+07:00:59 INFO [AI] eurometrics_gptoss_planner/2024 | DONE | tokens_in=6681 tokens_out=3573 cost=$0.0016 rules=8 total_ms=10104
+07:01:09 INFO [AI] asialink_gptoss_planner/2019 | DONE | tokens_in=6509 tokens_out=3290 cost=$0.0015 rules=4 total_ms=10328
+07:01:19 INFO [AI] asialink_gptoss_planner/2020 | DONE | tokens_in=7134 tokens_out=3977 cost=$0.0017 rules=22 total_ms=10162
+07:01:29 INFO [AI] asialink_gptoss_planner/2021 | DONE | tokens_in=5524 tokens_out=3291 cost=$0.0014 rules=33 total_ms=10176
+07:01:39 INFO [AI] asialink_gptoss_planner/2022 | DONE | tokens_in=7448 tokens_out=4161 cost=$0.0018 rules=7 total_ms=10166
+07:01:50 INFO [AI] asialink_gptoss_planner/2023 | DONE | tokens_in=5167 tokens_out=2761 cost=$0.0012 rules=31 total_ms=10168
+07:02:00 INFO [AI] asialink_gptoss_planner/2024 | DONE | tokens_in=6440 tokens_out=3526 cost=$0.0015 rules=32 total_ms=10184
+07:02:23 INFO [AI] premium_fundamentals_gptoss_planner/2017 | DONE | tokens_in=11229 tokens_out=6501 cost=$0.0028 rules=8 total_ms=22944
+07:02:46 INFO [AI] premium_fundamentals_gptoss_planner/2018 | DONE | tokens_in=12071 tokens_out=6679 cost=$0.0029 rules=6 total_ms=22968
+07:02:59 INFO [AI] premium_fundamentals_gptoss_planner/2019 | DONE | tokens_in=7382 tokens_out=4329 cost=$0.0019 rules=10 total_ms=12953
+07:03:12 INFO [AI] premium_fundamentals_gptoss_planner/2020 | DONE | tokens_in=10373 tokens_out=6581 cost=$0.0028 rules=7 total_ms=12919
+07:03:24 INFO [AI] premium_fundamentals_gptoss_planner/2021 | DONE | tokens_in=9455 tokens_out=5038 cost=$0.0022 rules=6 total_ms=12973
+07:03:37 INFO [AI] premium_fundamentals_gptoss_planner/2022 | DONE | tokens_in=9796 tokens_out=6119 cost=$0.0026 rules=8 total_ms=12922
+07:03:50 INFO [AI] premium_fundamentals_gptoss_planner/2023 | DONE | tokens_in=8164 tokens_out=5174 cost=$0.0022 rules=9 total_ms=12920
+07:04:03 INFO [AI] premium_fundamentals_gptoss_planner/2024 | DONE | tokens_in=8758 tokens_out=5419 cost=$0.0023 rules=8 total_ms=12956
+07:04:15 INFO [AI] emerging_edge_gptoss_planner/2020 | DONE | tokens_in=7912 tokens_out=5358 cost=$0.0022 rules=10 total_ms=11985
+07:04:27 INFO [AI] emerging_edge_gptoss_planner/2021 | DONE | tokens_in=7195 tokens_out=5090 cost=$0.0021 rules=10 total_ms=11938
+07:04:39 INFO [AI] emerging_edge_gptoss_planner/2022 | DONE | tokens_in=7284 tokens_out=3652 cost=$0.0016 rules=5 total_ms=12037
+07:04:51 INFO [AI] emerging_edge_gptoss_planner/2023 | DONE | tokens_in=7626 tokens_out=4136 cost=$0.0018 rules=10 total_ms=11968
+07:05:03 INFO [AI] emerging_edge_gptoss_planner/2024 | DONE | tokens_in=7231 tokens_out=4572 cost=$0.0019 rules=10 total_ms=11971
+07:05:17 INFO [AI] alpha_reports_gptoss_planner/2020 | DONE | tokens_in=6791 tokens_out=3592 cost=$0.0016 rules=7 total_ms=13406
+07:05:40 INFO [AI] alpha_reports_gptoss_planner/2021 | DONE | tokens_in=8670 tokens_out=4604 cost=$0.0020 rules=8 total_ms=23451
+07:05:54 INFO [AI] alpha_reports_gptoss_planner/2022 | DONE | tokens_in=7893 tokens_out=3640 cost=$0.0017 rules=7 total_ms=13530
+07:06:07 INFO [AI] alpha_reports_gptoss_planner/2023 | DONE | tokens_in=6462 tokens_out=4020 cost=$0.0017 rules=38 total_ms=13392
+07:06:20 INFO [AI] alpha_reports_gptoss_planner/2024 | DONE | tokens_in=6377 tokens_out=3214 cost=$0.0014 rules=8 total_ms=13486
+07:06:35 INFO [AI] snapshotdb_gptoss_planner/2020 | DONE | tokens_in=2968 tokens_out=631 cost=$0.0004 rules=2 total_ms=14572
+07:06:53 INFO [AI] snapshotdb_gptoss_planner/2021 | DONE | tokens_in=2615 tokens_out=300 cost=$0.0003 rules=2 total_ms=17788
+07:07:18 INFO [AI] snapshotdb_gptoss_planner/2022 | DONE | tokens_in=2961 tokens_out=689 cost=$0.0004 rules=2 total_ms=25499
+07:07:48 INFO [AI] snapshotdb_gptoss_planner/2023 | DONE | tokens_in=2963 tokens_out=579 cost=$0.0004 rules=2 total_ms=29407
+07:08:28 INFO [AI] snapshotdb_gptoss_planner/2024 | DONE | tokens_in=2960 tokens_out=551 cost=$0.0004 rules=2 total_ms=40751
+07:08:39 INFO [AI] quantfeed_gptoss_p2p/2018 | DONE | tokens_in=5215 tokens_out=2588 cost=$0.0012 rules=7 total_ms=10169
+07:08:49 INFO [AI] quantfeed_gptoss_p2p/2019 | DONE | tokens_in=7942 tokens_out=4649 cost=$0.0020 rules=39 total_ms=10124
+07:08:59 INFO [AI] quantfeed_gptoss_p2p/2020 | DONE | tokens_in=9305 tokens_out=5428 cost=$0.0023 rules=8 total_ms=10128
+07:09:09 INFO [AI] quantfeed_gptoss_p2p/2021 | DONE | tokens_in=7240 tokens_out=4051 cost=$0.0018 rules=8 total_ms=10120
+07:09:19 INFO [AI] quantfeed_gptoss_p2p/2022 | DONE | tokens_in=9110 tokens_out=5872 cost=$0.0024 rules=6 total_ms=10123
+07:09:29 INFO [AI] quantfeed_gptoss_p2p/2023 | DONE | tokens_in=6216 tokens_out=3132 cost=$0.0014 rules=8 total_ms=10114
+07:09:39 INFO [AI] quantfeed_gptoss_p2p/2024 | DONE | tokens_in=5559 tokens_out=2546 cost=$0.0012 rules=4 total_ms=10128
+07:09:50 INFO [AI] northstar_gptoss_p2p/2019 | DONE | tokens_in=5379 tokens_out=2680 cost=$0.0012 rules=8 total_ms=10123
+07:10:00 INFO [AI] northstar_gptoss_p2p/2020 | DONE | tokens_in=4712 tokens_out=1961 cost=$0.0009 rules=6 total_ms=10106
+07:10:10 INFO [AI] northstar_gptoss_p2p/2021 | DONE | tokens_in=5736 tokens_out=2684 cost=$0.0012 rules=7 total_ms=10107
+07:10:20 INFO [AI] northstar_gptoss_p2p/2022 | DONE | tokens_in=8386 tokens_out=4838 cost=$0.0021 rules=9 total_ms=10111
+07:10:30 INFO [AI] northstar_gptoss_p2p/2023 | DONE | tokens_in=3694 tokens_out=1456 cost=$0.0007 rules=10 total_ms=10112
+07:10:40 INFO [AI] northstar_gptoss_p2p/2024 | DONE | tokens_in=7298 tokens_out=3664 cost=$0.0016 rules=10 total_ms=10116
+07:10:50 INFO [AI] eurometrics_gptoss_p2p/2020 | DONE | tokens_in=5491 tokens_out=2545 cost=$0.0012 rules=6 total_ms=10129
+07:11:00 INFO [AI] eurometrics_gptoss_p2p/2021 | DONE | tokens_in=5850 tokens_out=2931 cost=$0.0013 rules=25 total_ms=10121
+07:11:10 INFO [AI] eurometrics_gptoss_p2p/2022 | DONE | tokens_in=6519 tokens_out=3130 cost=$0.0014 rules=7 total_ms=10106
+07:11:21 INFO [AI] eurometrics_gptoss_p2p/2023 | DONE | tokens_in=7153 tokens_out=3719 cost=$0.0017 rules=9 total_ms=10114
+07:11:31 INFO [AI] eurometrics_gptoss_p2p/2024 | DONE | tokens_in=6161 tokens_out=3142 cost=$0.0014 rules=7 total_ms=10118
+07:11:41 INFO [AI] asialink_gptoss_p2p/2019 | DONE | tokens_in=3592 tokens_out=1962 cost=$0.0009 rules=33 total_ms=10179
+07:11:51 INFO [AI] asialink_gptoss_p2p/2020 | DONE | tokens_in=5622 tokens_out=3486 cost=$0.0015 rules=31 total_ms=10160
+07:12:01 INFO [AI] asialink_gptoss_p2p/2021 | DONE | tokens_in=6620 tokens_out=3741 cost=$0.0016 rules=5 total_ms=10311
+07:12:12 INFO [AI] asialink_gptoss_p2p/2022 | DONE | tokens_in=5693 tokens_out=2631 cost=$0.0012 rules=4 total_ms=10173
+07:12:22 INFO [AI] asialink_gptoss_p2p/2023 | DONE | tokens_in=5286 tokens_out=2306 cost=$0.0011 rules=6 total_ms=10163
+07:12:32 INFO [AI] asialink_gptoss_p2p/2024 | DONE | tokens_in=3592 tokens_out=1116 cost=$0.0006 rules=6 total_ms=10160
+07:12:45 INFO [AI] premium_fundamentals_gptoss_p2p/2017 | DONE | tokens_in=8043 tokens_out=4763 cost=$0.0020 rules=5 total_ms=12908
+07:12:58 INFO [AI] premium_fundamentals_gptoss_p2p/2018 | DONE | tokens_in=9049 tokens_out=5478 cost=$0.0023 rules=11 total_ms=12850
+07:13:11 INFO [AI] premium_fundamentals_gptoss_p2p/2019 | DONE | tokens_in=8227 tokens_out=4670 cost=$0.0020 rules=9 total_ms=12907
+07:13:23 INFO [AI] premium_fundamentals_gptoss_p2p/2020 | DONE | tokens_in=7592 tokens_out=3907 cost=$0.0017 rules=9 total_ms=12902
+07:13:36 INFO [AI] premium_fundamentals_gptoss_p2p/2021 | DONE | tokens_in=8202 tokens_out=4741 cost=$0.0020 rules=8 total_ms=12962
+07:13:49 INFO [AI] premium_fundamentals_gptoss_p2p/2022 | DONE | tokens_in=9007 tokens_out=5760 cost=$0.0024 rules=14 total_ms=12939
+07:14:02 INFO [AI] premium_fundamentals_gptoss_p2p/2023 | DONE | tokens_in=9294 tokens_out=6307 cost=$0.0026 rules=8 total_ms=12925
+07:14:15 INFO [AI] premium_fundamentals_gptoss_p2p/2024 | DONE | tokens_in=8195 tokens_out=4962 cost=$0.0021 rules=7 total_ms=12939
+07:14:27 INFO [AI] emerging_edge_gptoss_p2p/2020 | DONE | tokens_in=6017 tokens_out=3008 cost=$0.0014 rules=7 total_ms=11938
+07:14:39 INFO [AI] emerging_edge_gptoss_p2p/2021 | DONE | tokens_in=7436 tokens_out=5033 cost=$0.0021 rules=53 total_ms=12085
+07:14:51 INFO [AI] emerging_edge_gptoss_p2p/2022 | DONE | tokens_in=7480 tokens_out=4933 cost=$0.0020 rules=6 total_ms=11902
+07:15:03 INFO [AI] emerging_edge_gptoss_p2p/2023 | DONE | tokens_in=7049 tokens_out=4968 cost=$0.0020 rules=10 total_ms=11962
+07:15:15 INFO [AI] emerging_edge_gptoss_p2p/2024 | DONE | tokens_in=7071 tokens_out=4331 cost=$0.0018 rules=13 total_ms=11950
+07:15:28 INFO [AI] alpha_reports_gptoss_p2p/2020 | DONE | tokens_in=8833 tokens_out=4593 cost=$0.0020 rules=8 total_ms=13386
+07:15:42 INFO [AI] alpha_reports_gptoss_p2p/2021 | DONE | tokens_in=4833 tokens_out=2690 cost=$0.0012 rules=38 total_ms=13457
+07:15:55 INFO [AI] alpha_reports_gptoss_p2p/2022 | DONE | tokens_in=5818 tokens_out=2597 cost=$0.0012 rules=10 total_ms=13376
+07:16:09 INFO [AI] alpha_reports_gptoss_p2p/2023 | DONE | tokens_in=7492 tokens_out=3314 cost=$0.0016 rules=7 total_ms=13389
+07:16:22 INFO [AI] alpha_reports_gptoss_p2p/2024 | DONE | tokens_in=7130 tokens_out=3556 cost=$0.0016 rules=7 total_ms=13495
+07:16:37 INFO [AI] snapshotdb_gptoss_p2p/2020 | DONE | tokens_in=2788 tokens_out=404 cost=$0.0003 rules=2 total_ms=14574
+07:16:54 INFO [AI] snapshotdb_gptoss_p2p/2021 | DONE | tokens_in=2794 tokens_out=444 cost=$0.0003 rules=2 total_ms=17714
+07:17:20 INFO [AI] snapshotdb_gptoss_p2p/2022 | DONE | tokens_in=2803 tokens_out=565 cost=$0.0004 rules=2 total_ms=25407
+07:17:49 INFO [AI] snapshotdb_gptoss_p2p/2023 | DONE | tokens_in=2785 tokens_out=355 cost=$0.0003 rules=2 total_ms=29378
+07:18:30 INFO [AI] snapshotdb_gptoss_p2p/2024 | DONE | tokens_in=2797 tokens_out=457 cost=$0.0003 rules=2 total_ms=40709
+07:18:30 INFO [AI] provider=groq starting model group 'gptoss120'
+07:18:50 INFO [AI] quantfeed_gptoss120_pipeline/2018 | DONE | tokens_in=9424 tokens_out=6522 cost=$0.0053 rules=10 total_ms=20154
+07:19:10 INFO [AI] quantfeed_gptoss120_pipeline/2019 | DONE | tokens_in=7638 tokens_out=5440 cost=$0.0044 rules=41 total_ms=20143
+07:19:30 INFO [AI] quantfeed_gptoss120_pipeline/2020 | DONE | tokens_in=7334 tokens_out=5109 cost=$0.0042 rules=10 total_ms=20137
+07:19:50 INFO [AI] quantfeed_gptoss120_pipeline/2021 | DONE | tokens_in=8056 tokens_out=6176 cost=$0.0049 rules=55 total_ms=20123
+07:20:01 INFO [AI] quantfeed_gptoss120_pipeline/2022 | DONE | tokens_in=5942 tokens_out=3630 cost=$0.0031 rules=10 total_ms=10101
+07:20:21 INFO [AI] quantfeed_gptoss120_pipeline/2023 | DONE | tokens_in=5915 tokens_out=4260 cost=$0.0034 rules=10 total_ms=20140
+07:20:41 INFO [AI] quantfeed_gptoss120_pipeline/2024 | DONE | tokens_in=8034 tokens_out=5255 cost=$0.0044 rules=12 total_ms=20141
+07:21:01 INFO [AI] northstar_gptoss120_pipeline/2019 | DONE | tokens_in=5386 tokens_out=4368 cost=$0.0034 rules=53 total_ms=20147
+07:21:11 INFO [AI] northstar_gptoss120_pipeline/2020 | DONE | tokens_in=5698 tokens_out=3022 cost=$0.0027 rules=15 total_ms=10104
+07:21:21 INFO [AI] northstar_gptoss120_pipeline/2021 | DONE | tokens_in=5012 tokens_out=2447 cost=$0.0022 rules=13 total_ms=10103
+07:21:41 INFO [AI] northstar_gptoss120_pipeline/2022 | DONE | tokens_in=5407 tokens_out=3076 cost=$0.0027 rules=12 total_ms=20113
+07:22:01 INFO [AI] northstar_gptoss120_pipeline/2023 | DONE | tokens_in=6436 tokens_out=4767 cost=$0.0038 rules=44 total_ms=20118
+07:22:12 INFO [AI] northstar_gptoss120_pipeline/2024 | DONE | tokens_in=5360 tokens_out=3347 cost=$0.0028 rules=41 total_ms=10110
+07:22:22 INFO [AI] eurometrics_gptoss120_pipeline/2020 | DONE | tokens_in=5795 tokens_out=3211 cost=$0.0028 rules=8 total_ms=10106
+07:22:42 INFO [AI] eurometrics_gptoss120_pipeline/2021 | DONE | tokens_in=6857 tokens_out=4546 cost=$0.0038 rules=20 total_ms=20122
+07:22:52 INFO [AI] eurometrics_gptoss120_pipeline/2022 | DONE | tokens_in=6463 tokens_out=3555 cost=$0.0031 rules=7 total_ms=10112
+07:23:12 INFO [AI] eurometrics_gptoss120_pipeline/2023 | DONE | tokens_in=5812 tokens_out=4223 cost=$0.0034 rules=52 total_ms=20131
+07:23:32 INFO [AI] eurometrics_gptoss120_pipeline/2024 | DONE | tokens_in=6209 tokens_out=4943 cost=$0.0039 rules=53 total_ms=20123
+07:23:52 INFO [AI] asialink_gptoss120_pipeline/2019 | DONE | tokens_in=5641 tokens_out=3388 cost=$0.0029 rules=34 total_ms=20183
+07:24:13 INFO [AI] asialink_gptoss120_pipeline/2020 | DONE | tokens_in=6620 tokens_out=3675 cost=$0.0032 rules=17 total_ms=20170
+07:24:23 INFO [AI] asialink_gptoss120_pipeline/2021 | DONE | tokens_in=5273 tokens_out=3626 cost=$0.0030 rules=14 total_ms=10339
+07:24:33 INFO [AI] asialink_gptoss120_pipeline/2022 | DONE | tokens_in=5313 tokens_out=3123 cost=$0.0027 rules=11 total_ms=10157
+07:24:53 INFO [AI] asialink_gptoss120_pipeline/2023 | DONE | tokens_in=7950 tokens_out=3994 cost=$0.0036 rules=11 total_ms=20173
+07:25:03 INFO [AI] asialink_gptoss120_pipeline/2024 | DONE | tokens_in=4590 tokens_out=3604 cost=$0.0029 rules=57 total_ms=10180
+07:25:26 INFO [AI] premium_fundamentals_gptoss120_pipeline/2017 | DONE | tokens_in=9282 tokens_out=5878 cost=$0.0049 rules=17 total_ms=22906
+07:25:49 INFO [AI] premium_fundamentals_gptoss120_pipeline/2018 | DONE | tokens_in=9330 tokens_out=6271 cost=$0.0052 rules=11 total_ms=23031
+07:26:12 INFO [AI] premium_fundamentals_gptoss120_pipeline/2019 | DONE | tokens_in=8957 tokens_out=6134 cost=$0.0050 rules=11 total_ms=22982
+07:26:35 INFO [AI] premium_fundamentals_gptoss120_pipeline/2020 | DONE | tokens_in=9498 tokens_out=6799 cost=$0.0055 rules=55 total_ms=22926
+07:26:58 INFO [AI] premium_fundamentals_gptoss120_pipeline/2021 | DONE | tokens_in=9413 tokens_out=6382 cost=$0.0052 rules=18 total_ms=23045
+07:27:11 INFO [AI] premium_fundamentals_gptoss120_pipeline/2022 | DONE | tokens_in=7642 tokens_out=3940 cost=$0.0035 rules=10 total_ms=12954
+07:27:34 INFO [AI] premium_fundamentals_gptoss120_pipeline/2023 | DONE | tokens_in=11589 tokens_out=6984 cost=$0.0059 rules=11 total_ms=22978
+07:27:57 INFO [AI] premium_fundamentals_gptoss120_pipeline/2024 | DONE | tokens_in=11491 tokens_out=6302 cost=$0.0055 rules=20 total_ms=22990
+07:28:09 INFO [AI] emerging_edge_gptoss120_pipeline/2020 | DONE | tokens_in=5616 tokens_out=3463 cost=$0.0029 rules=9 total_ms=11967
+07:28:21 INFO [AI] emerging_edge_gptoss120_pipeline/2021 | DONE | tokens_in=5956 tokens_out=3105 cost=$0.0028 rules=8 total_ms=11918
+07:28:33 INFO [AI] emerging_edge_gptoss120_pipeline/2022 | DONE | tokens_in=6430 tokens_out=3334 cost=$0.0030 rules=8 total_ms=11984
+07:28:45 INFO [AI] emerging_edge_gptoss120_pipeline/2023 | DONE | tokens_in=6277 tokens_out=3215 cost=$0.0029 rules=9 total_ms=11955
+07:28:57 INFO [AI] emerging_edge_gptoss120_pipeline/2024 | DONE | tokens_in=5975 tokens_out=3061 cost=$0.0027 rules=10 total_ms=11937
+07:29:10 INFO [AI] alpha_reports_gptoss120_pipeline/2020 | DONE | tokens_in=3817 tokens_out=2180 cost=$0.0019 rules=9 total_ms=13479
+07:29:34 INFO [AI] alpha_reports_gptoss120_pipeline/2021 | DONE | tokens_in=6817 tokens_out=4498 cost=$0.0037 rules=43 total_ms=23562
+07:29:47 INFO [AI] alpha_reports_gptoss120_pipeline/2022 | DONE | tokens_in=3817 tokens_out=1881 cost=$0.0017 rules=18 total_ms=13462
+07:30:01 INFO [AI] alpha_reports_gptoss120_pipeline/2023 | DONE | tokens_in=3817 tokens_out=1876 cost=$0.0017 rules=32 total_ms=13496
+07:30:14 INFO [AI] alpha_reports_gptoss120_pipeline/2024 | DONE | tokens_in=4492 tokens_out=2264 cost=$0.0020 rules=13 total_ms=13505
+07:30:29 INFO [AI] snapshotdb_gptoss120_pipeline/2020 | DONE | tokens_in=2800 tokens_out=500 cost=$0.0007 rules=2 total_ms=14613
+07:30:47 INFO [AI] snapshotdb_gptoss120_pipeline/2021 | DONE | tokens_in=2792 tokens_out=507 cost=$0.0007 rules=2 total_ms=17758
+07:31:12 INFO [AI] snapshotdb_gptoss120_pipeline/2022 | DONE | tokens_in=2800 tokens_out=468 cost=$0.0007 rules=2 total_ms=25461
+07:31:42 INFO [AI] snapshotdb_gptoss120_pipeline/2023 | DONE | tokens_in=2800 tokens_out=573 cost=$0.0008 rules=2 total_ms=29360
+07:32:22 INFO [AI] snapshotdb_gptoss120_pipeline/2024 | DONE | tokens_in=2798 tokens_out=550 cost=$0.0008 rules=2 total_ms=40750
+07:32:43 INFO [AI] quantfeed_gptoss120_planner/2018 | DONE | tokens_in=7484 tokens_out=4954 cost=$0.0041 rules=9 total_ms=20159
+07:33:03 INFO [AI] quantfeed_gptoss120_planner/2019 | DONE | tokens_in=7484 tokens_out=4831 cost=$0.0040 rules=12 total_ms=20138
+07:33:23 INFO [AI] quantfeed_gptoss120_planner/2020 | DONE | tokens_in=6499 tokens_out=4256 cost=$0.0035 rules=10 total_ms=20127
+07:33:43 INFO [AI] quantfeed_gptoss120_planner/2021 | DONE | tokens_in=6451 tokens_out=4552 cost=$0.0037 rules=24 total_ms=20146
+07:34:03 INFO [AI] quantfeed_gptoss120_planner/2022 | DONE | tokens_in=7829 tokens_out=5210 cost=$0.0043 rules=9 total_ms=20141
+07:34:23 INFO [AI] quantfeed_gptoss120_planner/2023 | DONE | tokens_in=8535 tokens_out=5979 cost=$0.0049 rules=12 total_ms=20138
+07:34:43 INFO [AI] quantfeed_gptoss120_planner/2024 | DONE | tokens_in=10276 tokens_out=7055 cost=$0.0058 rules=8 total_ms=20130
+07:35:04 INFO [AI] northstar_gptoss120_planner/2019 | DONE | tokens_in=7322 tokens_out=5652 cost=$0.0045 rules=47 total_ms=20134
+07:35:14 INFO [AI] northstar_gptoss120_planner/2020 | DONE | tokens_in=4874 tokens_out=3149 cost=$0.0026 rules=43 total_ms=10109
+07:35:34 INFO [AI] northstar_gptoss120_planner/2021 | DONE | tokens_in=5884 tokens_out=4329 cost=$0.0035 rules=60 total_ms=20117
+07:35:44 INFO [AI] northstar_gptoss120_planner/2022 | DONE | tokens_in=5550 tokens_out=3159 cost=$0.0027 rules=14 total_ms=10095
+07:36:04 INFO [AI] northstar_gptoss120_planner/2023 | DONE | tokens_in=5930 tokens_out=4590 cost=$0.0036 rules=52 total_ms=20093
+07:36:14 INFO [AI] northstar_gptoss120_planner/2024 | DONE | tokens_in=4535 tokens_out=3466 cost=$0.0028 rules=47 total_ms=10106
+07:36:34 INFO [AI] eurometrics_gptoss120_planner/2020 | DONE | tokens_in=5940 tokens_out=3812 cost=$0.0032 rules=9 total_ms=20132
+07:36:44 INFO [AI] eurometrics_gptoss120_planner/2021 | DONE | tokens_in=5591 tokens_out=3076 cost=$0.0027 rules=9 total_ms=10116
+07:37:04 INFO [AI] eurometrics_gptoss120_planner/2022 | DONE | tokens_in=7055 tokens_out=4245 cost=$0.0036 rules=10 total_ms=20127
+07:37:15 INFO [AI] eurometrics_gptoss120_planner/2023 | DONE | tokens_in=5320 tokens_out=2632 cost=$0.0024 rules=8 total_ms=10113
+07:37:35 INFO [AI] eurometrics_gptoss120_planner/2024 | DONE | tokens_in=5976 tokens_out=3530 cost=$0.0030 rules=11 total_ms=20135
+07:37:55 INFO [AI] asialink_gptoss120_planner/2019 | DONE | tokens_in=5835 tokens_out=3822 cost=$0.0032 rules=31 total_ms=20188
+07:38:05 INFO [AI] asialink_gptoss120_planner/2020 | DONE | tokens_in=7399 tokens_out=3337 cost=$0.0031 rules=9 total_ms=10165
+07:38:15 INFO [AI] asialink_gptoss120_planner/2021 | DONE | tokens_in=5618 tokens_out=3426 cost=$0.0029 rules=38 total_ms=10159
+07:38:26 INFO [AI] asialink_gptoss120_planner/2022 | DONE | tokens_in=7447 tokens_out=3289 cost=$0.0031 rules=10 total_ms=10380
+07:38:36 INFO [AI] asialink_gptoss120_planner/2023 | DONE | tokens_in=7562 tokens_out=3577 cost=$0.0033 rules=8 total_ms=10161
+07:38:46 INFO [AI] asialink_gptoss120_planner/2024 | DONE | tokens_in=5129 tokens_out=3300 cost=$0.0027 rules=36 total_ms=10179
+07:39:19 INFO [AI] premium_fundamentals_gptoss120_planner/2017 | DONE | tokens_in=10041 tokens_out=7266 cost=$0.0059 rules=11 total_ms=32958
+07:39:42 INFO [AI] premium_fundamentals_gptoss120_planner/2018 | DONE | tokens_in=11069 tokens_out=5739 cost=$0.0051 rules=11 total_ms=22956
+07:40:15 INFO [AI] premium_fundamentals_gptoss120_planner/2019 | DONE | tokens_in=12712 tokens_out=7992 cost=$0.0067 rules=56 total_ms=32922
+07:40:38 INFO [AI] premium_fundamentals_gptoss120_planner/2020 | DONE | tokens_in=8407 tokens_out=5066 cost=$0.0043 rules=8 total_ms=23013
+07:41:01 INFO [AI] premium_fundamentals_gptoss120_planner/2021 | DONE | tokens_in=10287 tokens_out=7864 cost=$0.0063 rules=53 total_ms=22979
+07:41:24 INFO [AI] premium_fundamentals_gptoss120_planner/2022 | DONE | tokens_in=10445 tokens_out=4659 cost=$0.0044 rules=10 total_ms=23000
+07:41:47 INFO [AI] premium_fundamentals_gptoss120_planner/2023 | DONE | tokens_in=11336 tokens_out=6156 cost=$0.0054 rules=49 total_ms=22990
+07:42:10 INFO [AI] premium_fundamentals_gptoss120_planner/2024 | DONE | tokens_in=10458 tokens_out=4638 cost=$0.0044 rules=8 total_ms=22995
+07:42:32 INFO [AI] emerging_edge_gptoss120_planner/2020 | DONE | tokens_in=7242 tokens_out=5108 cost=$0.0042 rules=9 total_ms=21996
+07:42:54 INFO [AI] emerging_edge_gptoss120_planner/2021 | DONE | tokens_in=7214 tokens_out=4074 cost=$0.0035 rules=11 total_ms=21984
+07:43:16 INFO [AI] emerging_edge_gptoss120_planner/2022 | DONE | tokens_in=7284 tokens_out=4319 cost=$0.0037 rules=10 total_ms=21976
+07:43:38 INFO [AI] emerging_edge_gptoss120_planner/2023 | DONE | tokens_in=7957 tokens_out=6171 cost=$0.0049 rules=9 total_ms=21983
+07:44:00 INFO [AI] emerging_edge_gptoss120_planner/2024 | DONE | tokens_in=6132 tokens_out=3864 cost=$0.0032 rules=9 total_ms=22017
+07:44:13 INFO [AI] alpha_reports_gptoss120_planner/2020 | DONE | tokens_in=5377 tokens_out=3166 cost=$0.0027 rules=11 total_ms=13323
+07:44:26 INFO [AI] alpha_reports_gptoss120_planner/2021 | DONE | tokens_in=4647 tokens_out=2786 cost=$0.0024 rules=20 total_ms=13443
+07:44:40 INFO [AI] alpha_reports_gptoss120_planner/2022 | DONE | tokens_in=6383 tokens_out=2837 cost=$0.0027 rules=11 total_ms=13617
+07:44:54 INFO [AI] alpha_reports_gptoss120_planner/2023 | DONE | tokens_in=5324 tokens_out=3317 cost=$0.0028 rules=19 total_ms=13410
+07:45:07 INFO [AI] alpha_reports_gptoss120_planner/2024 | DONE | tokens_in=3992 tokens_out=1898 cost=$0.0017 rules=12 total_ms=13474
+07:45:22 INFO [AI] snapshotdb_gptoss120_planner/2020 | DONE | tokens_in=2975 tokens_out=806 cost=$0.0009 rules=2 total_ms=14570
+07:45:39 INFO [AI] snapshotdb_gptoss120_planner/2021 | DONE | tokens_in=2976 tokens_out=829 cost=$0.0009 rules=2 total_ms=17851
+07:46:05 INFO [AI] snapshotdb_gptoss120_planner/2022 | DONE | tokens_in=2975 tokens_out=726 cost=$0.0009 rules=2 total_ms=25466
+07:46:47 INFO [AI] snapshotdb_gptoss120_planner/2023 | DONE | tokens_in=2971 tokens_out=788 cost=$0.0009 rules=2 total_ms=42402
+07:47:28 INFO [AI] snapshotdb_gptoss120_planner/2024 | DONE | tokens_in=2615 tokens_out=475 cost=$0.0007 rules=2 total_ms=40926
+07:47:48 INFO [AI] quantfeed_gptoss120_p2p/2018 | DONE | tokens_in=7335 tokens_out=4507 cost=$0.0038 rules=18 total_ms=20155
+07:48:09 INFO [AI] quantfeed_gptoss120_p2p/2019 | DONE | tokens_in=7315 tokens_out=4746 cost=$0.0039 rules=40 total_ms=20126
+07:48:29 INFO [AI] quantfeed_gptoss120_p2p/2020 | DONE | tokens_in=8081 tokens_out=5233 cost=$0.0044 rules=8 total_ms=20106
+07:48:49 INFO [AI] quantfeed_gptoss120_p2p/2021 | DONE | tokens_in=8063 tokens_out=5585 cost=$0.0046 rules=10 total_ms=20147
+07:49:09 INFO [AI] quantfeed_gptoss120_p2p/2022 | DONE | tokens_in=7810 tokens_out=5992 cost=$0.0048 rules=56 total_ms=20134
+07:49:29 INFO [AI] quantfeed_gptoss120_p2p/2023 | DONE | tokens_in=8720 tokens_out=5738 cost=$0.0048 rules=8 total_ms=20127
+07:49:49 INFO [AI] quantfeed_gptoss120_p2p/2024 | DONE | tokens_in=7700 tokens_out=5935 cost=$0.0047 rules=51 total_ms=20157
+07:50:09 INFO [AI] northstar_gptoss120_p2p/2019 | DONE | tokens_in=5432 tokens_out=2983 cost=$0.0026 rules=12 total_ms=20145
+07:50:19 INFO [AI] northstar_gptoss120_p2p/2020 | DONE | tokens_in=5390 tokens_out=3920 cost=$0.0032 rules=52 total_ms=10119
+07:50:40 INFO [AI] northstar_gptoss120_p2p/2021 | DONE | tokens_in=6402 tokens_out=5409 cost=$0.0042 rules=60 total_ms=20131
+07:51:00 INFO [AI] northstar_gptoss120_p2p/2022 | DONE | tokens_in=7447 tokens_out=4960 cost=$0.0041 rules=12 total_ms=20117
+07:51:20 INFO [AI] northstar_gptoss120_p2p/2023 | DONE | tokens_in=6093 tokens_out=4578 cost=$0.0037 rules=54 total_ms=20134
+07:51:30 INFO [AI] northstar_gptoss120_p2p/2024 | DONE | tokens_in=5677 tokens_out=3806 cost=$0.0031 rules=52 total_ms=10100
+07:52:00 INFO [AI] eurometrics_gptoss120_p2p/2020 | DONE | tokens_in=6890 tokens_out=5280 cost=$0.0042 rules=54 total_ms=30133
+07:52:20 INFO [AI] eurometrics_gptoss120_p2p/2021 | DONE | tokens_in=6491 tokens_out=3951 cost=$0.0033 rules=13 total_ms=20127
+07:52:40 INFO [AI] eurometrics_gptoss120_p2p/2022 | DONE | tokens_in=6102 tokens_out=3519 cost=$0.0030 rules=7 total_ms=20119
+07:53:00 INFO [AI] eurometrics_gptoss120_p2p/2023 | DONE | tokens_in=6521 tokens_out=3829 cost=$0.0033 rules=10 total_ms=20118
+07:53:21 INFO [AI] eurometrics_gptoss120_p2p/2024 | DONE | tokens_in=6863 tokens_out=3877 cost=$0.0034 rules=9 total_ms=20128
+07:53:31 INFO [AI] asialink_gptoss120_p2p/2019 | DONE | tokens_in=7546 tokens_out=3077 cost=$0.0030 rules=8 total_ms=10175
+07:53:41 INFO [AI] asialink_gptoss120_p2p/2020 | DONE | tokens_in=5332 tokens_out=2676 cost=$0.0024 rules=6 total_ms=10335
+07:54:01 INFO [AI] asialink_gptoss120_p2p/2021 | DONE | tokens_in=6948 tokens_out=2988 cost=$0.0028 rules=9 total_ms=20178
+07:54:21 INFO [AI] asialink_gptoss120_p2p/2022 | DONE | tokens_in=7519 tokens_out=3706 cost=$0.0034 rules=15 total_ms=20161
+07:54:42 INFO [AI] asialink_gptoss120_p2p/2023 | DONE | tokens_in=7572 tokens_out=4167 cost=$0.0036 rules=11 total_ms=20190
+07:55:02 INFO [AI] asialink_gptoss120_p2p/2024 | DONE | tokens_in=6350 tokens_out=3391 cost=$0.0030 rules=6 total_ms=20177
+07:55:25 INFO [AI] premium_fundamentals_gptoss120_p2p/2017 | DONE | tokens_in=13184 tokens_out=7427 cost=$0.0064 rules=57 total_ms=22925
+07:55:58 INFO [AI] premium_fundamentals_gptoss120_p2p/2018 | DONE | tokens_in=12143 tokens_out=6816 cost=$0.0059 rules=11 total_ms=32956
+07:56:21 INFO [AI] premium_fundamentals_gptoss120_p2p/2019 | DONE | tokens_in=9957 tokens_out=4886 cost=$0.0044 rules=18 total_ms=22960
+07:56:44 INFO [AI] premium_fundamentals_gptoss120_p2p/2020 | DONE | tokens_in=10978 tokens_out=4578 cost=$0.0044 rules=19 total_ms=22995
+07:57:07 INFO [AI] premium_fundamentals_gptoss120_p2p/2021 | DONE | tokens_in=11024 tokens_out=6469 cost=$0.0055 rules=14 total_ms=22976
+07:57:30 INFO [AI] premium_fundamentals_gptoss120_p2p/2022 | DONE | tokens_in=8899 tokens_out=4373 cost=$0.0040 rules=10 total_ms=22933
+07:57:52 INFO [AI] premium_fundamentals_gptoss120_p2p/2023 | DONE | tokens_in=9420 tokens_out=6394 cost=$0.0052 rules=55 total_ms=22940
+07:58:15 INFO [AI] premium_fundamentals_gptoss120_p2p/2024 | DONE | tokens_in=8224 tokens_out=5571 cost=$0.0046 rules=9 total_ms=22981
+07:58:37 INFO [AI] emerging_edge_gptoss120_p2p/2020 | DONE | tokens_in=7210 tokens_out=3841 cost=$0.0034 rules=16 total_ms=22005
+07:58:59 INFO [AI] emerging_edge_gptoss120_p2p/2021 | DONE | tokens_in=8279 tokens_out=5197 cost=$0.0044 rules=10 total_ms=22005
+07:59:21 INFO [AI] emerging_edge_gptoss120_p2p/2022 | DONE | tokens_in=6671 tokens_out=3912 cost=$0.0033 rules=8 total_ms=22013
+07:59:43 INFO [AI] emerging_edge_gptoss120_p2p/2023 | DONE | tokens_in=6895 tokens_out=4491 cost=$0.0037 rules=15 total_ms=21973
+07:59:55 INFO [AI] emerging_edge_gptoss120_p2p/2024 | DONE | tokens_in=5929 tokens_out=2903 cost=$0.0026 rules=10 total_ms=11962
+08:00:19 INFO [AI] alpha_reports_gptoss120_p2p/2020 | DONE | tokens_in=7569 tokens_out=4619 cost=$0.0039 rules=42 total_ms=23447
+08:00:32 INFO [AI] alpha_reports_gptoss120_p2p/2021 | DONE | tokens_in=4151 tokens_out=3021 cost=$0.0024 rules=58 total_ms=13446
+08:00:56 INFO [AI] alpha_reports_gptoss120_p2p/2022 | DONE | tokens_in=6475 tokens_out=4161 cost=$0.0035 rules=41 total_ms=23540
+08:01:19 INFO [AI] alpha_reports_gptoss120_p2p/2023 | DONE | tokens_in=7176 tokens_out=3983 cost=$0.0035 rules=20 total_ms=23514
+08:01:33 INFO [AI] alpha_reports_gptoss120_p2p/2024 | DONE | tokens_in=5172 tokens_out=3170 cost=$0.0027 rules=19 total_ms=13503
+08:01:48 INFO [AI] snapshotdb_gptoss120_p2p/2020 | DONE | tokens_in=2790 tokens_out=468 cost=$0.0007 rules=2 total_ms=14670
+08:02:05 INFO [AI] snapshotdb_gptoss120_p2p/2021 | DONE | tokens_in=2796 tokens_out=593 cost=$0.0008 rules=2 total_ms=17772
+08:02:31 INFO [AI] snapshotdb_gptoss120_p2p/2022 | DONE | tokens_in=2790 tokens_out=526 cost=$0.0007 rules=2 total_ms=25618
+08:03:00 INFO [AI] snapshotdb_gptoss120_p2p/2023 | DONE | tokens_in=2791 tokens_out=505 cost=$0.0007 rules=2 total_ms=29531
+08:03:42 INFO [AI] snapshotdb_gptoss120_p2p/2024 | DONE | tokens_in=2793 tokens_out=517 cost=$0.0007 rules=2 total_ms=41045
+08:03:42 INFO [AI] provider=groq starting model group 'qwen'
+08:03:52 INFO [AI] quantfeed_qwen_pipeline/2018 | DONE | tokens_in=7068 tokens_out=3438 cost=$0.0194 rules=9 total_ms=10131
+08:04:12 INFO [AI] quantfeed_qwen_pipeline/2019 | DONE | tokens_in=8450 tokens_out=5138 cost=$0.0273 rules=51 total_ms=20133
+08:04:32 INFO [AI] quantfeed_qwen_pipeline/2020 | DONE | tokens_in=9634 tokens_out=5509 cost=$0.0297 rules=9 total_ms=20108
+08:04:42 INFO [AI] quantfeed_qwen_pipeline/2021 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=10119
+08:05:02 INFO [AI] quantfeed_qwen_pipeline/2022 | DONE | tokens_in=8143 tokens_out=5404 cost=$0.0281 rules=13 total_ms=20134
+08:05:12 INFO [AI] quantfeed_qwen_pipeline/2023 | DONE | tokens_in=7310 tokens_out=3439 cost=$0.0196 rules=9 total_ms=10124
+08:05:22 INFO [AI] quantfeed_qwen_pipeline/2024 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=10125
+08:05:33 INFO [AI] northstar_qwen_pipeline/2019 | DONE | tokens_in=5077 tokens_out=2950 cost=$0.0159 rules=17 total_ms=10133
+08:05:43 INFO [AI] northstar_qwen_pipeline/2020 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=10123
+08:05:53 INFO [AI] northstar_qwen_pipeline/2021 | DONE | tokens_in=5371 tokens_out=2522 cost=$0.0144 rules=9 total_ms=10115
+08:06:03 INFO [AI] northstar_qwen_pipeline/2022 | DONE | tokens_in=5931 tokens_out=3304 cost=$0.0180 rules=20 total_ms=10102
+08:06:13 INFO [AI] northstar_qwen_pipeline/2023 | DONE | tokens_in=4090 tokens_out=963 cost=$0.0071 rules=5 total_ms=10105
+08:06:23 INFO [AI] northstar_qwen_pipeline/2024 | DONE | tokens_in=4090 tokens_out=1986 cost=$0.0112 rules=12 total_ms=10109
+08:06:33 INFO [AI] eurometrics_qwen_pipeline/2020 | DONE | tokens_in=4513 tokens_out=1860 cost=$0.0111 rules=9 total_ms=10094
+08:06:43 INFO [AI] eurometrics_qwen_pipeline/2021 | DONE | tokens_in=6066 tokens_out=2745 cost=$0.0158 rules=9 total_ms=10098
+08:06:53 INFO [AI] eurometrics_qwen_pipeline/2022 | DONE | tokens_in=5703 tokens_out=2434 cost=$0.0143 rules=11 total_ms=10116
+08:07:04 INFO [AI] eurometrics_qwen_pipeline/2023 | DONE | tokens_in=6027 tokens_out=2290 cost=$0.0140 rules=7 total_ms=10117
+08:07:14 INFO [AI] eurometrics_qwen_pipeline/2024 | DONE | tokens_in=5425 tokens_out=2502 cost=$0.0143 rules=17 total_ms=10118
+08:07:24 INFO [AI] asialink_qwen_pipeline/2019 | DONE | tokens_in=4251 tokens_out=1169 cost=$0.0081 rules=8 total_ms=10175
+08:07:34 INFO [AI] asialink_qwen_pipeline/2020 | DONE | tokens_in=5467 tokens_out=2500 cost=$0.0144 rules=11 total_ms=10173
+08:07:44 INFO [AI] asialink_qwen_pipeline/2021 | DONE | tokens_in=3949 tokens_out=1126 cost=$0.0077 rules=8 total_ms=10350
+08:07:55 INFO [AI] asialink_qwen_pipeline/2022 | DONE | tokens_in=6651 tokens_out=3344 cost=$0.0187 rules=10 total_ms=10162
+08:08:05 INFO [AI] asialink_qwen_pipeline/2023 | DONE | tokens_in=5308 tokens_out=2194 cost=$0.0130 rules=7 total_ms=10184
+08:08:15 INFO [AI] asialink_qwen_pipeline/2024 | DONE | tokens_in=5718 tokens_out=2096 cost=$0.0130 rules=7 total_ms=10161
+08:08:38 INFO [AI] premium_fundamentals_qwen_pipeline/2017 | DONE | tokens_in=9627 tokens_out=5860 cost=$0.0311 rules=12 total_ms=22969
+08:09:01 INFO [AI] premium_fundamentals_qwen_pipeline/2018 | DONE | tokens_in=7876 tokens_out=5267 cost=$0.0274 rules=11 total_ms=22982
+08:09:24 INFO [AI] premium_fundamentals_qwen_pipeline/2019 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=22959
+08:09:37 INFO [AI] premium_fundamentals_qwen_pipeline/2020 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=12954
+08:09:50 INFO [AI] premium_fundamentals_qwen_pipeline/2021 | DONE | tokens_in=7462 tokens_out=3836 cost=$0.0213 rules=14 total_ms=12977
+08:10:13 INFO [AI] premium_fundamentals_qwen_pipeline/2022 | DONE | tokens_in=8860 tokens_out=5161 cost=$0.0277 rules=9 total_ms=22967
+08:10:26 INFO [AI] premium_fundamentals_qwen_pipeline/2023 | DONE | tokens_in=8446 tokens_out=3913 cost=$0.0224 rules=7 total_ms=12971
+08:10:49 INFO [AI] premium_fundamentals_qwen_pipeline/2024 | DONE | tokens_in=8557 tokens_out=3924 cost=$0.0225 rules=11 total_ms=23032
+08:11:01 INFO [AI] emerging_edge_qwen_pipeline/2020 | DONE | tokens_in=5655 tokens_out=2101 cost=$0.0129 rules=11 total_ms=12001
+08:11:23 INFO [AI] emerging_edge_qwen_pipeline/2021 | DONE | tokens_in=7844 tokens_out=4991 cost=$0.0262 rules=12 total_ms=21982
+08:11:35 INFO [AI] emerging_edge_qwen_pipeline/2022 | DONE | tokens_in=5065 tokens_out=2744 cost=$0.0150 rules=11 total_ms=11935
+08:11:47 INFO [AI] emerging_edge_qwen_pipeline/2023 | DONE | tokens_in=5065 tokens_out=1439 cost=$0.0098 rules=5 total_ms=11954
+08:12:09 INFO [AI] emerging_edge_qwen_pipeline/2024 | DONE | tokens_in=8194 tokens_out=5020 cost=$0.0266 rules=14 total_ms=21995
+08:12:22 INFO [AI] alpha_reports_qwen_pipeline/2020 | DONE | tokens_in=4225 tokens_out=1451 cost=$0.0092 rules=9 total_ms=13410
+08:12:35 INFO [AI] alpha_reports_qwen_pipeline/2021 | DONE | tokens_in=5450 tokens_out=3477 cost=$0.0183 rules=51 total_ms=13476
+08:12:49 INFO [AI] alpha_reports_qwen_pipeline/2022 | DONE | tokens_in=4854 tokens_out=1997 cost=$0.0119 rules=8 total_ms=13517
+08:13:03 INFO [AI] alpha_reports_qwen_pipeline/2023 | DONE | tokens_in=6145 tokens_out=3356 cost=$0.0183 rules=11 total_ms=13571
+08:13:16 INFO [AI] alpha_reports_qwen_pipeline/2024 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=13457
+08:13:31 INFO [AI] snapshotdb_qwen_pipeline/2020 | DONE | tokens_in=2629 tokens_out=113 cost=$0.0026 rules=2 total_ms=14645
+08:13:48 INFO [AI] snapshotdb_qwen_pipeline/2021 | DONE | tokens_in=2629 tokens_out=114 cost=$0.0026 rules=2 total_ms=17731
+08:14:14 INFO [AI] snapshotdb_qwen_pipeline/2022 | DONE | tokens_in=2629 tokens_out=66 cost=$0.0024 rules=1 total_ms=25614
+08:14:44 INFO [AI] snapshotdb_qwen_pipeline/2023 | DONE | tokens_in=2629 tokens_out=114 cost=$0.0026 rules=2 total_ms=29537
+08:15:24 INFO [AI] snapshotdb_qwen_pipeline/2024 | DONE | tokens_in=2629 tokens_out=113 cost=$0.0026 rules=2 total_ms=40845
+08:15:35 INFO [AI] quantfeed_qwen_planner/2018 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=10138
+08:15:45 INFO [AI] quantfeed_qwen_planner/2019 | DONE | tokens_in=7468 tokens_out=4135 cost=$0.0225 rules=11 total_ms=10126
+08:16:05 INFO [AI] quantfeed_qwen_planner/2020 | DONE | tokens_in=10343 tokens_out=6335 cost=$0.0336 rules=11 total_ms=20126
+08:16:25 INFO [AI] quantfeed_qwen_planner/2021 | DONE | tokens_in=7864 tokens_out=5073 cost=$0.0266 rules=12 total_ms=20138
+08:16:35 INFO [AI] quantfeed_qwen_planner/2022 | DONE | tokens_in=7469 tokens_out=3489 cost=$0.0199 rules=10 total_ms=10115
+08:16:55 INFO [AI] quantfeed_qwen_planner/2023 | DONE | tokens_in=7190 tokens_out=4539 cost=$0.0239 rules=12 total_ms=20132
+08:17:05 INFO [AI] quantfeed_qwen_planner/2024 | DONE | tokens_in=7437 tokens_out=3776 cost=$0.0211 rules=11 total_ms=10131
+08:17:25 INFO [AI] northstar_qwen_planner/2019 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=20147
+08:17:46 INFO [AI] northstar_qwen_planner/2020 | DONE | tokens_in=6447 tokens_out=4329 cost=$0.0225 rules=12 total_ms=20112
+08:17:56 INFO [AI] northstar_qwen_planner/2021 | DONE | tokens_in=5497 tokens_out=3219 cost=$0.0173 rules=10 total_ms=10118
+08:18:06 INFO [AI] northstar_qwen_planner/2022 | DONE | tokens_in=4218 tokens_out=1743 cost=$0.0103 rules=15 total_ms=10110
+08:18:16 INFO [AI] northstar_qwen_planner/2023 | DONE | tokens_in=6018 tokens_out=2909 cost=$0.0164 rules=14 total_ms=10112
+08:18:26 INFO [AI] northstar_qwen_planner/2024 | DONE | tokens_in=5733 tokens_out=3295 cost=$0.0178 rules=14 total_ms=10115
+08:18:36 INFO [AI] eurometrics_qwen_planner/2020 | DONE | tokens_in=4641 tokens_out=1353 cost=$0.0091 rules=5 total_ms=10125
+08:18:46 INFO [AI] eurometrics_qwen_planner/2021 | DONE | tokens_in=6288 tokens_out=2705 cost=$0.0158 rules=9 total_ms=10110
+08:18:56 INFO [AI] eurometrics_qwen_planner/2022 | DONE | tokens_in=6605 tokens_out=3616 cost=$0.0197 rules=10 total_ms=10115
+08:19:17 INFO [AI] eurometrics_qwen_planner/2023 | DONE | tokens_in=7415 tokens_out=3876 cost=$0.0214 rules=14 total_ms=20142
+08:19:27 INFO [AI] eurometrics_qwen_planner/2024 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=10112
+08:19:37 INFO [AI] asialink_qwen_planner/2019 | DONE | tokens_in=5893 tokens_out=3402 cost=$0.0183 rules=11 total_ms=10160
+08:19:47 INFO [AI] asialink_qwen_planner/2020 | DONE | tokens_in=4992 tokens_out=2601 cost=$0.0144 rules=13 total_ms=10155
+08:19:57 INFO [AI] asialink_qwen_planner/2021 | DONE | tokens_in=4978 tokens_out=2093 cost=$0.0124 rules=9 total_ms=10171
+08:20:07 INFO [AI] asialink_qwen_planner/2022 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=10311
+08:20:18 INFO [AI] asialink_qwen_planner/2023 | DONE | tokens_in=4960 tokens_out=1949 cost=$0.0118 rules=8 total_ms=10171
+08:20:28 INFO [AI] asialink_qwen_planner/2024 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=10179
+08:20:41 INFO [AI] premium_fundamentals_qwen_planner/2017 | DONE | tokens_in=7907 tokens_out=3605 cost=$0.0207 rules=11 total_ms=13003
+08:20:54 INFO [AI] premium_fundamentals_qwen_planner/2018 | DONE | tokens_in=7605 tokens_out=3746 cost=$0.0211 rules=12 total_ms=12912
+08:21:17 INFO [AI] premium_fundamentals_qwen_planner/2019 | DONE | tokens_in=10113 tokens_out=6029 cost=$0.0322 rules=12 total_ms=22990
+08:21:30 INFO [AI] premium_fundamentals_qwen_planner/2020 | DONE | tokens_in=6975 tokens_out=2670 cost=$0.0163 rules=11 total_ms=12985
+08:21:43 INFO [AI] premium_fundamentals_qwen_planner/2021 | DONE | tokens_in=6712 tokens_out=2064 cost=$0.0136 rules=10 total_ms=12998
+08:21:56 INFO [AI] premium_fundamentals_qwen_planner/2022 | DONE | tokens_in=6681 tokens_out=2401 cost=$0.0149 rules=25 total_ms=12948
+08:22:19 INFO [AI] premium_fundamentals_qwen_planner/2023 | DONE | tokens_in=8573 tokens_out=4172 cost=$0.0235 rules=11 total_ms=22966
+08:22:42 INFO [AI] premium_fundamentals_qwen_planner/2024 | DONE | tokens_in=9843 tokens_out=5346 cost=$0.0293 rules=13 total_ms=22949
+08:23:04 INFO [AI] emerging_edge_qwen_planner/2020 | DONE | tokens_in=8456 tokens_out=6763 cost=$0.0338 rules=13 total_ms=22006
+08:23:26 INFO [AI] emerging_edge_qwen_planner/2021 | DONE | tokens_in=7445 tokens_out=4068 cost=$0.0222 rules=15 total_ms=22008
+08:23:38 INFO [AI] emerging_edge_qwen_planner/2022 | DONE | tokens_in=6058 tokens_out=2330 cost=$0.0142 rules=12 total_ms=11966
+08:23:49 INFO [AI] emerging_edge_qwen_planner/2023 | DONE | tokens_in=5193 tokens_out=2481 cost=$0.0141 rules=12 total_ms=11974
+08:24:01 INFO [AI] emerging_edge_qwen_planner/2024 | DONE | tokens_in=5193 tokens_out=1450 cost=$0.0100 rules=10 total_ms=11944
+08:24:25 INFO [AI] alpha_reports_qwen_planner/2020 | DONE | tokens_in=6836 tokens_out=4304 cost=$0.0227 rules=12 total_ms=23391
+08:24:38 INFO [AI] alpha_reports_qwen_planner/2021 | DONE | tokens_in=5895 tokens_out=2495 cost=$0.0147 rules=11 total_ms=13416
+08:24:52 INFO [AI] alpha_reports_qwen_planner/2022 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=13507
+08:25:05 INFO [AI] alpha_reports_qwen_planner/2023 | DONE | tokens_in=5238 tokens_out=2062 cost=$0.0124 rules=10 total_ms=13474
+08:25:19 INFO [AI] alpha_reports_qwen_planner/2024 | DONE | tokens_in=6484 tokens_out=3468 cost=$0.0191 rules=12 total_ms=13593
+08:25:33 INFO [AI] snapshotdb_qwen_planner/2020 | DONE | tokens_in=2757 tokens_out=217 cost=$0.0031 rules=1 total_ms=14571
+08:25:51 INFO [AI] snapshotdb_qwen_planner/2021 | DONE | tokens_in=2757 tokens_out=257 cost=$0.0032 rules=1 total_ms=17851
+08:26:17 INFO [AI] snapshotdb_qwen_planner/2022 | DONE | tokens_in=2757 tokens_out=330 cost=$0.0035 rules=3 total_ms=25605
+08:26:46 INFO [AI] snapshotdb_qwen_planner/2023 | DONE | tokens_in=2757 tokens_out=298 cost=$0.0034 rules=2 total_ms=29573
+08:27:27 INFO [AI] snapshotdb_qwen_planner/2024 | DONE | tokens_in=2757 tokens_out=308 cost=$0.0034 rules=2 total_ms=40962
+08:27:48 INFO [AI] quantfeed_qwen_p2p/2018 | DONE | tokens_in=7054 tokens_out=4421 cost=$0.0233 rules=11 total_ms=20147
+08:27:58 INFO [AI] quantfeed_qwen_p2p/2019 | DONE | tokens_in=5806 tokens_out=2752 cost=$0.0157 rules=24 total_ms=10130
+08:28:18 INFO [AI] quantfeed_qwen_p2p/2020 | DONE | tokens_in=9156 tokens_out=5792 cost=$0.0305 rules=11 total_ms=20142
+08:28:28 INFO [AI] quantfeed_qwen_p2p/2021 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=10119
+08:28:38 INFO [AI] quantfeed_qwen_p2p/2022 | DONE | tokens_in=7294 tokens_out=3155 cost=$0.0185 rules=10 total_ms=10125
+08:28:58 INFO [AI] quantfeed_qwen_p2p/2023 | DONE | tokens_in=7790 tokens_out=4631 cost=$0.0248 rules=11 total_ms=20140
+08:29:18 INFO [AI] quantfeed_qwen_p2p/2024 | DONE | tokens_in=8410 tokens_out=5289 cost=$0.0279 rules=10 total_ms=20148
+08:29:28 INFO [AI] northstar_qwen_p2p/2019 | DONE | tokens_in=4090 tokens_out=2031 cost=$0.0114 rules=14 total_ms=10124
+08:29:39 INFO [AI] northstar_qwen_p2p/2020 | DONE | tokens_in=5372 tokens_out=2874 cost=$0.0158 rules=13 total_ms=10118
+08:29:59 INFO [AI] northstar_qwen_p2p/2021 | DONE | tokens_in=6830 tokens_out=3822 cost=$0.0208 rules=11 total_ms=20125
+08:30:09 INFO [AI] northstar_qwen_p2p/2022 | DONE | tokens_in=5890 tokens_out=2908 cost=$0.0163 rules=16 total_ms=10110
+08:30:19 INFO [AI] northstar_qwen_p2p/2023 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=10117
+08:30:29 INFO [AI] northstar_qwen_p2p/2024 | DONE | tokens_in=5025 tokens_out=2175 cost=$0.0127 rules=10 total_ms=10223
+08:30:39 INFO [AI] eurometrics_qwen_p2p/2020 | DONE | tokens_in=6304 tokens_out=2689 cost=$0.0158 rules=6 total_ms=10131
+08:30:49 INFO [AI] eurometrics_qwen_p2p/2021 | DONE | tokens_in=6020 tokens_out=2288 cost=$0.0140 rules=6 total_ms=10117
+08:31:00 INFO [AI] eurometrics_qwen_p2p/2022 | DONE | tokens_in=6939 tokens_out=3558 cost=$0.0198 rules=10 total_ms=10109
+08:31:10 INFO [AI] eurometrics_qwen_p2p/2023 | DONE | tokens_in=5100 tokens_out=2108 cost=$0.0125 rules=7 total_ms=10078
+08:31:20 INFO [AI] eurometrics_qwen_p2p/2024 | DONE | tokens_in=5393 tokens_out=1652 cost=$0.0109 rules=9 total_ms=10068
+08:31:30 INFO [AI] asialink_qwen_p2p/2019 | DONE | tokens_in=6098 tokens_out=3242 cost=$0.0178 rules=12 total_ms=10161
+08:31:40 INFO [AI] asialink_qwen_p2p/2020 | DONE | tokens_in=3949 tokens_out=1356 cost=$0.0086 rules=8 total_ms=10133
+08:31:50 INFO [AI] asialink_qwen_p2p/2021 | DONE | tokens_in=5795 tokens_out=2966 cost=$0.0165 rules=9 total_ms=10387
+08:32:01 INFO [AI] asialink_qwen_p2p/2022 | DONE | tokens_in=4871 tokens_out=2234 cost=$0.0128 rules=11 total_ms=10153
+08:32:11 INFO [AI] asialink_qwen_p2p/2023 | DONE | tokens_in=5464 tokens_out=2375 cost=$0.0139 rules=10 total_ms=10252
+08:32:21 INFO [AI] asialink_qwen_p2p/2024 | DONE | tokens_in=5282 tokens_out=2652 cost=$0.0148 rules=15 total_ms=10167
+08:32:44 INFO [AI] premium_fundamentals_qwen_p2p/2017 | DONE | tokens_in=11293 tokens_out=7524 cost=$0.0391 rules=9 total_ms=22969
+08:33:07 INFO [AI] premium_fundamentals_qwen_p2p/2018 | DONE | tokens_in=9105 tokens_out=5567 cost=$0.0296 rules=13 total_ms=22974
+08:33:30 INFO [AI] premium_fundamentals_qwen_p2p/2019 | DONE | tokens_in=8279 tokens_out=4292 cost=$0.0238 rules=10 total_ms=23020
+08:33:43 INFO [AI] premium_fundamentals_qwen_p2p/2020 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=13004
+08:33:56 INFO [AI] premium_fundamentals_qwen_p2p/2021 | DONE | tokens_in=6553 tokens_out=2258 cost=$0.0143 rules=9 total_ms=12969
+08:34:09 INFO [AI] premium_fundamentals_qwen_p2p/2022 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=12982
+08:34:42 INFO [AI] premium_fundamentals_qwen_p2p/2023 | DONE | tokens_in=13484 tokens_out=9061 cost=$0.0470 rules=9 total_ms=33003
+08:35:05 INFO [AI] premium_fundamentals_qwen_p2p/2024 | DONE | tokens_in=9685 tokens_out=6376 cost=$0.0333 rules=13 total_ms=22969
+08:35:17 INFO [AI] emerging_edge_qwen_p2p/2020 | DONE | tokens_in=5065 tokens_out=1583 cost=$0.0104 rules=13 total_ms=12001
+08:35:29 INFO [AI] emerging_edge_qwen_p2p/2021 | DONE | tokens_in=5096 tokens_out=3171 cost=$0.0168 rules=13 total_ms=11969
+08:35:51 INFO [AI] emerging_edge_qwen_p2p/2022 | DONE | tokens_in=7479 tokens_out=4185 cost=$0.0227 rules=7 total_ms=21985
+08:36:03 INFO [AI] emerging_edge_qwen_p2p/2023 | DONE | tokens_in=5065 tokens_out=1648 cost=$0.0106 rules=14 total_ms=11978
+08:36:15 INFO [AI] emerging_edge_qwen_p2p/2024 | DONE | tokens_in=5065 tokens_out=2382 cost=$0.0136 rules=13 total_ms=11964
+08:36:28 INFO [AI] alpha_reports_qwen_p2p/2020 | DONE | tokens_in=5734 tokens_out=3502 cost=$0.0186 rules=10 total_ms=13445
+08:36:42 INFO [AI] alpha_reports_qwen_p2p/2021 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=13430
+08:36:55 INFO [AI] alpha_reports_qwen_p2p/2022 | DONE | tokens_in=5690 tokens_out=2355 cost=$0.0140 rules=11 total_ms=13560
+08:37:09 INFO [AI] alpha_reports_qwen_p2p/2023 | DONE | tokens_in=5380 tokens_out=3179 cost=$0.0170 rules=11 total_ms=13430
+08:37:22 INFO [AI] alpha_reports_qwen_p2p/2024 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=13519
+08:37:37 INFO [AI] snapshotdb_qwen_p2p/2020 | DONE | tokens_in=2629 tokens_out=113 cost=$0.0026 rules=2 total_ms=14597
+08:37:54 INFO [AI] snapshotdb_qwen_p2p/2021 | DONE | tokens_in=2629 tokens_out=18 cost=$0.0022 rules=0 total_ms=17749
+08:38:20 INFO [AI] snapshotdb_qwen_p2p/2022 | DONE | tokens_in=2629 tokens_out=66 cost=$0.0024 rules=1 total_ms=25527
+08:38:50 INFO [AI] snapshotdb_qwen_p2p/2023 | DONE | tokens_in=2629 tokens_out=66 cost=$0.0024 rules=1 total_ms=29481
+08:39:30 INFO [AI] snapshotdb_qwen_p2p/2024 | DONE | tokens_in=2629 tokens_out=114 cost=$0.0026 rules=2 total_ms=40825
+08:39:30 INFO AI results saved: /Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/scripts/phase2_ai_20261015_064744.json
+08:39:30 INFO 
+=== Phase B: Data Processing + Publish ===
+08:40:06 INFO [DATA] quantfeed_gptoss_pipeline/2018 | DONE | records=2000 clean=0 published=0 total_ms=35388
+08:40:41 INFO [DATA] quantfeed_gptoss_pipeline/2019 | DONE | records=2000 clean=0 published=0 total_ms=35254
+08:41:16 INFO [DATA] quantfeed_gptoss_pipeline/2020 | DONE | records=2000 clean=0 published=0 total_ms=35282
+08:41:52 INFO [DATA] quantfeed_gptoss_pipeline/2021 | DONE | records=2000 clean=0 published=0 total_ms=35329
+08:42:27 INFO [DATA] quantfeed_gptoss_pipeline/2022 | DONE | records=2000 clean=0 published=0 total_ms=35395
+08:43:03 INFO [DATA] quantfeed_gptoss_pipeline/2023 | DONE | records=2000 clean=0 published=0 total_ms=35535
+08:43:38 INFO [DATA] quantfeed_gptoss_pipeline/2024 | DONE | records=2000 clean=0 published=0 total_ms=35504
+08:44:04 INFO [DATA] quantfeed_gptoss_planner/2018 | DONE | records=2000 clean=1973 published=1973 total_ms=26017
+08:44:30 INFO [DATA] quantfeed_gptoss_planner/2019 | DONE | records=2000 clean=1985 published=1985 total_ms=25822
+08:44:56 INFO [DATA] quantfeed_gptoss_planner/2020 | DONE | records=2000 clean=1977 published=1977 total_ms=26284
+08:45:22 INFO [DATA] quantfeed_gptoss_planner/2021 | DONE | records=2000 clean=1980 published=1980 total_ms=25855
+08:45:48 INFO [DATA] quantfeed_gptoss_planner/2022 | DONE | records=2000 clean=1981 published=1981 total_ms=26214
+08:46:14 INFO [DATA] quantfeed_gptoss_planner/2023 | DONE | records=2000 clean=1977 published=1977 total_ms=26133
+08:46:41 INFO [DATA] quantfeed_gptoss_planner/2024 | DONE | records=2000 clean=1976 published=1976 total_ms=26425
+08:47:01 INFO [DATA] quantfeed_gptoss_p2p/2018 | DONE | records=2000 clean=1973 published=1973 total_ms=20423
+08:47:22 INFO [DATA] quantfeed_gptoss_p2p/2019 | DONE | records=2000 clean=1985 published=1985 total_ms=20485
+08:47:42 INFO [DATA] quantfeed_gptoss_p2p/2020 | DONE | records=2000 clean=1977 published=1977 total_ms=20415
+08:48:02 INFO [DATA] quantfeed_gptoss_p2p/2021 | DONE | records=2000 clean=1980 published=1980 total_ms=20299
+08:48:23 INFO [DATA] quantfeed_gptoss_p2p/2022 | DONE | records=2000 clean=1981 published=1981 total_ms=20387
+08:48:43 INFO [DATA] quantfeed_gptoss_p2p/2023 | DONE | records=2000 clean=1977 published=1977 total_ms=20444
+08:49:04 INFO [DATA] quantfeed_gptoss_p2p/2024 | DONE | records=2000 clean=1976 published=1976 total_ms=20266
+08:49:50 INFO [DATA] quantfeed_gptoss120_pipeline/2018 | DONE | records=2000 clean=0 published=0 total_ms=46582
+08:50:37 INFO [DATA] quantfeed_gptoss120_pipeline/2019 | DONE | records=2000 clean=0 published=0 total_ms=46657
+08:51:23 INFO [DATA] quantfeed_gptoss120_pipeline/2020 | DONE | records=2000 clean=0 published=0 total_ms=46470
+08:52:10 INFO [DATA] quantfeed_gptoss120_pipeline/2021 | DONE | records=2000 clean=0 published=0 total_ms=46332
+08:52:56 INFO [DATA] quantfeed_gptoss120_pipeline/2022 | DONE | records=2000 clean=0 published=0 total_ms=46495
+08:53:42 INFO [DATA] quantfeed_gptoss120_pipeline/2023 | DONE | records=2000 clean=0 published=0 total_ms=46422
+08:54:29 INFO [DATA] quantfeed_gptoss120_pipeline/2024 | DONE | records=2000 clean=0 published=0 total_ms=46374
+08:55:01 INFO [DATA] quantfeed_gptoss120_planner/2018 | DONE | records=2000 clean=281 published=281 total_ms=32485
+08:55:34 INFO [DATA] quantfeed_gptoss120_planner/2019 | DONE | records=2000 clean=274 published=274 total_ms=32796
+08:56:06 INFO [DATA] quantfeed_gptoss120_planner/2020 | DONE | records=2000 clean=298 published=298 total_ms=32231
+08:56:39 INFO [DATA] quantfeed_gptoss120_planner/2021 | DONE | records=2000 clean=294 published=294 total_ms=32547
+08:57:11 INFO [DATA] quantfeed_gptoss120_planner/2022 | DONE | records=2000 clean=300 published=300 total_ms=32160
+08:57:44 INFO [DATA] quantfeed_gptoss120_planner/2023 | DONE | records=2000 clean=297 published=297 total_ms=32489
+08:58:16 INFO [DATA] quantfeed_gptoss120_planner/2024 | DONE | records=2000 clean=299 published=299 total_ms=32375
+09:01:25 INFO [DATA] quantfeed_gptoss120_p2p/2018 | DONE | records=2000 clean=1324 published=1324 total_ms=189206
+09:04:35 INFO [DATA] quantfeed_gptoss120_p2p/2019 | DONE | records=2000 clean=1314 published=1314 total_ms=189395
+09:07:44 INFO [DATA] quantfeed_gptoss120_p2p/2020 | DONE | records=2000 clean=1239 published=1239 total_ms=189116
+09:10:53 INFO [DATA] quantfeed_gptoss120_p2p/2021 | DONE | records=2000 clean=1404 published=1404 total_ms=189347
+09:14:02 INFO [DATA] quantfeed_gptoss120_p2p/2022 | DONE | records=2000 clean=1315 published=1315 total_ms=189071
+09:17:11 INFO [DATA] quantfeed_gptoss120_p2p/2023 | DONE | records=2000 clean=1299 published=1299 total_ms=189361
+09:20:21 INFO [DATA] quantfeed_gptoss120_p2p/2024 | DONE | records=2000 clean=1327 published=1327 total_ms=189087
+09:20:59 INFO [DATA] quantfeed_qwen_pipeline/2018 | DONE | records=2000 clean=1775 published=1775 total_ms=38924
+09:21:38 INFO [DATA] quantfeed_qwen_pipeline/2019 | DONE | records=2000 clean=1793 published=1793 total_ms=38725
+09:22:17 INFO [DATA] quantfeed_qwen_pipeline/2020 | DONE | records=2000 clean=1755 published=1755 total_ms=38859
+09:22:56 INFO [DATA] quantfeed_qwen_pipeline/2021 | DONE | records=2000 clean=1822 published=1822 total_ms=38875
+09:23:35 INFO [DATA] quantfeed_qwen_pipeline/2022 | DONE | records=2000 clean=1790 published=1790 total_ms=38814
+09:24:13 INFO [DATA] quantfeed_qwen_pipeline/2023 | DONE | records=2000 clean=1798 published=1798 total_ms=38555
+09:24:52 INFO [DATA] quantfeed_qwen_pipeline/2024 | DONE | records=2000 clean=1789 published=1789 total_ms=38844
+09:25:35 INFO [DATA] quantfeed_qwen_planner/2018 | DONE | records=2000 clean=0 published=0 total_ms=43029
+09:26:18 INFO [DATA] quantfeed_qwen_planner/2019 | DONE | records=2000 clean=0 published=0 total_ms=42595
+09:27:00 INFO [DATA] quantfeed_qwen_planner/2020 | DONE | records=2000 clean=0 published=0 total_ms=42502
+09:27:43 INFO [DATA] quantfeed_qwen_planner/2021 | DONE | records=2000 clean=0 published=0 total_ms=42681
+09:28:26 INFO [DATA] quantfeed_qwen_planner/2022 | DONE | records=2000 clean=0 published=0 total_ms=42673
+09:29:08 INFO [DATA] quantfeed_qwen_planner/2023 | DONE | records=2000 clean=0 published=0 total_ms=42628
+09:29:51 INFO [DATA] quantfeed_qwen_planner/2024 | DONE | records=2000 clean=0 published=0 total_ms=42802
+09:30:29 INFO [DATA] quantfeed_qwen_p2p/2018 | DONE | records=2000 clean=0 published=0 total_ms=38160
+09:31:07 INFO [DATA] quantfeed_qwen_p2p/2019 | DONE | records=2000 clean=0 published=0 total_ms=38098
+09:31:46 INFO [DATA] quantfeed_qwen_p2p/2020 | DONE | records=2000 clean=0 published=0 total_ms=38179
+09:32:23 INFO [DATA] quantfeed_qwen_p2p/2021 | DONE | records=2000 clean=0 published=0 total_ms=37936
+09:33:02 INFO [DATA] quantfeed_qwen_p2p/2022 | DONE | records=2000 clean=0 published=0 total_ms=38206
+09:33:40 INFO [DATA] quantfeed_qwen_p2p/2023 | DONE | records=2000 clean=0 published=0 total_ms=38170
+09:34:18 INFO [DATA] quantfeed_qwen_p2p/2024 | DONE | records=2000 clean=0 published=0 total_ms=38002
+09:35:53 INFO [DATA] northstar_gptoss_pipeline/2019 | DONE | records=2000 clean=1969 published=1969 total_ms=94823
+09:35:53 INFO [DATA] northstar_gptoss_pipeline/2020 | DONE | records=2000 clean=1971 published=1971 total_ms=94942
+09:35:53 INFO [DATA] northstar_gptoss_pipeline/2022 | DONE | records=2000 clean=1977 published=1977 total_ms=95161
+09:35:53 INFO [DATA] northstar_gptoss_pipeline/2021 | DONE | records=2000 clean=1971 published=1971 total_ms=95259
+09:37:21 INFO [DATA] northstar_gptoss_planner/2020 | DONE | records=2000 clean=0 published=0 total_ms=87544
+09:37:21 INFO [DATA] northstar_gptoss_planner/2019 | DONE | records=2000 clean=0 published=0 total_ms=88290
+09:37:27 INFO [DATA] northstar_gptoss_pipeline/2023 | DONE | records=2000 clean=1964 published=1964 total_ms=94386
+09:37:27 INFO [DATA] northstar_gptoss_pipeline/2024 | DONE | records=2000 clean=1976 published=1976 total_ms=94610
+09:38:50 INFO [DATA] northstar_gptoss_planner/2021 | DONE | records=2000 clean=0 published=0 total_ms=89186
+09:38:51 INFO [DATA] northstar_gptoss_planner/2022 | DONE | records=2000 clean=0 published=0 total_ms=90194
+09:39:01 INFO [DATA] northstar_gptoss_planner/2023 | DONE | records=2000 clean=0 published=0 total_ms=93789
+09:39:02 INFO [DATA] northstar_gptoss_planner/2024 | DONE | records=2000 clean=0 published=0 total_ms=94533
+09:40:44 INFO [DATA] northstar_gptoss_p2p/2019 | DONE | records=2000 clean=1953 published=1953 total_ms=114123
+09:40:46 INFO [DATA] northstar_gptoss_p2p/2020 | DONE | records=2000 clean=1946 published=1946 total_ms=114452
+09:40:53 INFO [DATA] northstar_gptoss_p2p/2021 | DONE | records=2000 clean=1951 published=1951 total_ms=111803
+09:40:53 INFO [DATA] northstar_gptoss_p2p/2022 | DONE | records=2000 clean=1965 published=1965 total_ms=111419
+09:42:24 INFO [DATA] northstar_gptoss_p2p/2023 | DONE | records=2000 clean=1941 published=1941 total_ms=99673
+09:42:25 INFO [DATA] northstar_gptoss_p2p/2024 | DONE | records=2000 clean=1962 published=1962 total_ms=99380
+09:47:38 INFO [DATA] northstar_gptoss120_pipeline/2019 | DONE | records=2000 clean=0 published=0 total_ms=405719
+09:47:40 INFO [DATA] northstar_gptoss120_pipeline/2020 | DONE | records=2000 clean=0 published=0 total_ms=406362
+09:49:17 INFO [DATA] northstar_gptoss120_pipeline/2021 | DONE | records=2000 clean=0 published=0 total_ms=413506
+09:49:19 INFO [DATA] northstar_gptoss120_pipeline/2022 | DONE | records=2000 clean=0 published=0 total_ms=414022
+09:54:34 INFO [DATA] northstar_gptoss120_pipeline/2023 | DONE | records=2000 clean=0 published=0 total_ms=416005
+09:54:37 INFO [DATA] northstar_gptoss120_pipeline/2024 | DONE | records=2000 clean=0 published=0 total_ms=416807
+09:57:19 INFO [DATA] northstar_gptoss120_planner/2019 | DONE | records=2000 clean=0 published=0 total_ms=482066
+09:57:21 INFO [DATA] northstar_gptoss120_planner/2020 | DONE | records=2000 clean=0 published=0 total_ms=481488
+10:02:52 INFO [DATA] northstar_gptoss120_planner/2021 | DONE | records=2000 clean=0 published=0 total_ms=498075
+10:02:54 INFO [DATA] northstar_gptoss120_planner/2022 | DONE | records=2000 clean=0 published=0 total_ms=497620
+10:05:38 INFO [DATA] northstar_gptoss120_planner/2023 | DONE | records=2000 clean=0 published=0 total_ms=498640
+10:05:39 INFO [DATA] northstar_gptoss120_planner/2024 | DONE | records=2000 clean=0 published=0 total_ms=498286
+10:11:39 INFO [DATA] northstar_gptoss120_p2p/2019 | DONE | records=2000 clean=0 published=0 total_ms=526855
+10:11:41 INFO [DATA] northstar_gptoss120_p2p/2020 | DONE | records=2000 clean=0 published=0 total_ms=527042
+10:14:25 INFO [DATA] northstar_gptoss120_p2p/2021 | DONE | records=2000 clean=0 published=0 total_ms=527234
+10:14:27 INFO [DATA] northstar_gptoss120_p2p/2022 | DONE | records=2000 clean=0 published=0 total_ms=527963
+10:16:40 INFO [DATA] northstar_qwen_pipeline/2019 | DONE | records=2000 clean=0 published=0 total_ms=134918
+10:16:42 INFO [DATA] northstar_qwen_pipeline/2020 | DONE | records=2000 clean=0 published=0 total_ms=134690
+10:18:46 INFO [DATA] northstar_qwen_pipeline/2021 | DONE | records=2000 clean=0 published=0 total_ms=125652
+10:18:47 INFO [DATA] northstar_qwen_pipeline/2022 | DONE | records=2000 clean=0 published=0 total_ms=125508
+10:20:41 INFO [DATA] northstar_gptoss120_p2p/2023 | DONE | records=2000 clean=0 published=0 total_ms=541360
+10:20:42 INFO [DATA] northstar_gptoss120_p2p/2024 | DONE | records=2000 clean=0 published=0 total_ms=540920
+10:20:53 INFO [DATA] northstar_qwen_pipeline/2023 | DONE | records=2000 clean=0 published=0 total_ms=126929
+10:20:54 INFO [DATA] northstar_qwen_pipeline/2024 | DONE | records=2000 clean=0 published=0 total_ms=126789
+10:23:08 INFO [DATA] northstar_qwen_planner/2019 | DONE | records=2000 clean=0 published=0 total_ms=147346
+10:23:10 INFO [DATA] northstar_qwen_planner/2020 | DONE | records=2000 clean=0 published=0 total_ms=147560
+10:23:20 INFO [DATA] northstar_qwen_planner/2021 | DONE | records=2000 clean=0 published=0 total_ms=147357
+10:23:21 INFO [DATA] northstar_qwen_planner/2022 | DONE | records=2000 clean=0 published=0 total_ms=147340
+10:25:01 INFO [DATA] northstar_qwen_p2p/2019 | DONE | records=2000 clean=0 published=0 total_ms=100844
+10:25:02 INFO [DATA] northstar_qwen_p2p/2020 | DONE | records=2000 clean=0 published=0 total_ms=100960
+10:25:28 INFO [DATA] northstar_qwen_planner/2023 | DONE | records=2000 clean=0 published=0 total_ms=139573
+10:25:29 INFO [DATA] northstar_qwen_planner/2024 | DONE | records=2000 clean=0 published=0 total_ms=139806
+10:26:46 INFO [DATA] northstar_qwen_p2p/2021 | DONE | records=2000 clean=0 published=0 total_ms=104766
+10:26:48 INFO [DATA] northstar_qwen_p2p/2022 | DONE | records=2000 clean=0 published=0 total_ms=105647
+10:27:13 INFO [DATA] northstar_qwen_p2p/2023 | DONE | records=2000 clean=0 published=0 total_ms=105624
+10:27:15 INFO [DATA] northstar_qwen_p2p/2024 | DONE | records=2000 clean=0 published=0 total_ms=105280
+10:28:09 INFO [DATA] eurometrics_gptoss_pipeline/2020 | DONE | records=2000 clean=0 published=0 total_ms=83085
+10:28:11 INFO [DATA] eurometrics_gptoss_pipeline/2021 | DONE | records=2000 clean=0 published=0 total_ms=83273
+10:28:40 INFO [DATA] eurometrics_gptoss_pipeline/2022 | DONE | records=2000 clean=0 published=0 total_ms=86897
+10:28:42 INFO [DATA] eurometrics_gptoss_pipeline/2023 | DONE | records=2000 clean=0 published=0 total_ms=87373
+10:29:28 INFO [DATA] eurometrics_gptoss_pipeline/2024 | DONE | records=2000 clean=0 published=0 total_ms=79018
+10:29:41 INFO [DATA] eurometrics_gptoss_planner/2020 | DONE | records=2000 clean=0 published=0 total_ms=89335
+10:30:09 INFO [DATA] eurometrics_gptoss_planner/2021 | DONE | records=2000 clean=0 published=0 total_ms=89206
+10:30:12 INFO [DATA] eurometrics_gptoss_planner/2022 | DONE | records=2000 clean=0 published=0 total_ms=89684
+10:30:52 INFO [DATA] eurometrics_gptoss_planner/2023 | DONE | records=2000 clean=0 published=0 total_ms=84671
+10:31:04 INFO [DATA] eurometrics_gptoss_planner/2024 | DONE | records=2000 clean=0 published=0 total_ms=82894
+10:31:18 INFO [DATA] eurometrics_gptoss_p2p/2020 | DONE | records=2000 clean=0 published=0 total_ms=69087
+10:31:22 INFO [DATA] eurometrics_gptoss_p2p/2021 | DONE | records=2000 clean=0 published=0 total_ms=69790
+10:32:05 INFO [DATA] eurometrics_gptoss_p2p/2022 | DONE | records=2000 clean=0 published=0 total_ms=72620
+10:32:17 INFO [DATA] eurometrics_gptoss_p2p/2023 | DONE | records=2000 clean=0 published=0 total_ms=73621
+10:32:31 INFO [DATA] eurometrics_gptoss_p2p/2024 | DONE | records=2000 clean=0 published=0 total_ms=72395
+10:40:37 INFO [DATA] eurometrics_gptoss120_pipeline/2020 | DONE | records=2000 clean=0 published=0 total_ms=555336
+10:41:29 INFO [DATA] eurometrics_gptoss120_pipeline/2021 | DONE | records=2000 clean=0 published=0 total_ms=564270
+10:41:43 INFO [DATA] eurometrics_gptoss120_pipeline/2022 | DONE | records=2000 clean=0 published=0 total_ms=565446
+10:41:54 INFO [DATA] eurometrics_gptoss120_pipeline/2023 | DONE | records=2000 clean=0 published=0 total_ms=563531
+10:43:31 INFO [DATA] eurometrics_gptoss120_planner/2020 | DONE | records=2000 clean=0 published=0 total_ms=121364
+10:43:45 INFO [DATA] eurometrics_gptoss120_planner/2021 | DONE | records=2000 clean=0 published=0 total_ms=122696
+10:43:57 INFO [DATA] eurometrics_gptoss120_planner/2022 | DONE | records=2000 clean=0 published=0 total_ms=122793
+10:45:34 INFO [DATA] eurometrics_gptoss120_planner/2023 | DONE | records=2000 clean=0 published=0 total_ms=123399
+10:45:36 INFO [DATA] eurometrics_gptoss120_p2p/2020 | DONE | records=2000 clean=0 published=0 total_ms=98877
+10:45:47 INFO [DATA] eurometrics_gptoss120_planner/2024 | DONE | records=2000 clean=0 published=0 total_ms=121580
+10:47:14 INFO [DATA] eurometrics_gptoss120_p2p/2021 | DONE | records=2000 clean=0 published=0 total_ms=99649
+10:47:16 INFO [DATA] eurometrics_gptoss120_p2p/2022 | DONE | records=2000 clean=0 published=0 total_ms=100096
+10:47:26 INFO [DATA] eurometrics_gptoss120_p2p/2023 | DONE | records=2000 clean=0 published=0 total_ms=98887
+10:48:45 INFO [DATA] eurometrics_gptoss120_p2p/2024 | DONE | records=2000 clean=0 published=0 total_ms=90933
+10:49:36 INFO [DATA] eurometrics_gptoss120_pipeline/2024 | DONE | records=2000 clean=0 published=0 total_ms=539213
+10:50:17 INFO [DATA] eurometrics_qwen_pipeline/2020 | DONE | records=2000 clean=0 published=0 total_ms=180650
+10:50:27 INFO [DATA] eurometrics_qwen_pipeline/2021 | DONE | records=2000 clean=0 published=0 total_ms=181463
+10:51:43 INFO [DATA] eurometrics_qwen_pipeline/2022 | DONE | records=2000 clean=0 published=0 total_ms=178757
+10:52:37 INFO [DATA] eurometrics_qwen_pipeline/2023 | DONE | records=2000 clean=0 published=0 total_ms=180996
+10:52:47 INFO [DATA] eurometrics_qwen_planner/2020 | DONE | records=2000 clean=0 published=0 total_ms=140207
+10:53:14 INFO [DATA] eurometrics_qwen_pipeline/2024 | DONE | records=2000 clean=0 published=0 total_ms=177187
+10:54:18 INFO [DATA] eurometrics_qwen_planner/2021 | DONE | records=2000 clean=0 published=0 total_ms=154845
+10:55:14 INFO [DATA] eurometrics_qwen_planner/2022 | DONE | records=2000 clean=0 published=0 total_ms=156824
+10:55:24 INFO [DATA] eurometrics_qwen_planner/2023 | DONE | records=2000 clean=0 published=0 total_ms=156435
+10:55:49 INFO [DATA] eurometrics_qwen_planner/2024 | DONE | records=2000 clean=0 published=0 total_ms=155207
+10:55:50 INFO [DATA] eurometrics_qwen_p2p/2020 | DONE | records=2000 clean=0 published=0 total_ms=92275
+10:56:57 INFO [DATA] eurometrics_qwen_p2p/2021 | DONE | records=2000 clean=0 published=0 total_ms=102988
+10:57:08 INFO [DATA] eurometrics_qwen_p2p/2022 | DONE | records=2000 clean=0 published=0 total_ms=104215
+10:57:35 INFO [DATA] eurometrics_qwen_p2p/2023 | DONE | records=2000 clean=0 published=0 total_ms=105438
+10:57:36 INFO [DATA] eurometrics_qwen_p2p/2024 | DONE | records=2000 clean=0 published=0 total_ms=105762
+10:58:02 ERROR [DATA] HTTP error asialink_gptoss_pipeline/2019: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+10:58:02 INFO [DATA] asialink_gptoss_pipeline/2019 | ERROR | records=2000 clean=2000 published=- total_ms=-
+10:58:14 ERROR [DATA] HTTP error asialink_gptoss_pipeline/2020: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+10:58:14 INFO [DATA] asialink_gptoss_pipeline/2020 | ERROR | records=2000 clean=2000 published=- total_ms=-
+10:58:42 ERROR [DATA] HTTP error asialink_gptoss_pipeline/2021: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+10:58:42 INFO [DATA] asialink_gptoss_pipeline/2021 | ERROR | records=2000 clean=2000 published=- total_ms=-
+10:58:44 ERROR [DATA] HTTP error asialink_gptoss_pipeline/2022: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+10:58:44 INFO [DATA] asialink_gptoss_pipeline/2022 | ERROR | records=2000 clean=2000 published=- total_ms=-
+10:59:07 ERROR [DATA] HTTP error asialink_gptoss_pipeline/2023: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+10:59:07 INFO [DATA] asialink_gptoss_pipeline/2023 | ERROR | records=2000 clean=2000 published=- total_ms=-
+10:59:18 ERROR [DATA] HTTP error asialink_gptoss_pipeline/2024: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+10:59:18 INFO [DATA] asialink_gptoss_pipeline/2024 | ERROR | records=2000 clean=2000 published=- total_ms=-
+11:05:00 INFO [DATA] asialink_gptoss_planner/2019 | DONE | records=2000 clean=1746 published=1746 total_ms=378182
+11:05:01 INFO [DATA] asialink_gptoss_planner/2020 | DONE | records=2000 clean=1738 published=1738 total_ms=377591
+11:05:27 INFO [DATA] asialink_gptoss_planner/2021 | DONE | records=2000 clean=1726 published=1726 total_ms=380208
+11:05:40 INFO [DATA] asialink_gptoss_planner/2022 | DONE | records=2000 clean=1719 published=1719 total_ms=381284
+11:06:32 ERROR [DATA] HTTP error asialink_gptoss_p2p/2019: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:06:32 INFO [DATA] asialink_gptoss_p2p/2019 | ERROR | records=2000 clean=2000 published=- total_ms=-
+11:06:45 ERROR [DATA] HTTP error asialink_gptoss_p2p/2020: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:06:45 INFO [DATA] asialink_gptoss_p2p/2020 | ERROR | records=2000 clean=2000 published=- total_ms=-
+11:07:41 ERROR [DATA] HTTP error asialink_gptoss_p2p/2021: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:07:41 INFO [DATA] asialink_gptoss_p2p/2021 | ERROR | records=2000 clean=2000 published=- total_ms=-
+11:07:53 ERROR [DATA] HTTP error asialink_gptoss_p2p/2022: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:07:53 INFO [DATA] asialink_gptoss_p2p/2022 | ERROR | records=2000 clean=2000 published=- total_ms=-
+11:08:47 ERROR [DATA] HTTP error asialink_gptoss_p2p/2023: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:08:47 INFO [DATA] asialink_gptoss_p2p/2023 | ERROR | records=2000 clean=2000 published=- total_ms=-
+11:08:59 ERROR [DATA] HTTP error asialink_gptoss_p2p/2024: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:08:59 INFO [DATA] asialink_gptoss_p2p/2024 | ERROR | records=2000 clean=2000 published=- total_ms=-
+11:10:55 INFO [DATA] asialink_gptoss_planner/2023 | DONE | records=2000 clean=1738 published=1738 total_ms=354835
+11:10:56 INFO [DATA] asialink_gptoss_planner/2024 | DONE | records=2000 clean=1753 published=1753 total_ms=354824
+11:18:47 ERROR [DATA] Failed asialink_gptoss120_pipeline/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+11:18:47 INFO [DATA] asialink_gptoss120_pipeline/2019 | ERROR | records=- clean=- published=- total_ms=-
+11:18:59 ERROR [DATA] Failed asialink_gptoss120_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+11:18:59 INFO [DATA] asialink_gptoss120_pipeline/2020 | ERROR | records=- clean=- published=- total_ms=-
+11:20:55 ERROR [DATA] Failed asialink_gptoss120_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+11:20:55 INFO [DATA] asialink_gptoss120_pipeline/2021 | ERROR | records=- clean=- published=- total_ms=-
+11:20:56 ERROR [DATA] Failed asialink_gptoss120_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+11:20:56 INFO [DATA] asialink_gptoss120_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+11:28:00 INFO [DATA] asialink_gptoss120_planner/2019 | DONE | records=2000 clean=0 published=0 total_ms=424941
+11:28:01 INFO [DATA] asialink_gptoss120_planner/2020 | DONE | records=2000 clean=0 published=0 total_ms=424677
+11:28:47 ERROR [DATA] Failed asialink_gptoss120_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+11:28:47 INFO [DATA] asialink_gptoss120_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+11:28:59 ERROR [DATA] Failed asialink_gptoss120_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+11:28:59 INFO [DATA] asialink_gptoss120_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+11:35:35 INFO [DATA] asialink_gptoss120_planner/2022 | DONE | records=2000 clean=0 published=0 total_ms=454119
+11:35:35 INFO [DATA] asialink_gptoss120_planner/2021 | DONE | records=2000 clean=0 published=0 total_ms=455176
+11:36:15 INFO [DATA] asialink_gptoss120_planner/2023 | DONE | records=2000 clean=0 published=0 total_ms=447814
+11:36:22 INFO [DATA] asialink_gptoss120_planner/2024 | DONE | records=2000 clean=0 published=0 total_ms=443205
+11:36:44 INFO [DATA] asialink_gptoss120_p2p/2019 | DONE | records=2000 clean=1994 published=1994 total_ms=68868
+11:36:44 INFO [DATA] asialink_gptoss120_p2p/2020 | DONE | records=2000 clean=1986 published=1986 total_ms=68867
+11:37:27 INFO [DATA] asialink_gptoss120_p2p/2021 | DONE | records=2000 clean=1991 published=1991 total_ms=71870
+11:37:35 INFO [DATA] asialink_gptoss120_p2p/2022 | DONE | records=2000 clean=1993 published=1993 total_ms=72538
+11:37:54 INFO [DATA] asialink_gptoss120_p2p/2024 | DONE | records=2000 clean=1987 published=1987 total_ms=69818
+11:37:54 INFO [DATA] asialink_gptoss120_p2p/2023 | DONE | records=2000 clean=1993 published=1993 total_ms=70033
+11:38:48 INFO [DATA] asialink_qwen_pipeline/2019 | DONE | records=2000 clean=1994 published=1994 total_ms=81204
+11:38:56 INFO [DATA] asialink_qwen_pipeline/2020 | DONE | records=2000 clean=1986 published=1986 total_ms=81003
+11:39:18 INFO [DATA] asialink_qwen_pipeline/2022 | DONE | records=2000 clean=1993 published=1993 total_ms=83853
+11:39:18 INFO [DATA] asialink_qwen_pipeline/2021 | DONE | records=2000 clean=1991 published=1991 total_ms=84208
+11:40:03 INFO [DATA] asialink_qwen_pipeline/2023 | DONE | records=2000 clean=1993 published=1993 total_ms=74991
+11:40:09 INFO [DATA] asialink_qwen_pipeline/2024 | DONE | records=2000 clean=1987 published=1987 total_ms=73585
+11:40:29 ERROR [DATA] HTTP error asialink_qwen_planner/2019: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:40:29 INFO [DATA] asialink_qwen_planner/2019 | ERROR | records=2000 clean=1994 published=- total_ms=-
+11:40:29 ERROR [DATA] HTTP error asialink_qwen_planner/2020: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:40:29 INFO [DATA] asialink_qwen_planner/2020 | ERROR | records=2000 clean=1986 published=- total_ms=-
+11:41:15 ERROR [DATA] HTTP error asialink_qwen_planner/2021: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:41:15 INFO [DATA] asialink_qwen_planner/2021 | ERROR | records=2000 clean=1991 published=- total_ms=-
+11:41:22 ERROR [DATA] HTTP error asialink_qwen_planner/2022: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:41:22 INFO [DATA] asialink_qwen_planner/2022 | ERROR | records=2000 clean=1993 published=- total_ms=-
+11:41:42 ERROR [DATA] HTTP error asialink_qwen_planner/2023: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:41:42 INFO [DATA] asialink_qwen_planner/2023 | ERROR | records=2000 clean=1993 published=- total_ms=-
+11:41:42 ERROR [DATA] HTTP error asialink_qwen_planner/2024: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422"}
+11:41:42 INFO [DATA] asialink_qwen_planner/2024 | ERROR | records=2000 clean=1987 published=- total_ms=-
+11:43:57 INFO [DATA] asialink_qwen_p2p/2019 | DONE | records=2000 clean=1994 published=1994 total_ms=161143
+11:44:04 INFO [DATA] asialink_qwen_p2p/2020 | DONE | records=2000 clean=1986 published=1986 total_ms=161954
+11:44:29 INFO [DATA] asialink_qwen_p2p/2021 | DONE | records=2000 clean=1991 published=1991 total_ms=166777
+11:44:29 INFO [DATA] asialink_qwen_p2p/2022 | DONE | records=2000 clean=1993 published=1993 total_ms=167076
+11:46:43 INFO [DATA] asialink_qwen_p2p/2023 | DONE | records=2000 clean=1993 published=1993 total_ms=166151
+11:46:49 INFO [DATA] asialink_qwen_p2p/2024 | DONE | records=2000 clean=1987 published=1987 total_ms=164343
+11:54:36 INFO [DATA] premium_fundamentals_gptoss_pipeline/2018 | DONE | records=10000 clean=9001 published=9001 total_ms=606703
+11:54:36 INFO [DATA] premium_fundamentals_gptoss_pipeline/2017 | DONE | records=10000 clean=9013 published=9013 total_ms=607162
+11:56:24 INFO [DATA] premium_fundamentals_gptoss_pipeline/2019 | DONE | records=10000 clean=9891 published=9891 total_ms=580926
+11:56:28 INFO [DATA] premium_fundamentals_gptoss_pipeline/2020 | DONE | records=10000 clean=9900 published=9900 total_ms=579127
+12:04:06 INFO [DATA] premium_fundamentals_gptoss_pipeline/2021 | DONE | records=10000 clean=9889 published=9889 total_ms=570722
+12:04:08 INFO [DATA] premium_fundamentals_gptoss_pipeline/2022 | DONE | records=10000 clean=9915 published=9915 total_ms=571986
+12:05:25 INFO [DATA] premium_fundamentals_gptoss_pipeline/2023 | DONE | records=10000 clean=9914 published=9914 total_ms=541123
+12:05:30 INFO [DATA] premium_fundamentals_gptoss_pipeline/2024 | DONE | records=10000 clean=9900 published=9900 total_ms=542408
+12:11:46 INFO [DATA] premium_fundamentals_gptoss_planner/2017 | DONE | records=10000 clean=9070 published=9070 total_ms=459386
+12:11:47 INFO [DATA] premium_fundamentals_gptoss_planner/2018 | DONE | records=10000 clean=9047 published=9047 total_ms=459414
+12:13:02 INFO [DATA] premium_fundamentals_gptoss_planner/2019 | DONE | records=10000 clean=9944 published=9944 total_ms=457486
+12:13:07 INFO [DATA] premium_fundamentals_gptoss_planner/2020 | DONE | records=10000 clean=9946 published=9946 total_ms=456472
+12:19:16 INFO [DATA] premium_fundamentals_gptoss_planner/2021 | DONE | records=10000 clean=9937 published=9937 total_ms=449910
+12:19:17 INFO [DATA] premium_fundamentals_gptoss_planner/2022 | DONE | records=10000 clean=9956 published=9956 total_ms=449288
+12:20:23 INFO [DATA] premium_fundamentals_gptoss_planner/2023 | DONE | records=10000 clean=9959 published=9959 total_ms=440744
+12:20:28 INFO [DATA] premium_fundamentals_gptoss_planner/2024 | DONE | records=10000 clean=9949 published=9949 total_ms=441061
+12:25:52 INFO [DATA] premium_fundamentals_gptoss_p2p/2017 | DONE | records=10000 clean=9937 published=9937 total_ms=395999
+12:25:53 INFO [DATA] premium_fundamentals_gptoss_p2p/2018 | DONE | records=10000 clean=9950 published=9950 total_ms=396122
+12:26:57 INFO [DATA] premium_fundamentals_gptoss_p2p/2019 | DONE | records=10000 clean=9947 published=9947 total_ms=394378
+12:27:03 INFO [DATA] premium_fundamentals_gptoss_p2p/2020 | DONE | records=10000 clean=9954 published=9954 total_ms=395391
+12:32:35 INFO [DATA] premium_fundamentals_gptoss_p2p/2021 | DONE | records=10000 clean=9952 published=9952 total_ms=403159
+12:32:35 INFO [DATA] premium_fundamentals_gptoss_p2p/2022 | DONE | records=10000 clean=9958 published=9958 total_ms=402414
+12:33:28 INFO [DATA] premium_fundamentals_gptoss_p2p/2023 | DONE | records=10000 clean=9955 published=9955 total_ms=390668
+12:33:34 INFO [DATA] premium_fundamentals_gptoss_p2p/2024 | DONE | records=10000 clean=9951 published=9951 total_ms=390621
+12:42:35 ERROR [DATA] Failed premium_fundamentals_gptoss120_pipeline/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+12:42:35 INFO [DATA] premium_fundamentals_gptoss120_pipeline/2017 | ERROR | records=- clean=- published=- total_ms=-
+12:42:35 ERROR [DATA] Failed premium_fundamentals_gptoss120_pipeline/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+12:42:35 INFO [DATA] premium_fundamentals_gptoss120_pipeline/2018 | ERROR | records=- clean=- published=- total_ms=-
+12:43:28 ERROR [DATA] Failed premium_fundamentals_gptoss120_pipeline/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+12:43:28 INFO [DATA] premium_fundamentals_gptoss120_pipeline/2019 | ERROR | records=- clean=- published=- total_ms=-
+12:43:34 ERROR [DATA] Failed premium_fundamentals_gptoss120_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+12:43:34 INFO [DATA] premium_fundamentals_gptoss120_pipeline/2020 | ERROR | records=- clean=- published=- total_ms=-
+12:52:35 ERROR [DATA] Failed premium_fundamentals_gptoss120_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+12:52:35 INFO [DATA] premium_fundamentals_gptoss120_pipeline/2021 | ERROR | records=- clean=- published=- total_ms=-
+12:52:35 ERROR [DATA] Failed premium_fundamentals_gptoss120_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+12:52:35 INFO [DATA] premium_fundamentals_gptoss120_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+12:53:28 ERROR [DATA] Failed premium_fundamentals_gptoss120_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+12:53:28 INFO [DATA] premium_fundamentals_gptoss120_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+12:53:34 ERROR [DATA] Failed premium_fundamentals_gptoss120_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+12:53:34 INFO [DATA] premium_fundamentals_gptoss120_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+13:02:35 ERROR [DATA] Failed premium_fundamentals_gptoss120_planner/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:02:35 INFO [DATA] premium_fundamentals_gptoss120_planner/2017 | ERROR | records=- clean=- published=- total_ms=-
+13:02:35 ERROR [DATA] Failed premium_fundamentals_gptoss120_planner/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:02:35 INFO [DATA] premium_fundamentals_gptoss120_planner/2018 | ERROR | records=- clean=- published=- total_ms=-
+13:03:28 ERROR [DATA] Failed premium_fundamentals_gptoss120_planner/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:03:28 INFO [DATA] premium_fundamentals_gptoss120_planner/2019 | ERROR | records=- clean=- published=- total_ms=-
+13:03:34 ERROR [DATA] Failed premium_fundamentals_gptoss120_planner/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:03:34 INFO [DATA] premium_fundamentals_gptoss120_planner/2020 | ERROR | records=- clean=- published=- total_ms=-
+13:12:35 ERROR [DATA] Failed premium_fundamentals_gptoss120_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:12:35 INFO [DATA] premium_fundamentals_gptoss120_planner/2021 | ERROR | records=- clean=- published=- total_ms=-
+13:12:35 ERROR [DATA] Failed premium_fundamentals_gptoss120_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:12:35 INFO [DATA] premium_fundamentals_gptoss120_planner/2022 | ERROR | records=- clean=- published=- total_ms=-
+13:13:28 ERROR [DATA] Failed premium_fundamentals_gptoss120_planner/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:13:28 INFO [DATA] premium_fundamentals_gptoss120_planner/2023 | ERROR | records=- clean=- published=- total_ms=-
+13:13:34 ERROR [DATA] Failed premium_fundamentals_gptoss120_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:13:34 INFO [DATA] premium_fundamentals_gptoss120_planner/2024 | ERROR | records=- clean=- published=- total_ms=-
+13:22:35 ERROR [DATA] Failed premium_fundamentals_gptoss120_p2p/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:22:35 INFO [DATA] premium_fundamentals_gptoss120_p2p/2017 | ERROR | records=- clean=- published=- total_ms=-
+13:22:35 ERROR [DATA] Failed premium_fundamentals_gptoss120_p2p/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:22:35 INFO [DATA] premium_fundamentals_gptoss120_p2p/2018 | ERROR | records=- clean=- published=- total_ms=-
+13:23:28 ERROR [DATA] Failed premium_fundamentals_gptoss120_p2p/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:23:28 INFO [DATA] premium_fundamentals_gptoss120_p2p/2019 | ERROR | records=- clean=- published=- total_ms=-
+13:23:34 ERROR [DATA] Failed premium_fundamentals_gptoss120_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:23:34 INFO [DATA] premium_fundamentals_gptoss120_p2p/2020 | ERROR | records=- clean=- published=- total_ms=-
+13:32:35 ERROR [DATA] Failed premium_fundamentals_gptoss120_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:32:35 INFO [DATA] premium_fundamentals_gptoss120_p2p/2021 | ERROR | records=- clean=- published=- total_ms=-
+13:32:36 ERROR [DATA] Failed premium_fundamentals_gptoss120_p2p/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:32:36 INFO [DATA] premium_fundamentals_gptoss120_p2p/2022 | ERROR | records=- clean=- published=- total_ms=-
+13:33:28 ERROR [DATA] Failed premium_fundamentals_gptoss120_p2p/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:33:28 INFO [DATA] premium_fundamentals_gptoss120_p2p/2023 | ERROR | records=- clean=- published=- total_ms=-
+13:33:34 ERROR [DATA] Failed premium_fundamentals_gptoss120_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:33:34 INFO [DATA] premium_fundamentals_gptoss120_p2p/2024 | ERROR | records=- clean=- published=- total_ms=-
+13:42:35 ERROR [DATA] Failed premium_fundamentals_qwen_pipeline/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:42:35 INFO [DATA] premium_fundamentals_qwen_pipeline/2017 | ERROR | records=- clean=- published=- total_ms=-
+13:42:36 ERROR [DATA] Failed premium_fundamentals_qwen_pipeline/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:42:36 INFO [DATA] premium_fundamentals_qwen_pipeline/2018 | ERROR | records=- clean=- published=- total_ms=-
+13:43:28 ERROR [DATA] Failed premium_fundamentals_qwen_pipeline/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:43:28 INFO [DATA] premium_fundamentals_qwen_pipeline/2019 | ERROR | records=- clean=- published=- total_ms=-
+13:43:34 ERROR [DATA] Failed premium_fundamentals_qwen_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:43:34 INFO [DATA] premium_fundamentals_qwen_pipeline/2020 | ERROR | records=- clean=- published=- total_ms=-
+13:52:35 ERROR [DATA] Failed premium_fundamentals_qwen_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:52:35 INFO [DATA] premium_fundamentals_qwen_pipeline/2021 | ERROR | records=- clean=- published=- total_ms=-
+13:52:36 ERROR [DATA] Failed premium_fundamentals_qwen_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:52:36 INFO [DATA] premium_fundamentals_qwen_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+13:53:28 ERROR [DATA] Failed premium_fundamentals_qwen_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:53:28 INFO [DATA] premium_fundamentals_qwen_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+13:53:34 ERROR [DATA] Failed premium_fundamentals_qwen_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+13:53:34 INFO [DATA] premium_fundamentals_qwen_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+14:02:35 ERROR [DATA] Failed premium_fundamentals_qwen_planner/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:02:35 INFO [DATA] premium_fundamentals_qwen_planner/2017 | ERROR | records=- clean=- published=- total_ms=-
+14:02:36 ERROR [DATA] Failed premium_fundamentals_qwen_planner/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:02:36 INFO [DATA] premium_fundamentals_qwen_planner/2018 | ERROR | records=- clean=- published=- total_ms=-
+14:03:28 ERROR [DATA] Failed premium_fundamentals_qwen_planner/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:03:28 INFO [DATA] premium_fundamentals_qwen_planner/2019 | ERROR | records=- clean=- published=- total_ms=-
+14:03:34 ERROR [DATA] Failed premium_fundamentals_qwen_planner/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:03:34 INFO [DATA] premium_fundamentals_qwen_planner/2020 | ERROR | records=- clean=- published=- total_ms=-
+14:12:35 ERROR [DATA] Failed premium_fundamentals_qwen_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:12:35 INFO [DATA] premium_fundamentals_qwen_planner/2021 | ERROR | records=- clean=- published=- total_ms=-
+14:12:36 ERROR [DATA] Failed premium_fundamentals_qwen_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:12:36 INFO [DATA] premium_fundamentals_qwen_planner/2022 | ERROR | records=- clean=- published=- total_ms=-
+14:13:28 ERROR [DATA] Failed premium_fundamentals_qwen_planner/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:13:28 INFO [DATA] premium_fundamentals_qwen_planner/2023 | ERROR | records=- clean=- published=- total_ms=-
+14:13:34 ERROR [DATA] Failed premium_fundamentals_qwen_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:13:34 INFO [DATA] premium_fundamentals_qwen_planner/2024 | ERROR | records=- clean=- published=- total_ms=-
+14:22:35 ERROR [DATA] Failed premium_fundamentals_qwen_p2p/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:22:35 INFO [DATA] premium_fundamentals_qwen_p2p/2017 | ERROR | records=- clean=- published=- total_ms=-
+14:22:36 ERROR [DATA] Failed premium_fundamentals_qwen_p2p/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:22:36 INFO [DATA] premium_fundamentals_qwen_p2p/2018 | ERROR | records=- clean=- published=- total_ms=-
+14:23:28 ERROR [DATA] Failed premium_fundamentals_qwen_p2p/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:23:28 INFO [DATA] premium_fundamentals_qwen_p2p/2019 | ERROR | records=- clean=- published=- total_ms=-
+14:23:34 ERROR [DATA] Failed premium_fundamentals_qwen_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:23:34 INFO [DATA] premium_fundamentals_qwen_p2p/2020 | ERROR | records=- clean=- published=- total_ms=-
+14:32:35 ERROR [DATA] Failed premium_fundamentals_qwen_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:32:35 INFO [DATA] premium_fundamentals_qwen_p2p/2021 | ERROR | records=- clean=- published=- total_ms=-
+14:32:36 ERROR [DATA] Failed premium_fundamentals_qwen_p2p/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:32:36 INFO [DATA] premium_fundamentals_qwen_p2p/2022 | ERROR | records=- clean=- published=- total_ms=-
+14:33:29 ERROR [DATA] Failed premium_fundamentals_qwen_p2p/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:33:29 INFO [DATA] premium_fundamentals_qwen_p2p/2023 | ERROR | records=- clean=- published=- total_ms=-
+14:33:34 ERROR [DATA] Failed premium_fundamentals_qwen_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:33:34 INFO [DATA] premium_fundamentals_qwen_p2p/2024 | ERROR | records=- clean=- published=- total_ms=-
+14:42:36 ERROR [DATA] Failed emerging_edge_gptoss_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:42:36 INFO [DATA] emerging_edge_gptoss_pipeline/2020 | ERROR | records=- clean=- published=- total_ms=-
+14:42:36 ERROR [DATA] Failed emerging_edge_gptoss_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:42:36 INFO [DATA] emerging_edge_gptoss_pipeline/2021 | ERROR | records=- clean=- published=- total_ms=-
+14:43:29 ERROR [DATA] Failed emerging_edge_gptoss_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:43:29 INFO [DATA] emerging_edge_gptoss_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+14:43:34 ERROR [DATA] Failed emerging_edge_gptoss_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:43:34 INFO [DATA] emerging_edge_gptoss_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+14:52:36 ERROR [DATA] Failed emerging_edge_gptoss_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:52:36 INFO [DATA] emerging_edge_gptoss_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+14:52:36 ERROR [DATA] Failed emerging_edge_gptoss_planner/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:52:36 INFO [DATA] emerging_edge_gptoss_planner/2020 | ERROR | records=- clean=- published=- total_ms=-
+14:53:29 ERROR [DATA] Failed emerging_edge_gptoss_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:53:29 INFO [DATA] emerging_edge_gptoss_planner/2021 | ERROR | records=- clean=- published=- total_ms=-
+14:53:34 ERROR [DATA] Failed emerging_edge_gptoss_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+14:53:34 INFO [DATA] emerging_edge_gptoss_planner/2022 | ERROR | records=- clean=- published=- total_ms=-
+14:53:49 ERROR [DATA] Failed emerging_edge_gptoss_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+14:53:49 INFO [DATA] emerging_edge_gptoss_p2p/2021 | ERROR | records=- clean=- published=- total_ms=-
+14:53:59 ERROR [DATA] HTTP error emerging_edge_gptoss_p2p/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:53:59 INFO [DATA] emerging_edge_gptoss_p2p/2020 | ERROR | records=- clean=- published=- total_ms=-
+14:54:29 ERROR [DATA] HTTP error emerging_edge_gptoss_p2p/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:54:29 INFO [DATA] emerging_edge_gptoss_p2p/2023 | ERROR | records=- clean=- published=- total_ms=-
+14:54:29 ERROR [DATA] HTTP error emerging_edge_gptoss_p2p/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:54:29 INFO [DATA] emerging_edge_gptoss_p2p/2022 | ERROR | records=- clean=- published=- total_ms=-
+14:54:59 ERROR [DATA] HTTP error emerging_edge_gptoss120_pipeline/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:54:59 INFO [DATA] emerging_edge_gptoss120_pipeline/2020 | ERROR | records=- clean=- published=- total_ms=-
+14:54:59 ERROR [DATA] HTTP error emerging_edge_gptoss_p2p/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:54:59 INFO [DATA] emerging_edge_gptoss_p2p/2024 | ERROR | records=- clean=- published=- total_ms=-
+14:55:29 ERROR [DATA] HTTP error emerging_edge_gptoss120_pipeline/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:55:29 ERROR [DATA] HTTP error emerging_edge_gptoss120_pipeline/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:55:29 INFO [DATA] emerging_edge_gptoss120_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+14:55:29 INFO [DATA] emerging_edge_gptoss120_pipeline/2021 | ERROR | records=- clean=- published=- total_ms=-
+14:55:59 ERROR [DATA] HTTP error emerging_edge_gptoss120_pipeline/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:55:59 ERROR [DATA] HTTP error emerging_edge_gptoss120_pipeline/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:55:59 INFO [DATA] emerging_edge_gptoss120_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+14:55:59 INFO [DATA] emerging_edge_gptoss120_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+14:56:29 ERROR [DATA] HTTP error emerging_edge_gptoss120_planner/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:56:29 INFO [DATA] emerging_edge_gptoss120_planner/2020 | ERROR | records=- clean=- published=- total_ms=-
+14:56:29 ERROR [DATA] HTTP error emerging_edge_gptoss120_planner/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:56:29 INFO [DATA] emerging_edge_gptoss120_planner/2021 | ERROR | records=- clean=- published=- total_ms=-
+14:57:10 ERROR [DATA] HTTP error emerging_edge_gptoss120_planner/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+14:57:10 INFO [DATA] emerging_edge_gptoss120_planner/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:02:36 ERROR [DATA] Failed emerging_edge_gptoss_planner/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+15:02:36 INFO [DATA] emerging_edge_gptoss_planner/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:02:36 ERROR [DATA] Failed emerging_edge_gptoss_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+15:02:36 INFO [DATA] emerging_edge_gptoss_planner/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:06:40 ERROR [DATA] Failed emerging_edge_gptoss120_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+15:06:40 INFO [DATA] emerging_edge_gptoss120_planner/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:07:10 ERROR [DATA] HTTP error emerging_edge_gptoss120_p2p/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:07:10 INFO [DATA] emerging_edge_gptoss120_p2p/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:07:20 ERROR [DATA] Failed emerging_edge_gptoss120_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+15:07:20 INFO [DATA] emerging_edge_gptoss120_planner/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:07:35 ERROR [DATA] Failed emerging_edge_gptoss120_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:07:35 INFO [DATA] emerging_edge_gptoss120_p2p/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:07:40 ERROR [DATA] HTTP error emerging_edge_gptoss120_p2p/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:07:40 INFO [DATA] emerging_edge_gptoss120_p2p/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:08:10 ERROR [DATA] HTTP error emerging_edge_qwen_pipeline/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:08:10 INFO [DATA] emerging_edge_qwen_pipeline/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:08:25 ERROR [DATA] Failed emerging_edge_qwen_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:08:25 INFO [DATA] emerging_edge_qwen_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:08:40 ERROR [DATA] HTTP error emerging_edge_qwen_pipeline/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:08:40 INFO [DATA] emerging_edge_qwen_pipeline/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:08:40 ERROR [DATA] Failed emerging_edge_qwen_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:08:40 INFO [DATA] emerging_edge_qwen_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:09:10 ERROR [DATA] HTTP error emerging_edge_qwen_pipeline/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:09:10 INFO [DATA] emerging_edge_qwen_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:09:25 ERROR [DATA] Failed emerging_edge_qwen_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:09:25 INFO [DATA] emerging_edge_qwen_planner/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:09:40 ERROR [DATA] HTTP error emerging_edge_qwen_planner/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:09:40 INFO [DATA] emerging_edge_qwen_planner/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:09:40 ERROR [DATA] Failed emerging_edge_qwen_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:09:40 INFO [DATA] emerging_edge_qwen_planner/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:10:10 ERROR [DATA] HTTP error emerging_edge_qwen_planner/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:10:10 INFO [DATA] emerging_edge_qwen_planner/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:10:10 ERROR [DATA] HTTP error emerging_edge_qwen_planner/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:10:10 INFO [DATA] emerging_edge_qwen_planner/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:10:40 ERROR [DATA] HTTP error emerging_edge_qwen_p2p/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:10:40 INFO [DATA] emerging_edge_qwen_p2p/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:10:40 ERROR [DATA] HTTP error emerging_edge_qwen_p2p/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:10:40 INFO [DATA] emerging_edge_qwen_p2p/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:11:10 ERROR [DATA] HTTP error emerging_edge_qwen_p2p/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:11:10 ERROR [DATA] HTTP error emerging_edge_qwen_p2p/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:11:10 INFO [DATA] emerging_edge_qwen_p2p/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:11:10 INFO [DATA] emerging_edge_qwen_p2p/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:11:40 ERROR [DATA] HTTP error emerging_edge_qwen_p2p/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:11:40 INFO [DATA] emerging_edge_qwen_p2p/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:11:40 ERROR [DATA] HTTP error alpha_reports_gptoss_pipeline/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:11:40 INFO [DATA] alpha_reports_gptoss_pipeline/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:12:10 ERROR [DATA] HTTP error alpha_reports_gptoss_pipeline/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:12:10 INFO [DATA] alpha_reports_gptoss_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:12:25 ERROR [DATA] Failed alpha_reports_gptoss_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:12:25 INFO [DATA] alpha_reports_gptoss_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:12:36 ERROR [DATA] Failed emerging_edge_gptoss120_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+15:12:36 INFO [DATA] emerging_edge_gptoss120_p2p/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:12:36 ERROR [DATA] Failed emerging_edge_gptoss120_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+15:12:36 INFO [DATA] emerging_edge_gptoss120_p2p/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:12:40 ERROR [DATA] HTTP error alpha_reports_gptoss_pipeline/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:12:40 INFO [DATA] alpha_reports_gptoss_pipeline/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:12:40 ERROR [DATA] Failed alpha_reports_gptoss_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:12:40 INFO [DATA] alpha_reports_gptoss_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:13:10 ERROR [DATA] HTTP error alpha_reports_gptoss_planner/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:13:10 INFO [DATA] alpha_reports_gptoss_planner/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:13:10 ERROR [DATA] HTTP error alpha_reports_gptoss_planner/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:13:10 INFO [DATA] alpha_reports_gptoss_planner/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:13:10 ERROR [DATA] HTTP error alpha_reports_gptoss_planner/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:13:10 INFO [DATA] alpha_reports_gptoss_planner/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:13:25 ERROR [DATA] Failed alpha_reports_gptoss_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:13:25 INFO [DATA] alpha_reports_gptoss_planner/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:13:25 ERROR [DATA] Failed alpha_reports_gptoss_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:13:25 INFO [DATA] alpha_reports_gptoss_p2p/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:13:25 ERROR [DATA] Failed alpha_reports_gptoss_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:13:25 INFO [DATA] alpha_reports_gptoss_p2p/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:13:40 ERROR [DATA] HTTP error alpha_reports_gptoss_planner/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:13:40 INFO [DATA] alpha_reports_gptoss_planner/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:13:40 ERROR [DATA] Failed alpha_reports_gptoss_p2p/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:13:40 INFO [DATA] alpha_reports_gptoss_p2p/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:13:40 ERROR [DATA] Failed alpha_reports_gptoss_p2p/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:13:40 INFO [DATA] alpha_reports_gptoss_p2p/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:13:40 ERROR [DATA] Failed alpha_reports_gptoss_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:13:40 INFO [DATA] alpha_reports_gptoss_p2p/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:14:10 ERROR [DATA] HTTP error alpha_reports_gptoss120_pipeline/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:14:10 INFO [DATA] alpha_reports_gptoss120_pipeline/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:14:10 ERROR [DATA] HTTP error alpha_reports_gptoss120_pipeline/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:14:10 INFO [DATA] alpha_reports_gptoss120_pipeline/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:14:10 ERROR [DATA] HTTP error alpha_reports_gptoss120_pipeline/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:14:10 INFO [DATA] alpha_reports_gptoss120_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:14:25 ERROR [DATA] Failed alpha_reports_gptoss120_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:14:25 INFO [DATA] alpha_reports_gptoss120_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:14:25 ERROR [DATA] Failed alpha_reports_gptoss120_planner/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:14:25 INFO [DATA] alpha_reports_gptoss120_planner/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:14:25 ERROR [DATA] Failed alpha_reports_gptoss120_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:14:25 INFO [DATA] alpha_reports_gptoss120_planner/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:14:40 ERROR [DATA] HTTP error alpha_reports_gptoss120_pipeline/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:14:40 INFO [DATA] alpha_reports_gptoss120_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:14:40 ERROR [DATA] Failed alpha_reports_gptoss120_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:14:40 INFO [DATA] alpha_reports_gptoss120_planner/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:14:40 ERROR [DATA] Failed alpha_reports_gptoss120_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:14:40 ERROR [DATA] Failed alpha_reports_gptoss120_planner/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:14:40 INFO [DATA] alpha_reports_gptoss120_planner/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:14:40 INFO [DATA] alpha_reports_gptoss120_planner/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:15:10 ERROR [DATA] HTTP error alpha_reports_gptoss120_p2p/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:15:10 ERROR [DATA] HTTP error alpha_reports_gptoss120_p2p/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:15:10 INFO [DATA] alpha_reports_gptoss120_p2p/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:15:10 INFO [DATA] alpha_reports_gptoss120_p2p/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:15:10 ERROR [DATA] HTTP error alpha_reports_gptoss120_p2p/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:15:10 INFO [DATA] alpha_reports_gptoss120_p2p/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:15:25 ERROR [DATA] Failed alpha_reports_qwen_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:15:25 ERROR [DATA] Failed alpha_reports_gptoss120_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:15:25 ERROR [DATA] Failed alpha_reports_qwen_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:15:25 INFO [DATA] alpha_reports_qwen_pipeline/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:15:25 INFO [DATA] alpha_reports_gptoss120_p2p/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:15:25 INFO [DATA] alpha_reports_qwen_pipeline/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:15:40 ERROR [DATA] HTTP error alpha_reports_gptoss120_p2p/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:15:40 INFO [DATA] alpha_reports_gptoss120_p2p/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:15:40 ERROR [DATA] Failed alpha_reports_qwen_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:15:40 INFO [DATA] alpha_reports_qwen_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:15:40 ERROR [DATA] Failed alpha_reports_qwen_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:15:40 ERROR [DATA] Failed alpha_reports_qwen_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:15:40 INFO [DATA] alpha_reports_qwen_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:15:40 INFO [DATA] alpha_reports_qwen_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:16:10 ERROR [DATA] HTTP error alpha_reports_qwen_planner/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:16:10 ERROR [DATA] HTTP error alpha_reports_qwen_planner/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:16:10 INFO [DATA] alpha_reports_qwen_planner/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:16:10 INFO [DATA] alpha_reports_qwen_planner/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:16:10 ERROR [DATA] HTTP error alpha_reports_qwen_planner/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:16:10 INFO [DATA] alpha_reports_qwen_planner/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:16:10 ERROR [DATA] HTTP error alpha_reports_qwen_planner/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:16:10 INFO [DATA] alpha_reports_qwen_planner/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:16:25 ERROR [DATA] Failed alpha_reports_qwen_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:16:25 ERROR [DATA] Failed alpha_reports_qwen_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:16:25 INFO [DATA] alpha_reports_qwen_planner/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:16:25 INFO [DATA] alpha_reports_qwen_p2p/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:16:25 ERROR [DATA] Failed alpha_reports_qwen_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:16:25 INFO [DATA] alpha_reports_qwen_p2p/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:16:25 ERROR [DATA] Failed alpha_reports_qwen_p2p/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:16:25 INFO [DATA] alpha_reports_qwen_p2p/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:16:40 ERROR [DATA] Failed alpha_reports_qwen_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:16:40 INFO [DATA] alpha_reports_qwen_p2p/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:16:40 ERROR [DATA] Failed alpha_reports_qwen_p2p/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:16:40 ERROR [DATA] Failed snapshotdb_gptoss_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:16:40 INFO [DATA] alpha_reports_qwen_p2p/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:16:40 ERROR [DATA] Failed snapshotdb_gptoss_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:16:40 INFO [DATA] snapshotdb_gptoss_pipeline/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:16:40 INFO [DATA] snapshotdb_gptoss_pipeline/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:17:11 ERROR [DATA] HTTP error snapshotdb_gptoss_planner/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:17:11 INFO [DATA] snapshotdb_gptoss_planner/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:17:11 ERROR [DATA] HTTP error snapshotdb_gptoss_pipeline/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:17:11 INFO [DATA] snapshotdb_gptoss_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:17:14 ERROR [DATA] HTTP error snapshotdb_gptoss_pipeline/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:17:14 INFO [DATA] snapshotdb_gptoss_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:17:26 ERROR [DATA] Failed snapshotdb_gptoss_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:17:26 ERROR [DATA] Failed snapshotdb_gptoss_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:17:26 INFO [DATA] snapshotdb_gptoss_planner/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:17:26 INFO [DATA] snapshotdb_gptoss_planner/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:17:29 ERROR [DATA] Failed snapshotdb_gptoss_planner/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:17:29 INFO [DATA] snapshotdb_gptoss_planner/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:17:41 ERROR [DATA] Failed snapshotdb_gptoss_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:17:41 INFO [DATA] snapshotdb_gptoss_p2p/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:17:41 ERROR [DATA] Failed snapshotdb_gptoss_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:17:41 INFO [DATA] snapshotdb_gptoss_planner/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:17:44 ERROR [DATA] Failed snapshotdb_gptoss_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+15:17:44 INFO [DATA] snapshotdb_gptoss_p2p/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:17:44 ERROR [DATA] HTTP error snapshotdb_gptoss_pipeline/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:17:44 INFO [DATA] snapshotdb_gptoss_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:18:17 ERROR [DATA] HTTP error snapshotdb_gptoss_p2p/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:18:17 INFO [DATA] snapshotdb_gptoss_p2p/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:18:17 ERROR [DATA] HTTP error snapshotdb_gptoss_p2p/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:18:17 INFO [DATA] snapshotdb_gptoss_p2p/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:18:17 ERROR [DATA] HTTP error snapshotdb_gptoss120_pipeline/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)"}
+15:18:17 INFO [DATA] snapshotdb_gptoss120_pipeline/2020 | ERROR | records=- clean=- published=- total_ms=-
+15:18:18 ERROR [DATA] HTTP error snapshotdb_gptoss120_pipeline/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_gptoss120_pipeline_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2022`, status) VALUES (%(supplier_batch_id)s, %(version
+15:18:18 INFO [DATA] snapshotdb_gptoss120_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:18:18 ERROR [DATA] HTTP error snapshotdb_gptoss120_pipeline/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_gptoss120_pipeline_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2023`, status) VALUES (%(supplier_batch_id)s, %(version
+15:18:18 INFO [DATA] snapshotdb_gptoss120_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:18:18 ERROR [DATA] HTTP error snapshotdb_gptoss120_pipeline/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_gptoss120_pipeline_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2024`, status) VALUES (%(supplier_batch_id)s, %(version
+15:18:18 INFO [DATA] snapshotdb_gptoss120_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:18:18 ERROR [DATA] HTTP error snapshotdb_gptoss120_planner/2021: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2021' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_gptoss120_planner_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2021`, status) VALUES (%(supplier_batch_id)s, %(version_
+15:18:18 INFO [DATA] snapshotdb_gptoss120_planner/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:18:18 ERROR [DATA] HTTP error snapshotdb_gptoss120_planner/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_gptoss120_planner_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2022`, status) VALUES (%(supplier_batch_id)s, %(version_
+15:18:18 INFO [DATA] snapshotdb_gptoss120_planner/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:18:18 ERROR [DATA] HTTP error snapshotdb_gptoss120_planner/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_gptoss120_planner_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2023`, status) VALUES (%(supplier_batch_id)s, %(version_
+15:18:18 INFO [DATA] snapshotdb_gptoss120_planner/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:18:18 ERROR [DATA] HTTP error snapshotdb_gptoss120_planner/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_gptoss120_planner_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2024`, status) VALUES (%(supplier_batch_id)s, %(version_
+15:18:18 INFO [DATA] snapshotdb_gptoss120_planner/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:18:33 INFO [DATA] snapshotdb_gptoss120_planner/2020 | DONE | records=453 clean=0 published=0 total_ms=15018
+15:18:33 ERROR [DATA] HTTP error snapshotdb_gptoss120_p2p/2021: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2021' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_gptoss120_p2p_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2021`, status) VALUES (%(supplier_batch_id)s, %(version_id)s
+15:18:33 INFO [DATA] snapshotdb_gptoss120_p2p/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:18:33 ERROR [DATA] HTTP error snapshotdb_gptoss120_p2p/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_gptoss120_p2p_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2022`, status) VALUES (%(supplier_batch_id)s, %(version_id)s
+15:18:33 INFO [DATA] snapshotdb_gptoss120_p2p/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:18:33 ERROR [DATA] HTTP error snapshotdb_gptoss120_p2p/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_gptoss120_p2p_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2023`, status) VALUES (%(supplier_batch_id)s, %(version_id)s
+15:18:33 INFO [DATA] snapshotdb_gptoss120_p2p/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:18:33 ERROR [DATA] HTTP error snapshotdb_gptoss120_p2p/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_gptoss120_p2p_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2024`, status) VALUES (%(supplier_batch_id)s, %(version_id)s
+15:18:33 INFO [DATA] snapshotdb_gptoss120_p2p/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:18:33 INFO [DATA] snapshotdb_gptoss120_p2p/2020 | DONE | records=453 clean=0 published=0 total_ms=15181
+15:18:33 ERROR [DATA] HTTP error snapshotdb_qwen_pipeline/2021: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2021' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_pipeline_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2021`, status) VALUES (%(supplier_batch_id)s, %(version_id)s
+15:18:33 INFO [DATA] snapshotdb_qwen_pipeline/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:18:33 ERROR [DATA] HTTP error snapshotdb_qwen_pipeline/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_pipeline_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2022`, status) VALUES (%(supplier_batch_id)s, %(version_id)s
+15:18:33 INFO [DATA] snapshotdb_qwen_pipeline/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:18:33 ERROR [DATA] HTTP error snapshotdb_qwen_pipeline/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_pipeline_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2023`, status) VALUES (%(supplier_batch_id)s, %(version_id)s
+15:18:33 INFO [DATA] snapshotdb_qwen_pipeline/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:18:33 ERROR [DATA] HTTP error snapshotdb_qwen_pipeline/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_pipeline_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2024`, status) VALUES (%(supplier_batch_id)s, %(version_id)s
+15:18:33 INFO [DATA] snapshotdb_qwen_pipeline/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:18:37 INFO [DATA] snapshotdb_gptoss120_pipeline/2021 | DONE | records=604 clean=0 published=0 total_ms=20057
+15:18:37 ERROR [DATA] HTTP error snapshotdb_qwen_planner/2021: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2021' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_planner_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2021`, status) VALUES (%(supplier_batch_id)s, %(version_id)s,
+15:18:37 INFO [DATA] snapshotdb_qwen_planner/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:18:37 ERROR [DATA] HTTP error snapshotdb_qwen_planner/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_planner_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2022`, status) VALUES (%(supplier_batch_id)s, %(version_id)s,
+15:18:37 INFO [DATA] snapshotdb_qwen_planner/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:18:37 ERROR [DATA] HTTP error snapshotdb_qwen_planner/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_planner_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2023`, status) VALUES (%(supplier_batch_id)s, %(version_id)s,
+15:18:37 INFO [DATA] snapshotdb_qwen_planner/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:18:37 ERROR [DATA] HTTP error snapshotdb_qwen_planner/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_planner_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2024`, status) VALUES (%(supplier_batch_id)s, %(version_id)s,
+15:18:37 INFO [DATA] snapshotdb_qwen_planner/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:18:48 INFO [DATA] snapshotdb_qwen_pipeline/2020 | DONE | records=453 clean=0 published=0 total_ms=14671
+15:18:48 ERROR [DATA] HTTP error snapshotdb_qwen_p2p/2021: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2021' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_p2p_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2021`, status) VALUES (%(supplier_batch_id)s, %(version_id)s, %(s
+15:18:48 INFO [DATA] snapshotdb_qwen_p2p/2021 | ERROR | records=- clean=- published=- total_ms=-
+15:18:48 ERROR [DATA] HTTP error snapshotdb_qwen_p2p/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_p2p_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2022`, status) VALUES (%(supplier_batch_id)s, %(version_id)s, %(s
+15:18:48 INFO [DATA] snapshotdb_qwen_p2p/2022 | ERROR | records=- clean=- published=- total_ms=-
+15:18:48 ERROR [DATA] HTTP error snapshotdb_qwen_p2p/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_p2p_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2023`, status) VALUES (%(supplier_batch_id)s, %(version_id)s, %(s
+15:18:48 INFO [DATA] snapshotdb_qwen_p2p/2023 | ERROR | records=- clean=- published=- total_ms=-
+15:18:48 ERROR [DATA] HTTP error snapshotdb_qwen_p2p/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'field list'\")\n[SQL: INSERT INTO `snapshotdb_qwen_p2p_raw_data` (supplier_batch_id, version_id, `snapshotdb_gcc_financial_data_2024`, status) VALUES (%(supplier_batch_id)s, %(version_id)s, %(s
+15:18:48 INFO [DATA] snapshotdb_qwen_p2p/2024 | ERROR | records=- clean=- published=- total_ms=-
+15:18:52 INFO [DATA] snapshotdb_qwen_p2p/2020 | DONE | records=453 clean=0 published=0 total_ms=14421
+15:18:53 INFO [DATA] snapshotdb_gptoss_p2p/2024 | DONE | records=1106 clean=1106 published=1106 total_ms=68762
+15:18:57 INFO [DATA] snapshotdb_qwen_planner/2020 | DONE | records=453 clean=0 published=0 total_ms=23840
+
+================================================================================
+  Phase AI complete — 405 done, 0 errors, 18 skipped
+================================================================================
+  AI tokens:  in=2,594,993  out=1,406,995  est. cost=$2.7434
+
+================================================================================
+  Phase DATA complete — 223 done, 200 errors, 0 skipped
+================================================================================
+
+  Errors:
+    asialink_gptoss_pipeline/2019: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss_pipeline/2020: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss_pipeline/2021: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss_pipeline/2022: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss_pipeline/2023: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss_pipeline/2024: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss_p2p/2019: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss_p2p/2020: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss_p2p/2021: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss_p2p/2022: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss_p2p/2023: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss_p2p/2024: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_gptoss120_pipeline/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    asialink_gptoss120_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    asialink_gptoss120_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    asialink_gptoss120_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    asialink_gptoss120_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    asialink_gptoss120_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    asialink_qwen_planner/2019: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_qwen_planner/2020: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_qwen_planner/2021: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_qwen_planner/2022: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_qwen_planner/2023: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    asialink_qwen_planner/2024: HTTP 502: {"detail":"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api
+    premium_fundamentals_gptoss120_pipeline/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_pipeline/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_pipeline/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_planner/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_planner/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_planner/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_planner/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_planner/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_p2p/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_p2p/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_p2p/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_p2p/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_p2p/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_gptoss120_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_pipeline/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_pipeline/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_pipeline/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_planner/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_planner/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_planner/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_planner/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_planner/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_p2p/2017: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_p2p/2018: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_p2p/2019: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_p2p/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_p2p/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    premium_fundamentals_qwen_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss_planner/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    emerging_edge_gptoss_p2p/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss_p2p/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss_p2p/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss120_pipeline/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss_p2p/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss120_pipeline/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss120_pipeline/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss120_pipeline/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss120_pipeline/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss120_planner/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss120_planner/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss120_planner/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss_planner/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss120_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss120_p2p/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_gptoss120_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss120_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    emerging_edge_gptoss120_p2p/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_qwen_pipeline/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_qwen_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    emerging_edge_qwen_pipeline/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_qwen_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    emerging_edge_qwen_pipeline/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_qwen_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    emerging_edge_qwen_planner/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_qwen_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    emerging_edge_qwen_planner/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_qwen_planner/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_qwen_p2p/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_qwen_p2p/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_qwen_p2p/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_qwen_p2p/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    emerging_edge_qwen_p2p/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss_pipeline/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss_pipeline/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    emerging_edge_gptoss120_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    emerging_edge_gptoss120_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=600)
+    alpha_reports_gptoss_pipeline/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss_planner/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss_planner/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss_planner/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss_planner/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss_p2p/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss_p2p/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss120_pipeline/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss120_pipeline/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss120_pipeline/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss120_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss120_planner/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss120_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss120_pipeline/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss120_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss120_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss120_planner/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss120_p2p/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss120_p2p/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_gptoss120_p2p/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_qwen_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss120_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_qwen_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_gptoss120_p2p/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_qwen_pipeline/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_qwen_pipeline/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_qwen_pipeline/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_qwen_planner/2021: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_qwen_planner/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_qwen_planner/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_qwen_planner/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    alpha_reports_qwen_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_qwen_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_qwen_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_qwen_p2p/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_qwen_p2p/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    alpha_reports_qwen_p2p/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    snapshotdb_gptoss_pipeline/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    snapshotdb_gptoss_pipeline/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    snapshotdb_gptoss_planner/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    snapshotdb_gptoss_pipeline/2024: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    snapshotdb_gptoss_pipeline/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    snapshotdb_gptoss_planner/2022: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    snapshotdb_gptoss_planner/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    snapshotdb_gptoss_planner/2023: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    snapshotdb_gptoss_p2p/2020: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    snapshotdb_gptoss_planner/2024: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    snapshotdb_gptoss_p2p/2021: HTTPConnectionPool(host='localhost', port=8004): Read timed out. (read timeout=15)
+    snapshotdb_gptoss_pipeline/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    snapshotdb_gptoss_p2p/2023: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    snapshotdb_gptoss_p2p/2022: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t15:18:57 INFO Data results saved: /Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/scripts/phase2_data_20261015_064744.json
+15:18:57 INFO Combined results saved: /Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/scripts/phase2_run_all_20261015_064744.json
+
+    snapshotdb_gptoss120_pipeline/2020: HTTP 500: {"detail":"QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on t
+    snapshotdb_gptoss120_pipeline/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'fie
+    snapshotdb_gptoss120_pipeline/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'fie
+    snapshotdb_gptoss120_pipeline/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'fie
+    snapshotdb_gptoss120_planner/2021: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2021' in 'fie
+    snapshotdb_gptoss120_planner/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'fie
+    snapshotdb_gptoss120_planner/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'fie
+    snapshotdb_gptoss120_planner/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'fie
+    snapshotdb_gptoss120_p2p/2021: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2021' in 'fie
+    snapshotdb_gptoss120_p2p/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'fie
+    snapshotdb_gptoss120_p2p/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'fie
+    snapshotdb_gptoss120_p2p/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'fie
+    snapshotdb_qwen_pipeline/2021: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2021' in 'fie
+    snapshotdb_qwen_pipeline/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'fie
+    snapshotdb_qwen_pipeline/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'fie
+    snapshotdb_qwen_pipeline/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'fie
+    snapshotdb_qwen_planner/2021: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2021' in 'fie
+    snapshotdb_qwen_planner/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'fie
+    snapshotdb_qwen_planner/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'fie
+    snapshotdb_qwen_planner/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'fie
+    snapshotdb_qwen_p2p/2021: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2021' in 'fie
+    snapshotdb_qwen_p2p/2022: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2022' in 'fie
+    snapshotdb_qwen_p2p/2023: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2023' in 'fie
+    snapshotdb_qwen_p2p/2024: HTTP 500: {"detail":"(pymysql.err.OperationalError) (1054, \"Unknown column 'snapshotdb_gcc_financial_data_2024' in 'fie
+=== FULL RUN END Thu Oct 15 15:18:57 +0530 2026 ===

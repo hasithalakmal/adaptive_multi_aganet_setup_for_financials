@@ -1,0 +1,70 @@
+=== RESET Wed Oct 14 23:04:22 +0530 2026 ===
+Connected to MySQL (root).
+
+[FM] Clearing file manager data...
+  → Truncated supplier_batch_output
+  → Truncated supplier_batch_input
+  → Truncated supplier_batch
+  → Truncated suppliers
+
+[FA] Clearing financial API data...
+  → Truncated balance_sheet
+  → Truncated cash_flow_statement
+  → Truncated companies
+  → Truncated company_metrics
+  → Truncated financial_periods
+  → Truncated income_statement
+  → Truncated ingestion_batches
+
+[DP] Clearing data processor data...
+  Found 0 dynamic supplier tables to drop
+  → Truncated ai_execution_log
+  → Truncated batch_execution_audit
+  → Truncated supplier_batch
+  → Truncated suppliers
+  → Truncated supplier_rule_params
+  → Truncated supplier_rule_association
+  → Truncated supplier_field_mapping
+
+Reset complete.
+  Preserved: validation rules, transformation rules, supplier_ground_truth
+
+Next steps:
+  python scripts/phase2_run.py --phase ai --test      # AI ingestion with sampled data
+  python scripts/phase2_run.py --phase data --test    # Data processing
+  python scripts/phase2_run.py --phase all            # Full run with generated data
+
+=== FULL RUN START Wed Oct 14 23:04:23 +0530 2026 ===
+23:04:23 INFO Data directory: /Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled
+23:04:23 INFO Model filter: ['gptoss', 'gptoss120', 'qwen']
+23:04:23 INFO Total work items: 423 | phase=all | dry_run=False
+23:04:23 INFO 
+=== Phase A: AI Ingestion ===
+23:04:23 INFO Strategy: model groups run in parallel; within each group, serial to limit API load
+23:04:33 INFO [AI] quantfeed_qwen_pipeline/2018 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=10201
+23:04:33 INFO [AI] quantfeed_gptoss_pipeline/2018 | DONE | tokens_in=7000 tokens_out=4770 cost=$0.0020 rules=8 total_ms=10206
+23:04:43 INFO [AI] quantfeed_gptoss120_pipeline/2018 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=20210
+23:04:43 INFO [AI] quantfeed_gptoss_pipeline/2019 | DONE | tokens_in=10027 tokens_out=5707 cost=$0.0025 rules=6 total_ms=10161
+23:04:43 INFO [AI] quantfeed_qwen_pipeline/2019 | DONE | tokens_in=6752 tokens_out=2956 cost=$0.0172 rules=12 total_ms=10164
+23:04:53 INFO [AI] quantfeed_gptoss_pipeline/2020 | DONE | tokens_in=7416 tokens_out=4249 cost=$0.0018 rules=6 total_ms=10120
+23:04:53 INFO [AI] quantfeed_qwen_pipeline/2020 | DONE | tokens_in=7576 tokens_out=3886 cost=$0.0216 rules=11 total_ms=10120
+23:05:03 INFO [AI] quantfeed_gptoss120_pipeline/2019 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=20108
+23:05:04 INFO [AI] quantfeed_qwen_pipeline/2021 | DONE | tokens_in=6790 tokens_out=3002 cost=$0.0174 rules=10 total_ms=10170
+23:05:04 INFO [AI] quantfeed_gptoss_pipeline/2021 | DONE | tokens_in=5904 tokens_out=3289 cost=$0.0014 rules=7 total_ms=10170
+23:05:14 INFO [AI] quantfeed_gptoss_pipeline/2022 | DONE | tokens_in=5908 tokens_out=2472 cost=$0.0012 rules=8 total_ms=10165
+23:05:23 INFO [AI] quantfeed_gptoss120_pipeline/2020 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=20154
+23:05:24 INFO [AI] quantfeed_qwen_pipeline/2022 | DONE | tokens_in=8349 tokens_out=6224 cost=$0.0316 rules=28 total_ms=20178
+23:05:24 INFO [AI] quantfeed_gptoss_pipeline/2023 | DONE | tokens_in=5613 tokens_out=3139 cost=$0.0014 rules=8 total_ms=10156
+23:05:34 INFO [AI] quantfeed_qwen_pipeline/2023 | DONE | tokens_in=6462 tokens_out=2466 cost=$0.0150 rules=9 total_ms=10130
+23:05:34 INFO [AI] quantfeed_gptoss_pipeline/2024 | DONE | tokens_in=5545 tokens_out=2640 cost=$0.0012 rules=6 total_ms=10107
+23:05:44 INFO [AI] quantfeed_gptoss120_pipeline/2021 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=20161
+23:05:54 INFO [AI] quantfeed_qwen_pipeline/2024 | DONE | tokens_in=7081 tokens_out=4504 cost=$0.0237 rules=12 total_ms=20138
+23:05:54 INFO [AI] northstar_gptoss_pipeline/2019 | DONE | tokens_in=10303 tokens_out=5526 cost=$0.0024 rules=8 total_ms=20113
+23:06:04 INFO [AI] quantfeed_gptoss120_pipeline/2022 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=20154
+23:06:04 INFO [AI] northstar_qwen_pipeline/2019 | DONE | tokens_in=4090 tokens_out=1061 cost=$0.0075 rules=11 total_ms=10137
+23:06:04 INFO [AI] northstar_gptoss_pipeline/2020 | DONE | tokens_in=4722 tokens_out=2960 cost=$0.0012 rules=29 total_ms=10092
+23:06:14 INFO [AI] northstar_qwen_pipeline/2020 | DONE | tokens_in=5913 tokens_out=2615 cost=$0.0152 rules=12 total_ms=10100
+23:06:14 INFO [AI] northstar_gptoss_pipeline/2021 | DONE | tokens_in=5021 tokens_out=2179 cost=$0.0010 rules=8 total_ms=10089
+23:06:24 INFO [AI] quantfeed_gptoss120_pipeline/2023 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=20196
+23:06:24 INFO [AI] northstar_qwen_pipeline/2021 | FAILED | tokens_in=- tokens_out=- cost=$0.0000 rules=- total_ms=10108
+23:06:24 INFO [AI] northstar_gptoss_pipeline/2022 | DONE | tokens_in=5392 tokens_out=2575 cost=$0.0012 rules=6 total_ms=10116

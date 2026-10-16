@@ -1,0 +1,1 @@
+def process(total_assets, cash_and_equivalents):\n    if total_assets is None or cash_and_equivalents is None:\n        return {\"valid\": False, \"description\": \"Missing value\"}\n    valid = total_assets >= cash_and_equivalents\n    desc = \"OK\" if valid else \"Total Assets < Cash and Equivalents\"\n    return {\"valid\": valid, \"description\": desc}

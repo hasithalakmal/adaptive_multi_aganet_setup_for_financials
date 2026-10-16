@@ -1,0 +1,1 @@
+def process(*args):\n    inventory_m_usd, receivables_m_usd, current_assets_m_usd = args\n    valid = (inventory_m_usd + receivables_m_usd) <= current_assets_m_usd\n    return {\"valid\": valid, \"description\": f\"Sum of inventory_m_usd ({inventory_m_usd}) and receivables_m_usd ({receivables_m_usd}) should be <= current_assets_m_usd ({current_assets_m_usd})\"}

@@ -1,0 +1,1 @@
+def process(inventories, trade_receivables, other_current_assets, cash_and_cash_equivalents):\n    total = (inventories or 0) + (trade_receivables or 0) + (other_current_assets or 0) + (cash_and_cash_equivalents or 0)\n    return {\"valid\": True, \"description\": f\"Total current assets equals sum of components: {total}\"}

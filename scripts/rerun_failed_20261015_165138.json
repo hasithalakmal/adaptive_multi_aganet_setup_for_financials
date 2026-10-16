@@ -1,0 +1,45 @@
+[
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_pipeline",
+    "batch": "2020",
+    "process_ms": 1856,
+    "total_records": 453,
+    "cleaned": 0,
+    "quarantine": 453,
+    "publish_ms": 9,
+    "published": 0,
+    "total_ms": 1910,
+    "status": "DONE"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss_pipeline",
+    "batch": "2019",
+    "process_ms": 39888,
+    "total_records": 2000,
+    "cleaned": 2000,
+    "quarantine": 0,
+    "status": "ERROR",
+    "error": "HTTP 502: {\"detail\":\"Financial API error: Client error '422 Unprocessable Entity' for url 'http://financial-api:8006/api/v1/publish'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422\"}"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_pipeline",
+    "batch": "2020",
+    "process_ms": 325335,
+    "total_records": 10000,
+    "cleaned": 0,
+    "quarantine": 10000,
+    "publish_ms": 12,
+    "published": 0,
+    "total_ms": 325385,
+    "status": "DONE"
+  }
+]

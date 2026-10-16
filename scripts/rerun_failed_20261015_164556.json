@@ -1,0 +1,1602 @@
+[
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss_pipeline",
+    "batch": "2019",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_p2p",
+    "base_supplier": "asialink",
+    "combo": "gptoss_p2p",
+    "batch": "2019",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_p2p",
+    "base_supplier": "asialink",
+    "combo": "gptoss_p2p",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_p2p",
+    "base_supplier": "asialink",
+    "combo": "gptoss_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_p2p",
+    "base_supplier": "asialink",
+    "combo": "gptoss_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_p2p",
+    "base_supplier": "asialink",
+    "combo": "gptoss_p2p",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_p2p",
+    "base_supplier": "asialink",
+    "combo": "gptoss_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss120_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss120_pipeline",
+    "batch": "2019",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss120_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss120_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss120_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss120_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss120_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss120_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss120_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss120_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss120_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss120_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_qwen_planner",
+    "base_supplier": "asialink",
+    "combo": "qwen_planner",
+    "batch": "2019",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_qwen_planner",
+    "base_supplier": "asialink",
+    "combo": "qwen_planner",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_qwen_planner",
+    "base_supplier": "asialink",
+    "combo": "qwen_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_qwen_planner",
+    "base_supplier": "asialink",
+    "combo": "qwen_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_qwen_planner",
+    "base_supplier": "asialink",
+    "combo": "qwen_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "asialink_qwen_planner",
+    "base_supplier": "asialink",
+    "combo": "qwen_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_pipeline",
+    "batch": "2018",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_pipeline",
+    "batch": "2017",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_pipeline",
+    "batch": "2019",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_planner",
+    "batch": "2017",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_planner",
+    "batch": "2018",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_planner",
+    "batch": "2019",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_planner",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_p2p",
+    "batch": "2018",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_p2p",
+    "batch": "2017",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_p2p",
+    "batch": "2019",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_p2p",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_gptoss120_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "gptoss120_p2p",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_pipeline",
+    "batch": "2018",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_pipeline",
+    "batch": "2017",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_pipeline",
+    "batch": "2019",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_pipeline",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_planner",
+    "batch": "2018",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_planner",
+    "batch": "2017",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_planner",
+    "batch": "2019",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_planner",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_planner",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_p2p",
+    "batch": "2018",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_p2p",
+    "batch": "2017",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_p2p",
+    "batch": "2019",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_p2p",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_p2p",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "premium_fundamentals_qwen_p2p",
+    "base_supplier": "premium_fundamentals",
+    "combo": "qwen_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_planner",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_p2p",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_p2p",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_planner",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_p2p",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_pipeline",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_planner",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_planner",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_p2p",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_qwen_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "qwen_p2p",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "emerging_edge_gptoss120_p2p",
+    "base_supplier": "emerging_edge",
+    "combo": "gptoss120_p2p",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_planner",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_p2p",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss_p2p",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_planner",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_p2p",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_p2p",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_gptoss120_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "gptoss120_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_pipeline",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_planner",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_planner",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_p2p",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_p2p",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "alpha_reports_qwen_p2p",
+    "base_supplier": "alpha_reports",
+    "combo": "qwen_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_planner",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_p2p",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_pipeline",
+    "batch": "2020",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_gptoss120_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "gptoss120_p2p",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_pipeline",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_pipeline",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_pipeline",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_pipeline",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_pipeline",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_planner",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_planner",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_planner",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_planner",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_planner",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_p2p",
+    "batch": "2022",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_p2p",
+    "batch": "2021",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_p2p",
+    "batch": "2023",
+    "status": "DRY_RUN"
+  },
+  {
+    "phase": "data",
+    "supplier": "snapshotdb_qwen_p2p",
+    "base_supplier": "snapshotdb",
+    "combo": "qwen_p2p",
+    "batch": "2024",
+    "status": "DRY_RUN"
+  }
+]

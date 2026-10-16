@@ -1,0 +1,17 @@
+[
+  {
+    "phase": "data",
+    "supplier": "asialink_gptoss_pipeline",
+    "base_supplier": "asialink",
+    "combo": "gptoss_pipeline",
+    "batch": "2019",
+    "process_ms": 28311,
+    "total_records": 2000,
+    "cleaned": 2000,
+    "quarantine": 0,
+    "publish_ms": 187,
+    "published": 2000,
+    "total_ms": 28546,
+    "status": "DONE"
+  }
+]

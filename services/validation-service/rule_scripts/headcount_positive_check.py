@@ -1,0 +1,5 @@
+def process(*args):
+    headcount=args[0] if args else None
+    valid=isinstance(headcount,int) and headcount>0
+    desc='headcount must be a positive integer' if not valid else 'valid'
+    return {'valid':valid,'description':desc}

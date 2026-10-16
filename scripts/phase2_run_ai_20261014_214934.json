@@ -1,0 +1,72 @@
+[
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_gptoss_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "gptoss_pipeline",
+    "batch": "2020",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2020.csv",
+    "version_id": 1,
+    "dp_batch_id": 1,
+    "ai_status": "FAILED",
+    "total_ms": 10166,
+    "status": "FAILED",
+    "error": "RuleWriterAgent failed: Could not extract JSON from response: {\"filename\":\"country_iso_code_check.py\",\"code\":\"def process(*args):\\n    country_iso = args[0] if args else None\\n    valid = False\\n    desc = \\\"\\\"\\n    if isinstance(country_iso, str) and len(country_iso.strip()) == 3:\\n        code = country_iso.strip().upper()\\n        if code in _ISO_CODES:\\n            valid = True\\n            desc = \\\"Valid ISO country code\\\"\\n        else:\\n            de"
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_gptoss_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "gptoss_pipeline",
+    "batch": "2021",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2021.csv",
+    "version_id": 1,
+    "dp_batch_id": 2,
+    "ai_status": "FAILED",
+    "total_ms": 10145,
+    "status": "FAILED",
+    "error": "RuleWriterAgent failed: Could not extract JSON from response: {\"filename\":\"country_iso_check.py\",\"code\":\"def process(*args):\\n    country_iso = args[0] if len(args) > 0 else None\\n    iso_codes = set(['AF','AX','AL','DZ','AS','AD','AO','AI','AQ','AG','AR','AM','AW','AU','AT','AZ','BS','BH','BD','BB','BY','BE','BZ','BJ"
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_gptoss_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "gptoss_pipeline",
+    "batch": "2022",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2022.csv",
+    "version_id": 1,
+    "dp_batch_id": 3,
+    "ai_status": "FAILED",
+    "total_ms": 10100,
+    "status": "FAILED",
+    "error": "RuleWriterAgent failed: Could not extract JSON from response: "
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_gptoss_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "gptoss_pipeline",
+    "batch": "2023",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2023.csv",
+    "version_id": 1,
+    "dp_batch_id": 4,
+    "ai_status": "FAILED",
+    "total_ms": 10179,
+    "status": "FAILED",
+    "error": "RuleWriterAgent failed: Could not extract JSON from response: {\"filename\":\"reporting_period_format_check.py\",\"code\":\"def process(*args):\\n    reporting_period = args[0] if args else None\\n    import re\\n    pattern = r'^\\\\\\\\d{4}-(?:0[1-9]|1[0-2]|Q[1-4])$'\\n    if reporting_period is None:\\n        return {'valid': False, 'description': 'Reporting period missing.'}\\n    if re.match(pattern, reporting_period):\\n        return {'valid': True, 'description': 'Va"
+  },
+  {
+    "phase": "ai",
+    "supplier": "eurometrics_gptoss_pipeline",
+    "base_supplier": "eurometrics",
+    "combo": "gptoss_pipeline",
+    "batch": "2024",
+    "file": "/Users/hasithagamage/Hasitha/Personal/MSC/GIT/adaptive_multi_aganet_setup_for_financials/raw_data/sampled/eurometrics/eurometrics_2024.csv",
+    "version_id": 1,
+    "dp_batch_id": 5,
+    "ai_status": "FAILED",
+    "total_ms": 10107,
+    "status": "FAILED",
+    "error": "RuleMapperAgent failed: Could not extract JSON from response: "
+  }
+]

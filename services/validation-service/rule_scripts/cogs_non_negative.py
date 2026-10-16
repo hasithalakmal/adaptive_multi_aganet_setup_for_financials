@@ -1,0 +1,1 @@
+def process(cogs_m_usd):\n    val = float(cogs_m_usd) if cogs_m_usd is not None else 0.0\n    is_ok = val >= 0\n    desc = 'COGS must be non-negative.' if not is_ok else 'COGS is non-negative.'\n    return {\"valid\": is_ok, \"description\": desc}
