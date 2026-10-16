@@ -7,8 +7,10 @@ from __future__ import annotations
 from datetime import datetime
 from typing import List, Optional
 
+import re
+
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -18,8 +20,37 @@ router = APIRouter()
 
 # ── Pydantic models ────────────────────────────────────────────────────────────
 
+# Values arriving from the Data Processor are strings pulled from varchar columns.
+# Empty / null-ish tokens and formatted numbers (commas, $, %) would otherwise fail
+# Pydantic coercion on the typed fields and 422 the whole batch, so normalise first.
+_NULL_TOKENS = {"", "N/A", "NA", "NULL", "NONE", "NAN", "-", "--"}
+# The only string-typed fields; everything else is numeric (float / int).
+_STRING_FIELDS = {
+    "ticker", "company_name", "sector", "sub_sector", "country", "exchange",
+    "currency", "listing_status", "fiscal_year_end", "period_type",
+}
+
 
 class NormalizedRecord(BaseModel):
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def _normalise_scalar(cls, v, info):
+        """Make validation total: no single bad value should 422 the whole batch.
+        Empty/null tokens → None. Numeric fields are coerced; unparseable text → None
+        (strings arrive from varchar columns, sometimes malformed, esp. OCR data)."""
+        if isinstance(v, str):
+            s = v.strip()
+            if s == "" or s.upper() in _NULL_TOKENS:
+                return None
+            if info.field_name not in _STRING_FIELDS:
+                cleaned = s.replace(",", "").replace("$", "").replace("%", "").strip()
+                try:
+                    return float(cleaned)
+                except ValueError:
+                    return None  # text in a numeric field → drop the value
+        return v
+
     # Company fields
     ticker: Optional[str] = None
     company_name: Optional[str] = None
@@ -33,7 +64,7 @@ class NormalizedRecord(BaseModel):
     # Period fields
     fiscal_year: Optional[int] = None
     fiscal_year_end: Optional[str] = None  # "YYYY-MM-DD"
-    period_type: str = "ANNUAL"
+    period_type: Optional[str] = "ANNUAL"
 
     # Income statement
     revenue: Optional[float] = None

@@ -23,6 +23,29 @@ def _table_exists(engine: Engine, table_name: str) -> bool:
         return result.scalar() > 0
 
 
+def _reconcile_columns(engine: Engine, table_name: str, df: pd.DataFrame, data_columns: list) -> None:
+    """Add any data columns present in df but missing from an existing table.
+
+    Handles schema drift across batches of the same supplier — e.g. snapshotdb's
+    OCR produces a year-suffixed column name per batch, so a table created from one
+    year must gain the other years' columns rather than rejecting the INSERT.
+    """
+    with engine.connect() as conn:
+        existing = {
+            r[0] for r in conn.execute(
+                text("SELECT column_name FROM information_schema.columns "
+                     "WHERE table_schema = DATABASE() AND table_name = :t"),
+                {"t": table_name},
+            )
+        }
+        for c in data_columns:
+            if c not in existing:
+                conn.execute(text(
+                    f"ALTER TABLE `{table_name}` ADD COLUMN `{c}` {_column_type(df, c)} DEFAULT NULL"
+                ))
+        conn.commit()
+
+
 def create_supplier_tables(supplier_name: str, df: pd.DataFrame, engine: Engine) -> dict:
     created = []
     existed = []
@@ -114,5 +137,10 @@ def create_supplier_tables(supplier_name: str, df: pd.DataFrame, engine: Engine)
         existed.append(error_table)
     else:
         created.append(error_table)
+
+    # Reconcile data columns on the three data tables in case the table pre-existed
+    # from a batch whose columns differ (schema drift, e.g. snapshotdb OCR).
+    for tbl in (raw_table, clean_table, quarantine_table):
+        _reconcile_columns(engine, tbl, df, data_columns)
 
     return {"tables_created": created, "tables_already_existed": existed}

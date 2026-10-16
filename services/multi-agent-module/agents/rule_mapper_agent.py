@@ -4,31 +4,20 @@ recommends which rules to apply to which columns and in what order.
 Output: JSON list of rule mappings.
 """
 import json
-from llm_clients.base_client import BaseLLMClient
+from llm_clients.base_client import BaseLLMClient, LLMResponse
+from agents.utils import complete_json
 
 SYSTEM_PROMPT = """You are a financial data quality expert.
-Given a CSV schema and a list of available validation rules and transformation rules,
-recommend which rules should be applied to which columns.
-
-Return ONLY valid JSON in this exact structure:
-{
-  "rule_mappings": [
-    {
-      "index": 1,
-      "type": "TRANSFORM|VALIDATE",
-      "rule_key": "the_rule_key_name",
-      "input_fields": ["column_name"],
-      "output_fields": ["column_name"],
-      "reason": "brief reason"
-    }
-  ]
-}
-Order by recommended execution index. Return only rules that clearly apply."""
+Map CSV columns to validation/transformation rules. Be concise.
+Return ONLY compact JSON (no whitespace):
+{"rule_mappings":[{"index":1,"type":"VALIDATE","rule_key":"key","input_fields":["col"],"output_fields":["col"]}]}
+Only include rules that clearly apply. No explanation."""
 
 
 class RuleMapperAgent:
     def __init__(self, llm: BaseLLMClient):
         self._llm = llm
+        self.last_response: LLMResponse = None
 
     def run(self, schema: dict, available_rules: list, available_transforms: list) -> dict:
         user_message = (
@@ -37,12 +26,9 @@ class RuleMapperAgent:
             f"Available Transformation Rules:\n{json.dumps(available_transforms, indent=2)}\n\n"
             "Recommend which rules to apply and in what order."
         )
-        raw = self._llm.complete(SYSTEM_PROMPT, user_message)
         try:
-            return json.loads(raw)
-        except json.JSONDecodeError:
-            import re
-            match = re.search(r"```(?:json)?\s*([\s\S]+?)```", raw)
-            if match:
-                return json.loads(match.group(1))
-            raise ValueError(f"RuleMapperAgent returned non-JSON output: {raw[:200]}")
+            resp, data = complete_json(self._llm, SYSTEM_PROMPT, user_message)
+            self.last_response = resp
+            return data
+        except ValueError as e:
+            raise ValueError(f"RuleMapperAgent failed: {e}")

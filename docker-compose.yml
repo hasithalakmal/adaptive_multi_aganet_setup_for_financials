@@ -103,6 +103,36 @@ services:
       transformation-service:
         condition: service_started
 
+  # ─── Ollama (Local LLM — llama3.1:8b) ────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: esu_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: "24h"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:11434/api/tags || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # pulls model on first start (runs once, exits 0 afterwards)
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: esu_ollama_init
+    restart: "no"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "llama3.1:8b"]
+
   # ─── Multi-Agent Module (Silver Zone) ─────────────────────────────────────
   multi-agent-module:
     build:
@@ -117,18 +147,23 @@ services:
       COMMUNICATION_METHOD: ${COMMUNICATION_METHOD:-pipeline}
       CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1:8b}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
-      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
       FILE_MANAGER_URL: http://file-manager:8001
       DATA_PROCESSOR_URL: http://data-processor:8004
       VALIDATION_SERVICE_URL: http://validation-service:8002
       TRANSFORMATION_SERVICE_URL: http://transformation-service:8003
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${MYSQL_USER:-esu_user}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-esu_pass}
       PORT: 8005
     depends_on:
       - file-manager
       - validation-service
       - transformation-service
+      - ollama
 
   # ─── Financial API (Gold Zone) ─────────────────────────────────────────────
   financial-api:
@@ -171,3 +206,4 @@ services:
 volumes:
   mysql_data:
   file_store:
+  ollama_data:

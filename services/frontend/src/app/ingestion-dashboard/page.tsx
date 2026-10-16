@@ -109,10 +109,25 @@ const SUPPLIER_COLORS: Record<string, string> = {
 };
 const YEAR_COLORS = ["#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EF4444", "#06B6D4", "#F97316"];
 const YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024];
-const PROFILES = ["phase1", "default"];
+const PROFILES = ["phase2", "phase1", "default"];
+
+// Combo supplier codes are `<base>_<model>_<pattern>`. Ground truth is keyed by the
+// base supplier, so strip the model+pattern suffix to join them.
+const MODEL_CODES = ["gptoss120", "gptoss", "qwen", "ollama", "claude"];
+const PATTERN_CODES = ["pipeline", "planner", "p2p"];
+
+function baseSupplierCode(code: string): string {
+  const parts = code.split("_");
+  const pat = parts[parts.length - 1];
+  const mod = parts[parts.length - 2];
+  if (PATTERN_CODES.includes(pat) && MODEL_CODES.includes(mod)) {
+    return parts.slice(0, -2).join("_");
+  }
+  return code;
+}
 
 function getSupplierColor(s: string, i: number) {
-  return SUPPLIER_COLORS[s] ?? YEAR_COLORS[i % YEAR_COLORS.length];
+  return SUPPLIER_COLORS[baseSupplierCode(s)] ?? SUPPLIER_COLORS[s] ?? YEAR_COLORS[i % YEAR_COLORS.length];
 }
 
 // ── Accuracy calculation ───────────────────────────────────────────────────────
@@ -315,7 +330,7 @@ function PerBatchTPFNChart({
   const data: { label: string; TP: number; TN: number; FP: number; FN: number }[] = [];
 
   for (const stat of supplierStats) {
-    const gt = gtMap[stat.supplier_code];
+    const gt = gtMap[baseSupplierCode(stat.supplier_code)];
     if (!gt) continue;
     for (const b of stat.batches.sort((a, c) => (a.batch_year ?? 0) - (c.batch_year ?? 0))) {
       const total = b.clean_count + b.quarantine_count;
@@ -464,7 +479,7 @@ function SupplierDetailTable({ stats, groundTruth, accuracyRows, onSelect }: {
   const gtMap = Object.fromEntries(groundTruth.map((g) => [g.supplier_code, g]));
   const accMap = Object.fromEntries(accuracyRows.map((r) => [r.supplier_code, r]));
 
-  const merged = stats.map((s) => ({ ...s, gt: gtMap[s.supplier_code], acc: accMap[s.supplier_code] }));
+  const merged = stats.map((s) => ({ ...s, gt: gtMap[baseSupplierCode(s.supplier_code)], acc: accMap[s.supplier_code] }));
 
   function toggle(col: string) {
     if (sortCol === col) setSortDir((d) => (d === "asc" ? "desc" : "asc"));
@@ -846,7 +861,7 @@ function GroundTruthTab({ accuracyRows }: { accuracyRows: AccuracyRow[] }) {
 type TabKey = "overview" | "accuracy" | "timing" | "ground-truth";
 
 export default function IngestionDashboardPage() {
-  const [profile, setProfile] = useState("phase1");
+  const [profile, setProfile] = useState("phase2");
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<TabKey>("overview");
 
@@ -894,10 +909,12 @@ export default function IngestionDashboardPage() {
 
   const supplierCodes = Array.from(new Set(supplierStats.map((s) => s.supplier_code)));
 
-  const accuracyRows: AccuracyRow[] = groundTruth.flatMap((gt) => {
-    const stat = supplierStats.find((s) => s.supplier_code === gt.supplier_code);
-    if (!stat) return [];
-    return [calcAccuracy(gt, stat)];
+  // One accuracy row per supplier-combo, joined to its base supplier's ground truth.
+  const gtByBase = Object.fromEntries(groundTruth.map((g) => [g.supplier_code, g]));
+  const accuracyRows: AccuracyRow[] = supplierStats.flatMap((stat) => {
+    const gt = gtByBase[baseSupplierCode(stat.supplier_code)];
+    if (!gt) return [];
+    return [{ ...calcAccuracy(gt, stat), supplier_code: stat.supplier_code }];
   });
 
   const totalClean = supplierStats.reduce((a, s) => a + s.total_clean, 0);

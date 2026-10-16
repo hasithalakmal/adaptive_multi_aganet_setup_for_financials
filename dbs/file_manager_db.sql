@@ -112,7 +112,7 @@ DROP TABLE IF EXISTS `suppliers`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `suppliers` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `supplier_code` varchar(45) NOT NULL,
+  `supplier_code` varchar(150) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `supplier_code_UNIQUE` (`supplier_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

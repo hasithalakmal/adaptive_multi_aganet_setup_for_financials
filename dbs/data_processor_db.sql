@@ -240,7 +240,8 @@ DROP TABLE IF EXISTS `suppliers`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `suppliers` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `supplier_code` varchar(45) NOT NULL,
+  `supplier_code` varchar(150) NOT NULL,
+  `base_supplier_code` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `supplier_code_UNIQUE` (`supplier_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -269,7 +270,7 @@ UNLOCK TABLES;
 -- ── Supplier field → Gold Zone field mapping (populated during phase1 seeding) ─
 CREATE TABLE IF NOT EXISTS `supplier_field_mapping` (
   `id`              INT NOT NULL AUTO_INCREMENT,
-  `supplier_code`   VARCHAR(100) NOT NULL,
+  `supplier_code`   VARCHAR(150) NOT NULL,
   `supplier_field`  VARCHAR(255) NOT NULL,
   `gold_zone_table` ENUM('companies','income_statement','balance_sheet','cash_flow_statement','company_metrics') NOT NULL,
   `gold_zone_field` VARCHAR(100) NOT NULL,
@@ -286,6 +287,8 @@ CREATE TABLE IF NOT EXISTS `batch_execution_audit` (
   `supplier_batch_id` INT NOT NULL,
   `version_id`        INT NOT NULL DEFAULT 1,
   `profile_name`      VARCHAR(100) DEFAULT NULL,
+  `ai_model`          VARCHAR(50) DEFAULT NULL,
+  `communication_pattern` VARCHAR(20) DEFAULT NULL,
   `step_name`         VARCHAR(100) NOT NULL,
   `step_status`       ENUM('STARTED','COMPLETED','FAILED') NOT NULL DEFAULT 'STARTED',
   `records_in`        INT DEFAULT NULL,
@@ -299,4 +302,41 @@ CREATE TABLE IF NOT EXISTS `batch_execution_audit` (
   PRIMARY KEY (`id`),
   KEY `idx_batch_version` (`supplier_batch_id`, `version_id`),
   KEY `idx_profile`       (`profile_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ── AI execution log — token/cost/timing per agent call ──────────────────────
+CREATE TABLE IF NOT EXISTS `ai_execution_log` (
+  `id`                       INT NOT NULL AUTO_INCREMENT,
+  `supplier_code`             VARCHAR(150) NOT NULL,
+  `supplier_batch_id`         INT DEFAULT NULL,
+  `ai_model`                  VARCHAR(50) NOT NULL,
+  `communication_pattern`     VARCHAR(20) NOT NULL,
+  `agent_name`                VARCHAR(50) DEFAULT NULL,
+  `tokens_in`                 INT DEFAULT 0,
+  `tokens_out`                INT DEFAULT 0,
+  `estimated_cost_usd`        DECIMAL(10,6) DEFAULT 0,
+  `duration_ms`               INT DEFAULT NULL,
+  `rules_mapped`              INT DEFAULT 0,
+  `rules_created`             INT DEFAULT 0,
+  `field_mappings_created`    INT DEFAULT 0,
+  `status`                    ENUM('SUCCESS','FAILED') DEFAULT 'SUCCESS',
+  `error_message`             TEXT DEFAULT NULL,
+  `created_at`                TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_supplier_code`     (`supplier_code`),
+  KEY `idx_ai_model`          (`ai_model`),
+  KEY `idx_pattern`           (`communication_pattern`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ── Supplier ground truth — expected error rates per base dataset ─────────────
+CREATE TABLE IF NOT EXISTS `supplier_ground_truth` (
+  `id`                       INT NOT NULL AUTO_INCREMENT,
+  `supplier_code`             VARCHAR(150) NOT NULL,
+  `file_format`               VARCHAR(50) NOT NULL,
+  `expected_error_rate_pct`   DECIMAL(5,2) NOT NULL,
+  `error_types`               JSON DEFAULT NULL,
+  `description`               TEXT DEFAULT NULL,
+  `created_at`                DATETIME DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_supplier_code` (`supplier_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
