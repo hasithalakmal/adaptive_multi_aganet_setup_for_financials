@@ -1,0 +1,7 @@
+dimension,bucket,n,best_model,best_model_acc,best_pattern,best_pattern_acc
+volume,low,141,gptoss,0.693,p2p,0.489
+volume,med,141,gptoss,0.492,p2p,0.419
+volume,high,141,gptoss120,0.682,pipeline,0.531
+issues,low,141,gptoss,0.685,p2p,0.596
+issues,med,141,gptoss120,0.508,planner,0.393
+issues,high,141,gptoss,0.619,p2p,0.33

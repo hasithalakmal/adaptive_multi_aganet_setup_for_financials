@@ -34,6 +34,16 @@ const NAV = [
     href: "/data-set-details",
     icon: "🗂️",
   },
+  {
+    label: "Smart Ingestion",
+    href: "/smart-ingestion",
+    icon: "✨",
+  },
+  {
+    label: "ML Insights",
+    href: "/ml-insights",
+    icon: "🧠",
+  },
 ];
 
 export default function Sidebar() {

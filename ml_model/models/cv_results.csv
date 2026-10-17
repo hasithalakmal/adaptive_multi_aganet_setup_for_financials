@@ -1,0 +1,7 @@
+algo,target,pred_MAE,pred_R2,top1_selection_acc,mean_regret,folds
+Ridge,weighted_accuracy,0.3117,-0.044,0.625,0.1135,8
+RandomForest,weighted_accuracy,0.3556,-0.387,0.25,0.3372,8
+GradientBoosting,weighted_accuracy,0.3432,-0.342,0.375,0.2569,8
+Ridge,utility,0.316,-0.005,0.625,0.1135,8
+RandomForest,utility,0.3634,-0.321,0.25,0.3363,8
+GradientBoosting,utility,0.3592,-0.301,0.25,0.1532,8

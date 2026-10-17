@@ -1,0 +1,12 @@
+[
+  {
+    "supplier": "balancesheet_smart_ingestion",
+    "status": "FAILED",
+    "reason": "ai ingest: 'status'"
+  },
+  {
+    "supplier": "pnl_smart_ingestion",
+    "status": "FAILED",
+    "reason": "ai ingest: 'status'"
+  }
+]

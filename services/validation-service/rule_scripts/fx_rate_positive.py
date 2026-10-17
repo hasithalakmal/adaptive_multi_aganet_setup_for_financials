@@ -1,4 +1,8 @@
-def process(*args):
-    fx_rate_to_usd = args[0]
-    valid = isinstance(fx_rate_to_usd, (int, float)) and fx_rate_to_usd > 0
-    return {"valid": valid, "description": f"fx_rate_to_usd={fx_rate_to_usd} is positive" if valid else f"fx_rate_to_usd={fx_rate_to_usd} is not positive"}
+def process(fx_rate_to_usd):
+    try:
+        value = float(fx_rate_to_usd)
+    except Exception:
+        return {"valid": False, "description": "fx_rate_to_usd must be a number"}
+    if value > 0:
+        return {"valid": True, "description": "fx_rate_to_usd is positive"}
+    return {"valid": False, "description": "fx_rate_to_usd must be positive"}

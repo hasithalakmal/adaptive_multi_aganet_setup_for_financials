@@ -1,0 +1,537 @@
+{
+  "generated_at": "2026-10-16",
+  "scope": {
+    "datasets": 8,
+    "models": 3,
+    "patterns": 3,
+    "combos": 72,
+    "training_rows": 423
+  },
+  "best_model": [
+    {
+      "ai_model": "gptoss",
+      "weighted_accuracy": 0.6005
+    },
+    {
+      "ai_model": "gptoss120",
+      "weighted_accuracy": 0.3516
+    },
+    {
+      "ai_model": "qwen",
+      "weighted_accuracy": 0.2377
+    }
+  ],
+  "best_pattern": [
+    {
+      "pattern": "p2p",
+      "weighted_accuracy": 0.4331
+    },
+    {
+      "pattern": "planner",
+      "weighted_accuracy": 0.384
+    },
+    {
+      "pattern": "pipeline",
+      "weighted_accuracy": 0.3727
+    }
+  ],
+  "conditioned": [
+    {
+      "dimension": "volume",
+      "bucket": "low",
+      "n": 141,
+      "best_model": "gptoss",
+      "best_model_acc": 0.693,
+      "best_pattern": "p2p",
+      "best_pattern_acc": 0.489
+    },
+    {
+      "dimension": "volume",
+      "bucket": "med",
+      "n": 141,
+      "best_model": "gptoss",
+      "best_model_acc": 0.492,
+      "best_pattern": "p2p",
+      "best_pattern_acc": 0.419
+    },
+    {
+      "dimension": "volume",
+      "bucket": "high",
+      "n": 141,
+      "best_model": "gptoss120",
+      "best_model_acc": 0.682,
+      "best_pattern": "pipeline",
+      "best_pattern_acc": 0.531
+    },
+    {
+      "dimension": "issues",
+      "bucket": "low",
+      "n": 141,
+      "best_model": "gptoss",
+      "best_model_acc": 0.685,
+      "best_pattern": "p2p",
+      "best_pattern_acc": 0.596
+    },
+    {
+      "dimension": "issues",
+      "bucket": "med",
+      "n": 141,
+      "best_model": "gptoss120",
+      "best_model_acc": 0.508,
+      "best_pattern": "planner",
+      "best_pattern_acc": 0.393
+    },
+    {
+      "dimension": "issues",
+      "bucket": "high",
+      "n": 141,
+      "best_model": "gptoss",
+      "best_model_acc": 0.619,
+      "best_pattern": "p2p",
+      "best_pattern_acc": 0.33
+    }
+  ],
+  "cv_results": [
+    {
+      "algo": "Ridge",
+      "target": "weighted_accuracy",
+      "pred_MAE": 0.3117,
+      "pred_R2": -0.044,
+      "top1_selection_acc": 0.625,
+      "mean_regret": 0.1135,
+      "folds": 8
+    },
+    {
+      "algo": "RandomForest",
+      "target": "weighted_accuracy",
+      "pred_MAE": 0.3556,
+      "pred_R2": -0.387,
+      "top1_selection_acc": 0.25,
+      "mean_regret": 0.3372,
+      "folds": 8
+    },
+    {
+      "algo": "GradientBoosting",
+      "target": "weighted_accuracy",
+      "pred_MAE": 0.3432,
+      "pred_R2": -0.342,
+      "top1_selection_acc": 0.375,
+      "mean_regret": 0.2569,
+      "folds": 8
+    },
+    {
+      "algo": "Ridge",
+      "target": "utility",
+      "pred_MAE": 0.316,
+      "pred_R2": -0.005,
+      "top1_selection_acc": 0.625,
+      "mean_regret": 0.1135,
+      "folds": 8
+    },
+    {
+      "algo": "RandomForest",
+      "target": "utility",
+      "pred_MAE": 0.3634,
+      "pred_R2": -0.321,
+      "top1_selection_acc": 0.25,
+      "mean_regret": 0.3363,
+      "folds": 8
+    },
+    {
+      "algo": "GradientBoosting",
+      "target": "utility",
+      "pred_MAE": 0.3592,
+      "pred_R2": -0.301,
+      "top1_selection_acc": 0.25,
+      "mean_regret": 0.1532,
+      "folds": 8
+    }
+  ],
+  "chosen_algo": "Ridge",
+  "feature_importance": [
+    {
+      "feature": "ft_XML",
+      "coef": 0.314190230344972
+    },
+    {
+      "feature": "m_gptoss",
+      "coef": 0.2024401408450774
+    },
+    {
+      "feature": "pct_empty",
+      "coef": 0.1456149851300107
+    },
+    {
+      "feature": "ft_JPG",
+      "coef": 0.1311588132777452
+    },
+    {
+      "feature": "volume",
+      "coef": 0.0746051638927037
+    },
+    {
+      "feature": "ft_PDF",
+      "coef": 0.0681592538280806
+    },
+    {
+      "feature": "estimated_error_rate",
+      "coef": 0.0376240411940664
+    },
+    {
+      "feature": "p_p2p",
+      "coef": 0.0362288732394314
+    },
+    {
+      "feature": "pct_type_inconsistent",
+      "coef": 0.0185277254964846
+    },
+    {
+      "feature": "n_columns",
+      "coef": 0.0172950652693401
+    },
+    {
+      "feature": "header_cleanliness",
+      "coef": 0.0
+    },
+    {
+      "feature": "pct_ocr_noise",
+      "coef": -0.0025329369883744
+    }
+  ],
+  "accuracy_by_model": [
+    {
+      "ai_model": "gptoss",
+      "combos": 24,
+      "total_records": 554073,
+      "actual_clean": 331635,
+      "actual_quarantine": 222438,
+      "clean_rate_pct": 59.85,
+      "TP": 42705,
+      "TN": 318786,
+      "FP": 179733,
+      "FN": 12849,
+      "precision": 0.192,
+      "recall": 0.7687,
+      "f1": 0.3072,
+      "simple_accuracy_pct": 65.24,
+      "weighted_accuracy_pct": 63.76,
+      "ai_cost_usd": 0.2123,
+      "ai_tokens_in": 904153,
+      "ai_tokens_out": 481776,
+      "avg_rules_mapped": 12.04,
+      "published_records": 23869
+    },
+    {
+      "ai_model": "gptoss120",
+      "combos": 24,
+      "total_records": 554073,
+      "actual_clean": 308295,
+      "actual_quarantine": 245778,
+      "clean_rate_pct": 55.64,
+      "TP": 41042,
+      "TN": 293783,
+      "FP": 204736,
+      "FN": 14512,
+      "precision": 0.167,
+      "recall": 0.7388,
+      "f1": 0.2724,
+      "simple_accuracy_pct": 60.43,
+      "weighted_accuracy_pct": 58.89,
+      "ai_cost_usd": 0.4785,
+      "ai_tokens_in": 943630,
+      "ai_tokens_out": 561518,
+      "avg_rules_mapped": 19.34,
+      "published_records": 14033
+    },
+    {
+      "ai_model": "qwen",
+      "combos": 24,
+      "total_records": 554073,
+      "actual_clean": 50963,
+      "actual_quarantine": 503110,
+      "clean_rate_pct": 9.2,
+      "TP": 50322,
+      "TN": 45731,
+      "FP": 452788,
+      "FN": 5232,
+      "precision": 0.1,
+      "recall": 0.9058,
+      "f1": 0.1802,
+      "simple_accuracy_pct": 17.34,
+      "weighted_accuracy_pct": 17.17,
+      "ai_cost_usd": 2.0526,
+      "ai_tokens_in": 747210,
+      "ai_tokens_out": 363701,
+      "avg_rules_mapped": 10.57,
+      "published_records": 2419
+    }
+  ],
+  "accuracy_by_pattern": [
+    {
+      "pattern": "planner",
+      "combos": 24,
+      "total_records": 554073,
+      "actual_clean": 246155,
+      "actual_quarantine": 307918,
+      "clean_rate_pct": 44.43,
+      "TP": 43677,
+      "TN": 234278,
+      "FP": 264241,
+      "FN": 11877,
+      "precision": 0.1418,
+      "recall": 0.7862,
+      "f1": 0.2403,
+      "simple_accuracy_pct": 50.17,
+      "weighted_accuracy_pct": 49.11,
+      "ai_cost_usd": 0.944,
+      "ai_tokens_in": 895581,
+      "ai_tokens_out": 488443,
+      "avg_rules_mapped": 12.54,
+      "published_records": 12579
+    },
+    {
+      "pattern": "p2p",
+      "combos": 24,
+      "total_records": 554073,
+      "actual_clean": 235944,
+      "actual_quarantine": 318129,
+      "clean_rate_pct": 42.58,
+      "TP": 42016,
+      "TN": 222406,
+      "FP": 276113,
+      "FN": 13538,
+      "precision": 0.1321,
+      "recall": 0.7563,
+      "f1": 0.2249,
+      "simple_accuracy_pct": 47.72,
+      "weighted_accuracy_pct": 46.59,
+      "ai_cost_usd": 0.9322,
+      "ai_tokens_in": 877071,
+      "ai_tokens_out": 474798,
+      "avg_rules_mapped": 13.96,
+      "published_records": 15738
+    },
+    {
+      "pattern": "pipeline",
+      "combos": 24,
+      "total_records": 554073,
+      "actual_clean": 208794,
+      "actual_quarantine": 345279,
+      "clean_rate_pct": 37.68,
+      "TP": 48376,
+      "TN": 201616,
+      "FP": 296903,
+      "FN": 7178,
+      "precision": 0.1401,
+      "recall": 0.8708,
+      "f1": 0.2414,
+      "simple_accuracy_pct": 45.12,
+      "weighted_accuracy_pct": 44.54,
+      "ai_cost_usd": 0.8671,
+      "ai_tokens_in": 822341,
+      "ai_tokens_out": 443754,
+      "avg_rules_mapped": 15.45,
+      "published_records": 12004
+    }
+  ],
+  "accuracy_by_model_pattern": [
+    {
+      "model_pattern": "gptoss120_planner",
+      "combos": 8,
+      "total_records": 184691,
+      "actual_clean": 127890,
+      "actual_quarantine": 56801,
+      "clean_rate_pct": 69.25,
+      "TP": 10777,
+      "TN": 120149,
+      "FP": 46024,
+      "FN": 7741,
+      "precision": 0.1897,
+      "recall": 0.582,
+      "f1": 0.2862,
+      "simple_accuracy_pct": 70.89,
+      "weighted_accuracy_pct": 68.04,
+      "ai_cost_usd": 0.1616,
+      "ai_tokens_in": 318344,
+      "ai_tokens_out": 189772,
+      "avg_rules_mapped": 17.4,
+      "published_records": 5784
+    },
+    {
+      "model_pattern": "gptoss_p2p",
+      "combos": 8,
+      "total_records": 184691,
+      "actual_clean": 121018,
+      "actual_quarantine": 63673,
+      "clean_rate_pct": 65.52,
+      "TP": 12072,
+      "TN": 114572,
+      "FP": 51601,
+      "FN": 6446,
+      "precision": 0.1896,
+      "recall": 0.6519,
+      "f1": 0.2938,
+      "simple_accuracy_pct": 68.57,
+      "weighted_accuracy_pct": 66.26,
+      "ai_cost_usd": 0.0698,
+      "ai_tokens_in": 298106,
+      "ai_tokens_out": 158094,
+      "avg_rules_mapped": 10.93,
+      "published_records": 9912
+    },
+    {
+      "model_pattern": "gptoss_planner",
+      "combos": 8,
+      "total_records": 184691,
+      "actual_clean": 105924,
+      "actual_quarantine": 78767,
+      "clean_rate_pct": 57.35,
+      "TP": 16126,
+      "TN": 103532,
+      "FP": 62641,
+      "FN": 2392,
+      "precision": 0.2047,
+      "recall": 0.8708,
+      "f1": 0.3315,
+      "simple_accuracy_pct": 64.79,
+      "weighted_accuracy_pct": 63.96,
+      "ai_cost_usd": 0.0761,
+      "ai_tokens_in": 320789,
+      "ai_tokens_out": 173370,
+      "avg_rules_mapped": 9.92,
+      "published_records": 6398
+    },
+    {
+      "model_pattern": "gptoss_pipeline",
+      "combos": 8,
+      "total_records": 184691,
+      "actual_clean": 104693,
+      "actual_quarantine": 79998,
+      "clean_rate_pct": 56.69,
+      "TP": 14507,
+      "TN": 100682,
+      "FP": 65491,
+      "FN": 4011,
+      "precision": 0.1813,
+      "recall": 0.7834,
+      "f1": 0.2945,
+      "simple_accuracy_pct": 62.37,
+      "weighted_accuracy_pct": 61.04,
+      "ai_cost_usd": 0.0665,
+      "ai_tokens_in": 285258,
+      "ai_tokens_out": 150312,
+      "avg_rules_mapped": 15.29,
+      "published_records": 7559
+    },
+    {
+      "model_pattern": "gptoss120_p2p",
+      "combos": 8,
+      "total_records": 184691,
+      "actual_clean": 101876,
+      "actual_quarantine": 82815,
+      "clean_rate_pct": 55.16,
+      "TP": 13170,
+      "TN": 96528,
+      "FP": 69645,
+      "FN": 5348,
+      "precision": 0.159,
+      "recall": 0.7112,
+      "f1": 0.2599,
+      "simple_accuracy_pct": 59.4,
+      "weighted_accuracy_pct": 57.72,
+      "ai_cost_usd": 0.1647,
+      "ai_tokens_in": 328915,
+      "ai_tokens_out": 192274,
+      "avg_rules_mapped": 21.16,
+      "published_records": 5826
+    },
+    {
+      "model_pattern": "gptoss120_pipeline",
+      "combos": 8,
+      "total_records": 184691,
+      "actual_clean": 78529,
+      "actual_quarantine": 106162,
+      "clean_rate_pct": 42.52,
+      "TP": 17095,
+      "TN": 77106,
+      "FP": 89067,
+      "FN": 1423,
+      "precision": 0.161,
+      "recall": 0.9232,
+      "f1": 0.2742,
+      "simple_accuracy_pct": 51.0,
+      "weighted_accuracy_pct": 50.61,
+      "ai_cost_usd": 0.1521,
+      "ai_tokens_in": 296371,
+      "ai_tokens_out": 179472,
+      "avg_rules_mapped": 19.47,
+      "published_records": 2423
+    },
+    {
+      "model_pattern": "qwen_pipeline",
+      "combos": 8,
+      "total_records": 184691,
+      "actual_clean": 25572,
+      "actual_quarantine": 159119,
+      "clean_rate_pct": 13.85,
+      "TP": 16774,
+      "TN": 23828,
+      "FP": 142345,
+      "FN": 1744,
+      "precision": 0.1054,
+      "recall": 0.9058,
+      "f1": 0.1889,
+      "simple_accuracy_pct": 21.98,
+      "weighted_accuracy_pct": 21.78,
+      "ai_cost_usd": 0.6484,
+      "ai_tokens_in": 240712,
+      "ai_tokens_out": 113970,
+      "avg_rules_mapped": 11.59,
+      "published_records": 2022
+    },
+    {
+      "model_pattern": "qwen_p2p",
+      "combos": 8,
+      "total_records": 184691,
+      "actual_clean": 13050,
+      "actual_quarantine": 171641,
+      "clean_rate_pct": 7.07,
+      "TP": 16774,
+      "TN": 11306,
+      "FP": 154867,
+      "FN": 1744,
+      "precision": 0.0977,
+      "recall": 0.9058,
+      "f1": 0.1764,
+      "simple_accuracy_pct": 15.2,
+      "weighted_accuracy_pct": 15.06,
+      "ai_cost_usd": 0.6978,
+      "ai_tokens_in": 250050,
+      "ai_tokens_out": 124430,
+      "avg_rules_mapped": 9.8,
+      "published_records": 0
+    },
+    {
+      "model_pattern": "qwen_planner",
+      "combos": 8,
+      "total_records": 184691,
+      "actual_clean": 12341,
+      "actual_quarantine": 172350,
+      "clean_rate_pct": 6.68,
+      "TP": 16774,
+      "TN": 10597,
+      "FP": 155576,
+      "FN": 1744,
+      "precision": 0.0973,
+      "recall": 0.9058,
+      "f1": 0.1758,
+      "simple_accuracy_pct": 14.82,
+      "weighted_accuracy_pct": 14.68,
+      "ai_cost_usd": 0.7064,
+      "ai_tokens_in": 256448,
+      "ai_tokens_out": 125301,
+      "avg_rules_mapped": 10.31,
+      "published_records": 397
+    }
+  ]
+}

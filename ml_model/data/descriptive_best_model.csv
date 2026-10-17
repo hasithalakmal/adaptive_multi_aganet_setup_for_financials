@@ -1,0 +1,4 @@
+ai_model,weighted_accuracy
+gptoss,0.6005
+gptoss120,0.3516
+qwen,0.2377

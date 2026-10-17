@@ -57,6 +57,8 @@ interface SupplierStat {
   supplier_code: string;
   total_clean: number;
   total_quarantine: number;
+  ai_model?: string | null;
+  communication_pattern?: string | null;
   batches: BatchStat[];
 }
 
@@ -109,7 +111,7 @@ const SUPPLIER_COLORS: Record<string, string> = {
 };
 const YEAR_COLORS = ["#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EF4444", "#06B6D4", "#F97316"];
 const YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024];
-const PROFILES = ["phase2", "phase1", "default"];
+const PROFILES = ["phase3", "phase2", "phase1", "default"];
 
 // Combo supplier codes are `<base>_<model>_<pattern>`. Ground truth is keyed by the
 // base supplier, so strip the model+pattern suffix to join them.
@@ -535,6 +537,8 @@ function SupplierDetailTable({ stats, groundTruth, accuracyRows, onSelect }: {
             <th className="p-2 border text-xs text-gray-600 uppercase whitespace-nowrap">Exp Error %</th>
             <th className="p-2 border text-xs text-gray-600 uppercase whitespace-nowrap">TP / FN / FP</th>
             <Th col="accuracy" label="Weighted Acc" />
+            <th className="p-2 border text-xs text-gray-600 uppercase whitespace-nowrap">AI Model</th>
+            <th className="p-2 border text-xs text-gray-600 uppercase whitespace-nowrap">Pattern</th>
           </tr>
         </thead>
         <tbody>
@@ -581,6 +585,16 @@ function SupplierDetailTable({ stats, groundTruth, accuracyRows, onSelect }: {
                 </td>
                 <td className="p-2 border text-right">
                   {acc ? <AccuracyBadge pct={acc.weighted_accuracy} /> : "—"}
+                </td>
+                <td className="p-2 border text-center">
+                  {row.ai_model
+                    ? <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700">{row.ai_model}</span>
+                    : <span className="text-gray-300">—</span>}
+                </td>
+                <td className="p-2 border text-center">
+                  {row.communication_pattern
+                    ? <span className="px-2 py-0.5 rounded text-xs bg-violet-100 text-violet-700">{row.communication_pattern}</span>
+                    : <span className="text-gray-300">—</span>}
                 </td>
               </tr>
             );
@@ -856,12 +870,76 @@ function GroundTruthTab({ accuracyRows }: { accuracyRows: AccuracyRow[] }) {
   );
 }
 
+// ── AI cost / token / timing panel ──────────────────────────────────────────────
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function AiMetricsPanel({ ai }: { ai: any }) {
+  if (!ai || !ai.overall || ai.overall.runs === undefined)
+    return <EmptyState msg="No AI execution metrics yet" />;
+  const o = ai.overall;
+  const fmtCost = (c: number) => `$${Number(c).toFixed(4)}`;
+  const fmtNum = (n: number) => Number(n).toLocaleString();
+  const fmtMs = (n: number) => `${(Number(n) / 1000).toFixed(1)}s`;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const Table = ({ title, rows, keyCol }: { title: string; rows: any[]; keyCol: string }) => (
+    <div className="bg-white rounded-lg border p-4">
+      <h3 className="text-sm font-medium text-gray-700 mb-2">{title}</h3>
+      <div className="overflow-x-auto">
+        <table className="w-full text-xs">
+          <thead>
+            <tr className="text-left text-gray-500 border-b">
+              <th className="py-1 pr-3">{keyCol}</th>
+              <th className="py-1 px-2 text-right">Runs</th>
+              <th className="py-1 px-2 text-right">Tokens In</th>
+              <th className="py-1 px-2 text-right">Tokens Out</th>
+              <th className="py-1 px-2 text-right">Cost (USD)</th>
+              <th className="py-1 px-2 text-right">Avg Time</th>
+              <th className="py-1 px-2 text-right">Avg Rules</th>
+              <th className="py-1 px-2 text-right">Avg Fields</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i} className="border-b last:border-0 hover:bg-gray-50">
+                <td className="py-1 pr-3 font-medium text-gray-700">{r[keyCol]}</td>
+                <td className="py-1 px-2 text-right">{r.runs}</td>
+                <td className="py-1 px-2 text-right">{fmtNum(r.tokens_in)}</td>
+                <td className="py-1 px-2 text-right">{fmtNum(r.tokens_out)}</td>
+                <td className="py-1 px-2 text-right">{fmtCost(r.cost_usd)}</td>
+                <td className="py-1 px-2 text-right">{fmtMs(r.avg_duration_ms)}</td>
+                <td className="py-1 px-2 text-right">{r.avg_rules_mapped}</td>
+                <td className="py-1 px-2 text-right">{r.avg_field_mappings}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <KpiCard label="AI Runs" value={fmtNum(o.runs)} borderColor="border-blue-400" />
+        <KpiCard label="Total AI Cost" value={fmtCost(o.cost_usd)} borderColor="border-emerald-400" />
+        <KpiCard label="Total Tokens" value={fmtNum(o.tokens_in + o.tokens_out)}
+          sub={`${fmtNum(o.tokens_in)} in / ${fmtNum(o.tokens_out)} out`} borderColor="border-amber-400" />
+        <KpiCard label="Avg Round Time" value={fmtMs(o.avg_duration_ms)} borderColor="border-violet-400" />
+      </div>
+      <Table title="By AI Model" rows={ai.by_model} keyCol="ai_model" />
+      <Table title="By Communication Pattern" rows={ai.by_pattern} keyCol="communication_pattern" />
+      <Table title="By Model × Pattern" rows={ai.by_model_pattern.map(
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (r: any) => ({ ...r, combo: `${r.ai_model} · ${r.communication_pattern}` }))} keyCol="combo" />
+    </div>
+  );
+}
+
 // ── Main Page ──────────────────────────────────────────────────────────────────
 
 type TabKey = "overview" | "accuracy" | "timing" | "ground-truth";
 
 export default function IngestionDashboardPage() {
-  const [profile, setProfile] = useState("phase2");
+  const [profile, setProfile] = useState("phase3");
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<TabKey>("overview");
 
@@ -871,6 +949,8 @@ export default function IngestionDashboardPage() {
   const [timeline, setTimeline] = useState<TimelineEntry[]>([]);
   const [audits, setAudits] = useState<AuditBatch[]>([]);
   const [supplierStats, setSupplierStats] = useState<SupplierStat[]>([]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [aiMetrics, setAiMetrics] = useState<any>(null);
   const [groundTruth, setGroundTruth] = useState<GroundTruth[]>([]);
   const [rules, setRules] = useState<RuleAssoc[]>([]);
   const [supplierIdMap, setSupplierIdMap] = useState<Record<string, number>>({});
@@ -879,7 +959,7 @@ export default function IngestionDashboardPage() {
   const fetchAll = useCallback(async (p: string) => {
     setLoading(true);
     try {
-      const [sumRes, tlRes, auditRes, statsRes, gtRes, rulesRes, suppliersRes] = await Promise.all([
+      const [sumRes, tlRes, auditRes, statsRes, gtRes, rulesRes, suppliersRes, aiRes] = await Promise.all([
         fetch(`/api/bff/dashboard/summary?profile=${p}`),
         fetch(`/api/bff/dashboard/timeline?profile=${p}`),
         fetch(`/api/bff/dashboard/audit?profile=${p}`),
@@ -887,12 +967,14 @@ export default function IngestionDashboardPage() {
         fetch(`/api/bff/dashboard/ground-truth`),
         fetch(`/api/bff/data-processor/supplier-rules`),
         fetch(`/api/bff/data-processor/suppliers`),
+        fetch(`/api/bff/dashboard/ai-metrics`),
       ]);
       if (sumRes.ok) setSummary(await sumRes.json());
       if (tlRes.ok) setTimeline(await tlRes.json());
       if (auditRes.ok) setAudits(await auditRes.json());
       if (statsRes.ok) setSupplierStats(await statsRes.json());
       if (gtRes.ok) setGroundTruth(await gtRes.json());
+      if (aiRes.ok) setAiMetrics(await aiRes.json());
       if (rulesRes.ok) setRules(await rulesRes.json());
       if (suppliersRes.ok) {
         const sups = await suppliersRes.json();
@@ -907,18 +989,25 @@ export default function IngestionDashboardPage() {
 
   useEffect(() => { fetchAll(profile); }, [profile, fetchAll]);
 
-  const supplierCodes = Array.from(new Set(supplierStats.map((s) => s.supplier_code)));
+  // Filter supplier stats to only those that have audit entries in the active profile.
+  // The `audits` array is already profile-scoped; derive the allowed set from it.
+  const profileSupplierCodes = new Set(audits.map((a) => a.supplier_code).filter(Boolean) as string[]);
+  const filteredStats = profileSupplierCodes.size > 0
+    ? supplierStats.filter((s) => profileSupplierCodes.has(s.supplier_code))
+    : supplierStats;
+
+  const supplierCodes = Array.from(new Set(filteredStats.map((s) => s.supplier_code)));
 
   // One accuracy row per supplier-combo, joined to its base supplier's ground truth.
   const gtByBase = Object.fromEntries(groundTruth.map((g) => [g.supplier_code, g]));
-  const accuracyRows: AccuracyRow[] = supplierStats.flatMap((stat) => {
+  const accuracyRows: AccuracyRow[] = filteredStats.flatMap((stat) => {
     const gt = gtByBase[baseSupplierCode(stat.supplier_code)];
     if (!gt) return [];
     return [{ ...calcAccuracy(gt, stat), supplier_code: stat.supplier_code }];
   });
 
-  const totalClean = supplierStats.reduce((a, s) => a + s.total_clean, 0);
-  const totalQuar = supplierStats.reduce((a, s) => a + s.total_quarantine, 0);
+  const totalClean = filteredStats.reduce((a, s) => a + s.total_clean, 0);
+  const totalQuar = filteredStats.reduce((a, s) => a + s.total_quarantine, 0);
   const overallTP = accuracyRows.reduce((a, r) => a + r.tp, 0);
   const overallTN = accuracyRows.reduce((a, r) => a + r.tn, 0);
   const overallFN = accuracyRows.reduce((a, r) => a + r.fn, 0);
@@ -926,7 +1015,7 @@ export default function IngestionDashboardPage() {
   const wDenom = overallTP + overallTN + 2 * overallFN + overallFP;
   const weightedAcc = wDenom > 0 ? (((overallTP + overallTN) / wDenom) * 100).toFixed(1) : "—";
 
-  const selectedStat = supplierStats.find((s) => s.supplier_code === selectedSupplier);
+  const selectedStat = filteredStats.find((s) => s.supplier_code === selectedSupplier);
   const selectedGT = groundTruth.find((g) => g.supplier_code === selectedSupplier);
 
   const TABS: { key: TabKey; label: string }[] = [
@@ -998,7 +1087,7 @@ export default function IngestionDashboardPage() {
                 </div>
                 <div className="bg-white rounded-lg border p-4">
                   <h3 className="text-sm font-medium text-gray-700 mb-3">Clean vs Quarantine</h3>
-                  <CleanVsQuarantinePie stats={supplierStats} />
+                  <CleanVsQuarantinePie stats={filteredStats} />
                   <div className="flex justify-around text-xs mt-2">
                     <span className="text-green-600 font-medium">{totalClean.toLocaleString()} clean</span>
                     <span className="text-orange-500 font-medium">{totalQuar.toLocaleString()} quarantine</span>
@@ -1008,16 +1097,16 @@ export default function IngestionDashboardPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="bg-white rounded-lg border p-4">
                   <h3 className="text-sm font-medium text-gray-700 mb-3">Clean vs Quarantine per Supplier</h3>
-                  <PerSupplierCleanQChart stats={supplierStats} />
+                  <PerSupplierCleanQChart stats={filteredStats} />
                 </div>
                 <div className="bg-white rounded-lg border p-4">
                   <h3 className="text-sm font-medium text-gray-700 mb-3">TP / TN / FP / FN per Batch</h3>
-                  <PerBatchTPFNChart supplierStats={supplierStats} groundTruth={groundTruth} />
+                  <PerBatchTPFNChart supplierStats={filteredStats} groundTruth={groundTruth} />
                 </div>
               </div>
               <div className="bg-white rounded-lg border p-4">
                 <h3 className="text-sm font-medium text-gray-700 mb-3">Supplier Detail — click a row for batch details</h3>
-                <SupplierDetailTable stats={supplierStats} groundTruth={groundTruth}
+                <SupplierDetailTable stats={filteredStats} groundTruth={groundTruth}
                   accuracyRows={accuracyRows} onSelect={setSelectedSupplier} />
               </div>
             </div>
@@ -1084,12 +1173,15 @@ export default function IngestionDashboardPage() {
 
           {/* TIMING */}
           {activeTab === "timing" && (
-            <div className="bg-white rounded-lg border p-4">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-medium text-gray-700">Step Timing Audit</h3>
-                <span className="text-xs text-gray-400">{audits.length} batches</span>
+            <div className="flex flex-col gap-4">
+              <AiMetricsPanel ai={aiMetrics} />
+              <div className="bg-white rounded-lg border p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="text-sm font-medium text-gray-700">Step Timing Audit</h3>
+                  <span className="text-xs text-gray-400">{audits.length} batches</span>
+                </div>
+                <AuditTable audits={audits} />
               </div>
-              <AuditTable audits={audits} />
             </div>
           )}
 

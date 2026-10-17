@@ -26,6 +26,10 @@ export default function AIIngestionPage() {
   const [ingestMsg, setIngestMsg] = useState("");
   const [polling, setPolling] = useState(false);
 
+  const [recommendation, setRecommendation] = useState<RecommendResult | null>(null);
+  const [recLoading, setRecLoading] = useState(false);
+  const [recMsg, setRecMsg] = useState("");
+
   useEffect(() => {
     multiAgentApi.getConfig().then((c) => {
       setConfig(c);
@@ -72,6 +76,32 @@ export default function AIIngestionPage() {
       setConfigMsg("Configuration saved.");
     } catch (err: unknown) {
       setConfigMsg(`Error: ${(err as Error).message}`);
+    }
+  }
+
+  async function handleRecommend() {
+    const file = fileRef.current?.files?.[0];
+    if (!file) { setRecMsg("Select a file first."); return; }
+    setRecLoading(true); setRecMsg(""); setRecommendation(null);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/bff/multi-agent/recommend", { method: "POST", body: fd });
+      if (!res.ok) throw new Error(await res.text());
+      const data: RecommendResult = await res.json();
+      setRecommendation(data);
+      // map model label → agent_type
+      const modelToAgent: Record<string, string> = {
+        gptoss: "groq", gptoss120: "groq", qwen: "groq",
+      };
+      const at = modelToAgent[data.recommended_model] ?? "groq";
+      setAgentType(at);
+      setCommMethod(data.recommended_pattern);
+      setRecMsg("Recommendation applied to configuration above.");
+    } catch (err: unknown) {
+      setRecMsg(`Error: ${(err as Error).message}`);
+    } finally {
+      setRecLoading(false);
     }
   }
 
@@ -206,12 +236,90 @@ export default function AIIngestionPage() {
               <input type="file" accept=".csv,.xlsx,.xls,.xml,.pdf,.jpeg,.jpg" ref={fileRef} className="text-sm" />
             </Field>
           </div>
+          <div className="col-span-2 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handleRecommend}
+              disabled={recLoading}
+              className="px-4 py-2 bg-indigo-600 text-white rounded text-sm hover:bg-indigo-700 disabled:opacity-50"
+            >
+              {recLoading ? "Analysing..." : "🧠 Get ML Recommendation"}
+            </button>
+            {recMsg && (
+              <span className={`text-xs ${recMsg.startsWith("Error") || recMsg.startsWith("Select") ? "text-red-600" : "text-green-700"}`}>
+                {recMsg}
+              </span>
+            )}
+          </div>
           <div className="col-span-2">
             <button type="submit" className="px-4 py-2 bg-purple-600 text-white rounded text-sm hover:bg-purple-700">
               🤖 Run AI Ingestion
             </button>
           </div>
         </form>
+
+        {/* ML Recommendation Result */}
+        {recommendation && (
+          <div className="mt-5 border border-indigo-200 rounded-lg bg-indigo-50 p-4">
+            <h4 className="text-sm font-semibold text-indigo-800 mb-3">ML Selector Recommendation</h4>
+            <div className="flex gap-4 mb-3">
+              <div className="bg-white border border-indigo-200 rounded px-3 py-2 text-center">
+                <p className="text-xs text-gray-500">Recommended Model</p>
+                <p className="font-semibold text-indigo-700">{recommendation.recommended_model}</p>
+              </div>
+              <div className="bg-white border border-indigo-200 rounded px-3 py-2 text-center">
+                <p className="text-xs text-gray-500">Recommended Pattern</p>
+                <p className="font-semibold text-indigo-700">{recommendation.recommended_pattern.replace("_", " ")}</p>
+              </div>
+              <div className="bg-white border border-indigo-200 rounded px-3 py-2 text-center">
+                <p className="text-xs text-gray-500">Score</p>
+                <p className="font-semibold text-indigo-700">{recommendation.predicted_score.toFixed(3)}</p>
+              </div>
+            </div>
+            <p className="text-xs text-gray-500 italic mb-3">{recommendation.note}</p>
+            <details className="text-xs">
+              <summary className="cursor-pointer text-indigo-700 font-medium mb-2">File profile + full ranking</summary>
+              <div className="grid grid-cols-2 gap-4 mt-2">
+                <div>
+                  <p className="font-medium text-gray-700 mb-1">File Profile</p>
+                  <table className="w-full text-xs border">
+                    <tbody>
+                      {Object.entries(recommendation.profile).map(([k, v]) => (
+                        <tr key={k} className="border-b">
+                          <td className="px-2 py-1 text-gray-600 font-medium">{k}</td>
+                          <td className="px-2 py-1 text-right">{String(v)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <p className="font-medium text-gray-700 mb-1">Candidate Ranking</p>
+                  <table className="w-full text-xs border">
+                    <thead className="bg-gray-100">
+                      <tr>
+                        <th className="px-2 py-1 text-left">#</th>
+                        <th className="px-2 py-1 text-left">Model</th>
+                        <th className="px-2 py-1 text-left">Pattern</th>
+                        <th className="px-2 py-1 text-right">Score</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {recommendation.ranking.map((r, i) => (
+                        <tr key={i} className={`border-b ${i === 0 ? "bg-indigo-50 font-medium" : ""}`}>
+                          <td className="px-2 py-1">{i + 1}</td>
+                          <td className="px-2 py-1">{r.ai_model}</td>
+                          <td className="px-2 py-1">{r.pattern}</td>
+                          <td className="px-2 py-1 text-right">{r.predicted_score.toFixed(4)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </div>
+        )}
 
         {/* Job Status */}
         {jobStatus && (
@@ -236,6 +344,15 @@ export default function AIIngestionPage() {
       </section>
     </div>
   );
+}
+
+interface RecommendResult {
+  recommended_model: string;
+  recommended_pattern: string;
+  predicted_score: number;
+  note: string;
+  profile: Record<string, string | number>;
+  ranking: { ai_model: string; pattern: string; predicted_score: number }[];
 }
 
 const INPUT = "w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500";

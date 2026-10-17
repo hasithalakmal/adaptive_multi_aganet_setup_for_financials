@@ -1,0 +1,4 @@
+pattern,weighted_accuracy
+p2p,0.4331
+planner,0.384
+pipeline,0.3727

@@ -1,0 +1,12 @@
+[
+  {
+    "supplier": "balancesheet_smart_ingestion",
+    "status": "FAILED",
+    "reason": "422 Client Error: Unprocessable Entity for url: http://localhost:8001/api/v1/suppliers"
+  },
+  {
+    "supplier": "pnl_smart_ingestion",
+    "status": "FAILED",
+    "reason": "422 Client Error: Unprocessable Entity for url: http://localhost:8001/api/v1/suppliers"
+  }
+]

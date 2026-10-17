@@ -121,6 +121,19 @@ def get_supplier_stats(db: Session = Depends(get_db)):
                 return int(part)
         return None
 
+    # fetch latest ai_model + communication_pattern per supplier from ai_execution_log
+    with db.get_bind().connect() as conn:
+        ai_rows = conn.execute(
+            text(
+                "SELECT supplier_code, ai_model, communication_pattern "
+                "FROM ai_execution_log "
+                "WHERE id IN ("
+                "  SELECT MAX(id) FROM ai_execution_log GROUP BY supplier_code"
+                ")"
+            )
+        ).fetchall()
+    ai_info = {r[0]: {"ai_model": r[1], "communication_pattern": r[2]} for r in ai_rows}
+
     stats = []
     with db.get_bind().connect() as conn:
         for sup in suppliers:
@@ -160,10 +173,13 @@ def get_supplier_stats(db: Session = Depends(get_db)):
                     "quarantine_count": bq,
                 })
 
+            ai = ai_info.get(sc, {})
             stats.append({
                 "supplier_code": sc,
                 "total_clean": total_clean,
                 "total_quarantine": total_quar,
+                "ai_model": ai.get("ai_model"),
+                "communication_pattern": ai.get("communication_pattern"),
                 "batches": batch_stats,
             })
 
@@ -184,3 +200,46 @@ def get_ground_truth(db: Session = Depends(get_db)):
             return [dict(r._mapping) for r in rows]
         except Exception:
             return []
+
+
+@router.get("/dashboard/ai-metrics", tags=["audit"])
+def get_ai_metrics(db: Session = Depends(get_db)):
+    """AI ingestion cost / token / timing metrics from ai_execution_log.
+    Returns overall totals + breakdowns by model, pattern, model×pattern, and per combo."""
+    def agg(conn, group_sql, group_by):
+        q = text(f"""
+            SELECT {group_sql}
+                   COUNT(*)                            AS runs,
+                   COALESCE(SUM(tokens_in),0)          AS tokens_in,
+                   COALESCE(SUM(tokens_out),0)         AS tokens_out,
+                   COALESCE(SUM(estimated_cost_usd),0) AS cost_usd,
+                   COALESCE(AVG(duration_ms),0)        AS avg_duration_ms,
+                   COALESCE(AVG(rules_mapped),0)       AS avg_rules_mapped,
+                   COALESCE(AVG(field_mappings_created),0) AS avg_field_mappings
+            FROM ai_execution_log
+            {('GROUP BY ' + ', '.join(group_by)) if group_by else ''}
+        """)
+        out = []
+        for r in conn.execute(q).fetchall():
+            d = dict(r._mapping)
+            d["cost_usd"] = round(float(d["cost_usd"]), 6)
+            d["avg_duration_ms"] = int(d["avg_duration_ms"])
+            d["avg_rules_mapped"] = round(float(d["avg_rules_mapped"]), 2)
+            d["avg_field_mappings"] = round(float(d["avg_field_mappings"]), 2)
+            out.append(d)
+        return out
+
+    with db.get_bind().connect() as conn:
+        try:
+            overall = agg(conn, "", [])
+            return {
+                "overall": overall[0] if overall else {},
+                "by_model": agg(conn, "ai_model,", ["ai_model"]),
+                "by_pattern": agg(conn, "communication_pattern,", ["communication_pattern"]),
+                "by_model_pattern": agg(conn, "ai_model, communication_pattern,",
+                                        ["ai_model", "communication_pattern"]),
+                "by_combo": agg(conn, "supplier_code,", ["supplier_code"]),
+            }
+        except Exception as e:
+            return {"overall": {}, "by_model": [], "by_pattern": [],
+                    "by_model_pattern": [], "by_combo": [], "error": str(e)}
