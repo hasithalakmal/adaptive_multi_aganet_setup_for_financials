@@ -57,7 +57,9 @@ nano .env
 docker compose up --build
 ```
 
-First run takes ~3–5 minutes to build images and initialise all databases. Once ready:
+First run takes ~3–5 minutes to build images and initialise all databases. Once ready, open the app in your browser:
+
+**http://localhost:3000**
 
 | Service | URL |
 |---|---|
@@ -69,11 +71,29 @@ First run takes ~3–5 minutes to build images and initialise all databases. Onc
 | Multi-Agent Module | http://localhost:8005/docs |
 | Financial API | http://localhost:8006/docs |
 
-### 3. Stop services
+### 3. Day-to-day commands (without losing data)
+
+Your data is stored in named Docker volumes (`mysql_data`, `file_store`, `ollama_data`) and is never lost unless you explicitly delete them.
 
 ```bash
-docker compose down           # stop, keep volumes
-docker compose down -v        # stop and wipe all data
+# Start in background (preserves all data)
+docker compose up -d
+
+# Stop containers (keeps all data intact)
+docker compose stop
+
+# Rebuild after code changes (keeps all data)
+docker compose up -d --build
+
+# Rebuild a single service only
+docker compose up -d --build multi-agent-module
+```
+
+### 4. Stop services
+
+```bash
+docker compose down           # ✅ safe — removes containers, keeps volumes
+docker compose down -v        # ❌ deletes all data (mysql_data, file_store, ollama_data)
 ```
 
 ---
