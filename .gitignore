@@ -1,7 +1,11 @@
 # Large raw data files — stored externally (see raw_data/raw_data_links.txt)
 raw_data/data_origin/
+raw_data/generated/
 raw_data/archive*.zip
 raw_data/*.zip
+
+# MySQL dumps — kept locally only (too large for GitHub)
+dbs/dump_*/
 
 # Python
 __pycache__/
