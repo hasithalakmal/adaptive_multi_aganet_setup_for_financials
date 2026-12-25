@@ -336,3 +336,6 @@ Download a CSV and use it in the **Ingest Data → Upload File** flow.
 **Ollama connection refused** — Ensure Ollama is running locally (`ollama serve`) before starting Docker. The service connects via `host.docker.internal:11434` which maps to your Mac's localhost.
 
 **Port already in use** — Change the host port in `docker-compose.yml` (e.g. `"18001:8001"`) for any conflicting service.
+
+---
+*Last updated: 2026-12-25*
